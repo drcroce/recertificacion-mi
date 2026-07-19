@@ -1,0 +1,138 @@
+/* ==========================================================================
+   base.css
+   Reset mínimo + sistema de variables de color/tipografía.
+   TODO color en el resto del CSS debe referenciar estas variables,
+   nunca un valor hex suelto — así el modo oscuro funciona en toda
+   la app con un solo selector [data-tema="oscuro"].
+   ========================================================================== */
+
+:root {
+  /* --- Paleta: tema claro (por defecto) --- */
+  --color-fondo: #f7f8fa;
+  --color-superficie: #ffffff;
+  --color-superficie-alt: #eef1f5;
+  --color-texto: #1c2430;
+  --color-texto-suave: #5a6472;
+  --color-borde: #dde2e8;
+
+  --color-primario: #2f6f5e;       /* verde bosque — acción principal */
+  --color-primario-hover: #255a4c;
+  --color-acento: #b3742c;         /* ámbar cálido — acento secundario, no botones primarios */
+  --color-autor: #1c4a3a;          /* verde oscuro, más profundo que el primario — para la firma de autoría */
+
+  --color-exito: #2f7d4f;
+  --color-advertencia: #b3742c;
+  --color-error: #b0413e;
+
+  /* Badges de dificultad */
+  --nivel-basico: #3d7a52;
+  --nivel-intermedio: #b3742c;
+  --nivel-avanzado: #a83e3e;
+
+  /* Tipografía: par serif clínico (títulos) + sans-serif neutro (cuerpo).
+     Se usan pilas de fuentes del sistema a propósito — la app debe
+     funcionar 100% offline (file://) y no puede depender de que haya
+     internet para descargar una tipografía web. */
+  --fuente-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --fuente-cuerpo: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fuente-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --radio-base: 8px;
+  --sombra-card: 0 1px 3px rgba(20, 24, 30, 0.08), 0 1px 2px rgba(20, 24, 30, 0.06);
+
+  /* Escala de espaciado — usar estas variables en vez de valores sueltos
+     mantiene el ritmo vertical consistente entre módulos futuros. */
+  --espacio-xs: 0.35rem;
+  --espacio-sm: 0.65rem;
+  --espacio-md: 1.1rem;
+  --espacio-lg: 1.75rem;
+  --espacio-xl: 2.75rem;
+}
+
+:root[data-tema="oscuro"] {
+  --color-fondo: #14181d;
+  --color-superficie: #1c2229;
+  --color-superficie-alt: #232a32;
+  --color-texto: #e7ebef;
+  --color-texto-suave: #9aa5b1;
+  --color-borde: #2d353e;
+
+  --color-primario: #4f9c85;
+  --color-primario-hover: #63b298;
+  --color-acento: #d4954c;
+  --color-autor: #6fcaa8;
+
+  --color-exito: #4f9c6e;
+  --color-advertencia: #d4954c;
+  --color-error: #d2665f;
+
+  --nivel-basico: #4f9c6e;
+  --nivel-intermedio: #d4954c;
+  --nivel-avanzado: #d2665f;
+
+  --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.5em 0;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+/* Utilidad de accesibilidad: mantener foco de teclado siempre visible */
+:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primario);
+  color: white;
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento — aplica a
+   cualquier animación que se agregue en toda la app, presente o futura. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
