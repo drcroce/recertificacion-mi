@@ -8,10 +8,13 @@
  * síncope, valvulopatías, urgencias cardiovasculares y ECG básico —
  * los temas de mayor peso relativo en la mayoría de esos blueprints.
  *
- * Referencias verificadas como vigentes al momento de escribir este
- * lote (julio 2026): ESC 2023 ACS, ESC 2024 AF, ESC 2023 focused
- * update de IC (sobre ESC 2021), ACC/AHA 2017 HTA, ESC 2019 TEP,
- * ESC/EACTS 2021 valvulopatías, ESC 2018 síncope.
+ * Referencias verificadas como vigentes tras revisión de septiembre
+ * 2026: ESC 2023 ACS, ESC 2024 AF, ESC 2026 IC (reemplaza al focused
+ * update 2023 sobre la ESC 2021; elimina la categoría HFmrEF), ESC
+ * 2024 HTA (reemplaza a ACC/AHA 2017 como referencia principal),
+ * ESC/EAS 2025 focused update de dislipidemia (sobre la 2019), ESC
+ * 2019 TEP, ESC/EACTS 2025 valvulopatías (reemplaza a la 2021), ESC
+ * 2018 síncope.
  * ------------------------------------------------------------------
  */
 
@@ -160,7 +163,7 @@ const PREGUNTAS_CARDIOLOGIA = [
     },
     respuestaCorrecta: "B",
     explicacion:
-      "El estándar actual de tratamiento para HFrEF es la 'terapia cuádruple de pilares': un ARNI (preferido sobre IECA cuando es posible) o IECA, un betabloqueante, un antagonista del receptor de mineralocorticoides (ARM) y un inhibidor de SGLT2 (dapagliflozina o empagliflozina), iniciados y titulados de forma temprana y en paralelo cuando sea posible, no de forma secuencial estricta.",
+      "El estándar actual de tratamiento para HFrEF es la terapia con los cuatro pilares fundamentales —ahora denominada 'terapia médica fundacional' (FMT) en la guía ESC 2026—: un ARNI (preferido sobre IECA cuando es posible) o IECA, un betabloqueante, un antagonista del receptor de mineralocorticoides (ARM) y un inhibidor de SGLT2 (dapagliflozina o empagliflozina), iniciados y titulados de forma temprana y en paralelo cuando sea posible, no de forma secuencial estricta.",
     justificacionDistractores: {
       A: "Esperar a maximizar un solo fármaco antes de iniciar los demás retrasa beneficios comprobados en mortalidad; la guía prioriza iniciar los cuatro pilares tempranamente.",
       C: "La digoxina puede considerarse en casos seleccionados (por ejemplo, con FA concomitante) pero no es el siguiente paso estándar antes de completar la terapia cuádruple.",
@@ -169,9 +172,10 @@ const PREGUNTAS_CARDIOLOGIA = [
     },
     pearls: [
       "Los cuatro pilares de HFrEF (ARNI/IECA, betabloqueante, ARM, iSGLT2) reducen mortalidad y hospitalizaciones; el objetivo es iniciarlos todos tempranamente, no de forma escalonada lenta.",
+      "La guía ESC 2026 elimina la categoría HFmrEF: ahora HFrEF se define como FEVI <50% con síntomas/signos de IC, y estos cuatro pilares (FMT) aplican a todo ese grupo, incluyendo a los pacientes antes clasificados como HFmrEF (FEVI 41-49%).",
     ],
     referencias: [
-      { guia: "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure", anio: 2023, organizacion: "ESC" },
+      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC" },
     ],
   },
   {
@@ -191,18 +195,19 @@ const PREGUNTAS_CARDIOLOGIA = [
     },
     respuestaCorrecta: "C",
     explicacion:
-      "La actualización focalizada 2023 de la guía ESC de insuficiencia cardiaca otorgó recomendación Clase I, nivel de evidencia A, a los inhibidores de SGLT2 (dapagliflozina y empagliflozina) tanto en HFmrEF como en HFpEF, basada en los ensayos DELIVER y EMPEROR-Preserved, que demostraron reducción significativa de hospitalizaciones por IC y muerte cardiovascular en estos fenotipos.",
+      "Los inhibidores de SGLT2 (dapagliflozina y empagliflozina) tienen recomendación Clase I en HFpEF, basada en los ensayos DELIVER y EMPEROR-Preserved, que demostraron reducción significativa de hospitalizaciones por IC y muerte cardiovascular en este fenotipo. En la guía ESC 2026, junto con los ARM, conforman la 'terapia médica fundacional' (FMT) específica para HFpEF (recordar que la categoría HFmrEF fue eliminada: hoy solo se distingue HFrEF, FEVI <50%, de HFpEF, FEVI ≥50%).",
     justificacionDistractores: {
       A: "Los IECA no han demostrado el mismo nivel de beneficio en HFpEF que en HFrEF; no tienen la misma recomendación Clase I en este fenotipo.",
-      B: "Los ARM no tienen recomendación Clase I como primera línea en HFpEF en la guía actual; su evidencia en este fenotipo es menos robusta que la de los iSGLT2.",
+      B: "Los ARM sí cuentan con recomendación Clase I en la guía ESC 2026, pero para IC crónica independientemente de la FEVI (junto a los iSGLT2 forman la FMT de HFpEF), no como monoterapia de primera línea por sí sola antes que el resto del tratamiento.",
       D: "La digoxina no está indicada de rutina en HFpEF; su uso se limita a control de frecuencia en FA concomitante.",
       E: "Los nitratos de acción prolongada no han demostrado beneficio pronóstico en HFpEF y pueden incluso empeorar la capacidad funcional en algunos estudios.",
     },
     pearls: [
       "DELIVER (dapagliflozina) y EMPEROR-Preserved (empagliflozina) son los ensayos pivote que cambiaron el manejo de HFpEF: los iSGLT2 ahora son pilar en todo el espectro de fracción de eyección.",
+      "La guía ESC 2026 asigna Clase I a los ARM en IC crónica independientemente de la FEVI: en HFpEF, la FMT queda conformada por iSGLT2 + ARM.",
     ],
     referencias: [
-      { guia: "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure", anio: 2023, organizacion: "ESC" },
+      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC" },
     ],
   },
   {
@@ -215,25 +220,26 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Mujer de 50 años, sin comorbilidades, con presión arterial confirmada en consultorio de 148/92 mmHg en dos visitas separadas, sin daño de órgano blanco. ¿Cuál es la conducta inicial más apropiada?",
     opciones: {
       A: "Iniciar de inmediato triple terapia antihipertensiva combinada",
-      B: "Indicar cambios en el estilo de vida (reducción de sodio, ejercicio, peso) e iniciar farmacoterapia si no hay control tras un periodo razonable de intervención no farmacológica, o considerar iniciar farmacoterapia junto con las medidas de estilo de vida según el riesgo",
+      B: "Confirmar el diagnóstico de hipertensión (PA ≥140/90 mmHg) e iniciar de forma conjunta cambios en el estilo de vida (reducción de sodio, ejercicio, peso) y farmacoterapia, dado que la guía actual recomienda ambas medidas desde el inicio en todo paciente con hipertensión confirmada, independientemente del riesgo",
       C: "No requiere ninguna intervención porque no tiene daño de órgano blanco",
       D: "Iniciar únicamente un diurético tiazídico sin recomendar cambios de estilo de vida",
       E: "Referir directamente a evaluación de hipertensión secundaria antes de cualquier tratamiento",
     },
     respuestaCorrecta: "B",
     explicacion:
-      "En hipertensión grado 1 (140-159/90-99 mmHg) sin daño de órgano blanco ni comorbilidades de alto riesgo, las guías recomiendan iniciar con modificación del estilo de vida, con inicio de farmacoterapia si no se logra control en un plazo razonable o de forma concomitante según el riesgo cardiovascular global del paciente. El manejo no farmacológico es la base inicial en el riesgo bajo-moderado.",
+      "Con una PA confirmada de 148/92 mmHg en dos visitas, la paciente cumple criterio de hipertensión (≥140/90 mmHg). La guía ESC 2024 de manejo de presión arterial elevada e hipertensión recomienda, para todo paciente con hipertensión ya confirmada, iniciar de manera conjunta e inmediata tanto las medidas de estilo de vida como la farmacoterapia (recomendación Clase I), independientemente de la edad o del riesgo cardiovascular global; ya no se plantea como norma un periodo de prueba solo con estilo de vida antes de fármaco en este escalón (esa secuencia de 3 meses de estilo de vida antes de decidir fármaco se reserva para las personas con 'PA elevada', 120-139/70-89 mmHg, con riesgo cardiovascular alto).",
     justificacionDistractores: {
-      A: "La triple terapia inmediata está reservada para hipertensión grado 2-3 o muy alto riesgo; es excesiva como primer paso en HTA grado 1 sin daño de órgano blanco.",
+      A: "La triple terapia inmediata está reservada para hipertensión grado 2-3 o muy alto riesgo; es excesiva como primer paso en esta paciente.",
       C: "Una presión de 148/92 mmHg confirmada ya cumple criterio diagnóstico de hipertensión y requiere intervención, incluso sin daño de órgano blanco documentado.",
-      D: "Omitir las medidas de estilo de vida contradice el enfoque recomendado, que siempre las incluye como base del tratamiento independientemente de si se agrega fármaco.",
-      E: "La hipertensión secundaria se investiga ante hallazgos sugestivos (edad de inicio atípica, resistencia al tratamiento, hallazgos clínicos específicos), no de rutina en toda HTA grado 1 sin esas características.",
+      D: "Omitir las medidas de estilo de vida contradice el enfoque recomendado, que siempre las incluye como base del tratamiento junto con el fármaco, no en su lugar.",
+      E: "La hipertensión secundaria se investiga ante hallazgos sugestivos (edad de inicio atípica, resistencia al tratamiento, hallazgos clínicos específicos), no de rutina en toda hipertensión sin esas características.",
     },
     pearls: [
-      "El umbral diagnóstico y las metas de tratamiento varían levemente entre guías (ACC/AHA vs. ESC), pero el pilar de estilo de vida en HTA grado 1 de bajo riesgo es consistente en ambas.",
+      "La guía ESC 2024 introduce la categoría 'PA elevada' (120-139/70-89 mmHg) junto a la hipertensión (≥140/90 mmHg); solo en 'PA elevada' con alto riesgo se reserva un ensayo de 3 meses de estilo de vida antes de decidir sobre fármaco. En hipertensión ya confirmada, estilo de vida y fármaco se inician juntos desde el principio.",
+      "La meta de PA sistólica en la mayoría de los pacientes tratados es ahora 120-129 mmHg (estrategia 'opt-out' para frágiles, ≥85 años, hipotensión ortostática sintomática o expectativa de vida limitada).",
     ],
     referencias: [
-      { guia: "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults", anio: 2017, organizacion: "ACC/AHA" },
+      { guia: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension", anio: 2024, organizacion: "ESC" },
     ],
   },
   {
@@ -261,10 +267,10 @@ const PREGUNTAS_CARDIOLOGIA = [
       E: "Sí existe una meta numérica específica y bien definida; no basta con 'continuar la estatina' sin verificar si se alcanzó el objetivo.",
     },
     pearls: [
-      "En prevención secundaria de muy alto riesgo, si la estatina de alta intensidad no alcanza la meta, el siguiente paso es agregar ezetimiba, y si aún no se alcanza, considerar un inhibidor de PCSK9.",
+      "La actualización focalizada 2025 de la guía ESC/EAS mantiene sin cambios estas metas de LDL por estrato de riesgo, pero ahora favorece la estrategia 'fire to target': iniciar terapia de combinación (estatina + ezetimiba ± inhibidor de PCSK9) de forma más temprana y agresiva en muy alto riesgo, en lugar del escalonamiento estrictamente secuencial de la versión 2019.",
     ],
     referencias: [
-      { guia: "2019 ESC/EAS Guidelines for the management of dyslipidaemias", anio: 2019, organizacion: "ESC/EAS" },
+      { guia: "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias", anio: 2025, organizacion: "ESC/EAS" },
     ],
   },
   {
@@ -419,9 +425,10 @@ const PREGUNTAS_CARDIOLOGIA = [
     pearls: [
       "La tríada clásica de la estenosis aórtica sintomática es angina, síncope y disnea (insuficiencia cardiaca) — su aparición marca un cambio pronóstico crítico que indica intervención.",
       "El pulso parvus et tardus (débil y retrasado) es un hallazgo clásico al examen físico en estenosis aórtica severa.",
+      "La guía ESC/EACTS 2025 va más allá de este caso (ya claramente sintomático) y amplía la indicación de intervención incluso a pacientes asintomáticos con estenosis aórtica severa de alto gradiente y FEVI preservada, si el riesgo del procedimiento es bajo.",
     ],
     referencias: [
-      { guia: "2021 ESC/EACTS Guidelines for the management of valvular heart disease", anio: 2021, organizacion: "ESC/EACTS" },
+      { guia: "2025 ESC/EACTS Guidelines for the management of valvular heart disease", anio: 2025, organizacion: "ESC/EACTS" },
     ],
   },
   {
