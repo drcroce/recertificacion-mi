@@ -83,7 +83,9 @@ const MedIntRenderPregunta = (function () {
     const referenciasHTML = pregunta.referencias
       .map(
         (ref) =>
-          `<li>${escapar(ref.guia)} — ${escapar(ref.organizacion)}, ${escapar(String(ref.anio))}</li>`
+          `<li><strong>${escapar(ref.guia)}</strong> — ${escapar(ref.organizacion)}, ${escapar(String(ref.anio))}${
+            ref.comentario ? `<br><span class="referencia-comentario">${escapar(ref.comentario)}</span>` : ""
+          }</li>`
       )
       .join("");
 
