@@ -11,10 +11,19 @@
  * Referencias verificadas como vigentes tras revisión de septiembre
  * 2026: ESC 2023 ACS, ESC 2024 AF, ESC 2026 IC (reemplaza al focused
  * update 2023 sobre la ESC 2021; elimina la categoría HFmrEF), ESC
- * 2024 HTA (reemplaza a ACC/AHA 2017 como referencia principal),
- * ESC/EAS 2025 focused update de dislipidemia (sobre la 2019), ESC
- * 2019 TEP, ESC/EACTS 2025 valvulopatías (reemplaza a la 2021), ESC
- * 2018 síncope.
+ * 2024 HTA, ESC/EAS 2025 focused update de dislipidemia (sobre la
+ * 2019), ESC 2019 TEP, ESC/EACTS 2025 valvulopatías (reemplaza a la
+ * 2021), ESC 2018 síncope.
+ *
+ * Desde esta revisión, cada pregunta cita también la guía ACC/AHA
+ * (o multisociedad americana) equivalente cuando existe, con un
+ * comentario que indica si converge con la ESC o si hay una
+ * diferencia real entre sociedades (p. ej. CHA2DS2-VA vs VASc en FA,
+ * umbral diagnóstico de HTA, clase de recomendación de iSGLT2 en
+ * HFpEF, score HCM Risk-SCD vs lista de factores de riesgo mayores,
+ * o el nuevo esquema de 5 categorías del AHA/ACC 2026 para TEP).
+ * Cuando no existe guía ACC/AHA dedicada al tema (pericarditis,
+ * taponamiento, hiperpotasemia), se indica explícitamente.
  * ------------------------------------------------------------------
  */
 
@@ -48,7 +57,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El objetivo de contacto médico-balón es menor a 120 minutos; si no es alcanzable, fibrinólisis dentro de los primeros 10 minutos del diagnóstico.",
     ],
     referencias: [
-      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC" },
+      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC", comentario: "PCI primaria si contacto médico-balón <120 min; si no, fibrinólisis. Guía europea vigente para SCA." },
+      { guia: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes", anio: 2025, organizacion: "ACC/AHA", comentario: "Mismo umbral de 120 min desde el primer contacto médico y meta puerta-balón ≤90 min. Ambas convergen; cualquiera sustenta esta conducta." },
     ],
   },
   {
@@ -80,7 +90,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Muy alto riesgo = invasiva inmediata (<2h); alto riesgo = invasiva temprana (<24h); riesgo intermedio = invasiva durante la hospitalización (<72h).",
     ],
     referencias: [
-      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC" },
+      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC", comentario: "Define invasiva inmediata (<2h), temprana (<24h) y electiva (<72h) según riesgo (GRACE)." },
+      { guia: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes", anio: 2025, organizacion: "ACC/AHA", comentario: "Documento único que cubre STEMI y SCASEST, con criterios de riesgo equivalentes para las mismas ventanas de tiempo. Convergen; cualquiera aplica igual en este caso." },
     ],
   },
   {
@@ -112,7 +123,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El score CHA2DS2-VA reemplaza al CHA2DS2-VASc, eliminando el punto por sexo femenino como factor de riesgo independiente.",
     ],
     referencias: [
-      { guia: "2024 ESC Guidelines for the management of atrial fibrillation", anio: 2024, organizacion: "ESC/EACTS" },
+      { guia: "2024 ESC Guidelines for the management of atrial fibrillation", anio: 2024, organizacion: "ESC/EACTS", comentario: "Usa CHA2DS2-VA, que elimina el punto por sexo femenino como factor de riesgo independiente." },
+      { guia: "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation", anio: 2023, organizacion: "ACC/AHA/ACCP/HRS", comentario: "Todavía usa CHA2DS2-VASc (conserva el punto por sexo femenino). Es una diferencia real entre sociedades; en este paciente varón el resultado final no cambia (alto riesgo con cualquiera de los dos scores), así que cualquiera sustenta anticoagular." },
     ],
   },
   {
@@ -143,7 +155,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "AF-CARE: Comorbidities → Avoid stroke → Reduce symptoms → Evaluation. El orden refleja la evidencia de que tratar comorbilidades mejora el éxito de las terapias posteriores.",
     ],
     referencias: [
-      { guia: "2024 ESC Guidelines for the management of atrial fibrillation", anio: 2024, organizacion: "ESC/EACTS" },
+      { guia: "2024 ESC Guidelines for the management of atrial fibrillation", anio: 2024, organizacion: "ESC/EACTS", comentario: "El marco AF-CARE (Comorbidities, Avoid stroke, Reduce symptoms, Evaluation) es terminología propia de esta guía." },
+      { guia: "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation", anio: 2023, organizacion: "ACC/AHA/ACCP/HRS", comentario: "No usa el acrónimo AF-CARE, pero comparte el principio de fondo (tratar comorbilidades como base). Para esta pregunta específica se necesita conocer la guía ESC 2024, ya que el acrónimo y su orden son exclusivos de ella." },
     ],
   },
   {
@@ -175,7 +188,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La guía ESC 2026 elimina la categoría HFmrEF: ahora HFrEF se define como FEVI <50% con síntomas/signos de IC, y estos cuatro pilares (FMT) aplican a todo ese grupo, incluyendo a los pacientes antes clasificados como HFmrEF (FEVI 41-49%).",
     ],
     referencias: [
-      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC" },
+      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC", comentario: "Los cuatro pilares se denominan ahora FMT (terapia médica fundacional)." },
+      { guia: "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure", anio: 2022, organizacion: "AHA/ACC/HFSA", comentario: "Recomienda los mismos cuatro pilares (ARNI/IECA, betabloqueante, ARM, iSGLT2), iniciados y titulados en paralelo. Ambas convergen totalmente en el manejo farmacológico de HFrEF." },
     ],
   },
   {
@@ -207,7 +221,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La guía ESC 2026 asigna Clase I a los ARM en IC crónica independientemente de la FEVI: en HFpEF, la FMT queda conformada por iSGLT2 + ARM.",
     ],
     referencias: [
-      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC" },
+      { guia: "2026 ESC Guidelines for the management of heart failure", anio: 2026, organizacion: "ESC", comentario: "Da recomendación Clase I tanto a iSGLT2 como a ARM en HFpEF (conforman la FMT de este fenotipo)." },
+      { guia: "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure", anio: 2022, organizacion: "AHA/ACC/HFSA", comentario: "Dio a los iSGLT2 recomendación Clase 2a (no Clase I) en HFpEF, un grado más débil que la ESC. Si el examen especifica 'según la guía ACC/AHA', la respuesta correcta sería Clase 2a, no Clase I; conviene verificar cuál sociedad pide el enunciado." },
     ],
   },
   {
@@ -239,7 +254,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La meta de PA sistólica en la mayoría de los pacientes tratados es ahora 120-129 mmHg (estrategia 'opt-out' para frágiles, ≥85 años, hipotensión ortostática sintomática o expectativa de vida limitada).",
     ],
     referencias: [
-      { guia: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension", anio: 2024, organizacion: "ESC" },
+      { guia: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension", anio: 2024, organizacion: "ESC", comentario: "Recomienda iniciar estilo de vida y fármaco juntos en hipertensión confirmada (≥140/90), independientemente del riesgo." },
+      { guia: "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults", anio: 2017, organizacion: "ACC/AHA", comentario: "Define hipertensión desde 130/80 mmHg; con 148/92 esta paciente ya es HTA Estadio 2 según este criterio, para lo cual el ACC/AHA recomienda iniciar de entrada 2 fármacos de clases distintas (terapia combinada), un enfoque aún más agresivo que el europeo. En Ecuador, donde el MSP suele alinearse con criterios ACC/AHA, esta guía es probablemente la más relevante para decidir cuántos fármacos iniciar." },
     ],
   },
   {
@@ -270,7 +286,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La actualización focalizada 2025 de la guía ESC/EAS mantiene sin cambios estas metas de LDL por estrato de riesgo, pero ahora favorece la estrategia 'fire to target': iniciar terapia de combinación (estatina + ezetimiba ± inhibidor de PCSK9) de forma más temprana y agresiva en muy alto riesgo, en lugar del escalonamiento estrictamente secuencial de la versión 2019.",
     ],
     referencias: [
-      { guia: "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias", anio: 2025, organizacion: "ESC/EAS" },
+      { guia: "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias", anio: 2025, organizacion: "ESC/EAS", comentario: "Mantiene la meta de LDL <55 mg/dL en muy alto riesgo, con estrategia de combinación temprana ('fire to target')." },
+      { guia: "2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol", anio: 2018, organizacion: "ACC/AHA (multisociedad)", comentario: "No fija una meta numérica única, sino un umbral de acción: en muy alto riesgo, si el LDL persiste ≥70 mg/dL pese a estatina de alta intensidad, recomienda agregar ezetimiba y luego considerar un iPCSK9. En este caso (LDL 78 mg/dL) ambas guías llevan a la misma decisión: intensificar tratamiento." },
     ],
   },
   {
@@ -301,7 +318,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La estratificación de riesgo en síncope se basa en historia clínica, examen físico y ECG; la mayoría de los síncopes reflejos de bajo riesgo no requieren estudios avanzados.",
     ],
     referencias: [
-      { guia: "2018 ESC Guidelines for the diagnosis and management of syncope", anio: 2018, organizacion: "ESC" },
+      { guia: "2018 ESC Guidelines for the diagnosis and management of syncope", anio: 2018, organizacion: "ESC", comentario: "Clasifica este cuadro como síncope reflejo de bajo riesgo, sin necesidad de estudios extensos." },
+      { guia: "2017 ACC/AHA/HRS Guideline for the Evaluation and Management of Patients With Syncope", anio: 2017, organizacion: "ACC/AHA/HRS", comentario: "Coincide en que el síncope vasovagal típico de bajo riesgo no requiere hospitalización ni estudios avanzados; el manejo es educativo. Ambas guías convergen." },
     ],
   },
   {
@@ -333,7 +351,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El dolor de la pericarditis clásicamente mejora al sentarse e inclinarse hacia adelante, y empeora en decúbito.",
     ],
     referencias: [
-      { guia: "2015 ESC Guidelines for the diagnosis and management of pericardial diseases", anio: 2015, organizacion: "ESC" },
+      { guia: "2015 ESC Guidelines for the diagnosis and management of pericardial diseases", anio: 2015, organizacion: "ESC", comentario: "AINE en dosis antiinflamatoria + colchicina como primera línea; sigue siendo la referencia internacional vigente para este tema." },
+      { guia: "No existe una guía dedicada de enfermedades pericárdicas del ACC/AHA", anio: 2015, organizacion: "ACC/AHA (sin guía específica)", comentario: "El ACC/AHA no ha publicado una guía propia de pericarditis/derrame pericárdico; en la práctica clínica estadounidense y latinoamericana se remite a esta misma guía ESC 2015 como referencia internacional. No hay divergencia porque no existe alternativa americana que comparar." },
     ],
   },
   {
@@ -364,7 +383,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Regla mnemotécnica: en Wenckebach 'el PR crece y crece hasta que un QRS se pierde'; en Mobitz II el PR es fijo hasta que, sin aviso, un QRS se pierde.",
     ],
     referencias: [
-      { guia: "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy", anio: 2021, organizacion: "ESC" },
+      { guia: "2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy", anio: 2021, organizacion: "ESC", comentario: "Clasifica el bloqueo AV Mobitz I (Wenckebach) como generalmente nodal y de buen pronóstico." },
+      { guia: "2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay", anio: 2018, organizacion: "ACC/AHA/HRS", comentario: "Usa la misma clasificación electrocardiográfica (Mobitz I/Wenckebach vs Mobitz II) y coincide en el pronóstico relativamente benigno del Mobitz I nodal. Convergen completamente." },
     ],
   },
   {
@@ -395,7 +415,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El gluconato de calcio IV actúa en minutos pero su efecto dura solo 30-60 minutos: siempre debe seguirse de medidas para bajar el potasio real (insulina-glucosa, salbutamol, diálisis).",
     ],
     referencias: [
-      { guia: "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults", anio: 2023, organizacion: "UK Kidney Association" },
+      { guia: "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults", anio: 2023, organizacion: "UK Kidney Association", comentario: "Guía específica de hiperpotasemia aguda, de referencia internacional en nefrología." },
+      { guia: "No existe una guía ACC/AHA dedicada a hiperpotasemia", anio: 2023, organizacion: "ACC/AHA (sin guía específica)", comentario: "El manejo de hiperpotasemia es liderado por sociedades de nefrología, no por ACC/AHA. Los mismos principios de estabilización de membrana con calcio se recogen en los protocolos de reanimación cardiopulmonar (ACLS) de la AHA, que coinciden con esta conducta." },
     ],
   },
   {
@@ -428,7 +449,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "La guía ESC/EACTS 2025 va más allá de este caso (ya claramente sintomático) y amplía la indicación de intervención incluso a pacientes asintomáticos con estenosis aórtica severa de alto gradiente y FEVI preservada, si el riesgo del procedimiento es bajo.",
     ],
     referencias: [
-      { guia: "2025 ESC/EACTS Guidelines for the management of valvular heart disease", anio: 2025, organizacion: "ESC/EACTS" },
+      { guia: "2025 ESC/EACTS Guidelines for the management of valvular heart disease", anio: 2025, organizacion: "ESC/EACTS", comentario: "Amplía la indicación de intervención incluso a casos asintomáticos de bajo riesgo con estenosis severa de alto gradiente." },
+      { guia: "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease", anio: 2020, organizacion: "ACC/AHA", comentario: "Coincide en indicar reemplazo valvular (quirúrgico o TAVI) en estenosis aórtica severa sintomática independientemente de la FEVI; usa una clasificación por etapas (A-D) similar en concepto a la que la ESC 2025 ahora también enfatiza. Convergen en la conducta de este caso." },
     ],
   },
   {
@@ -460,7 +482,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "A diferencia del shock hipovolémico, en el shock cardiogénico la administración agresiva de líquidos suele estar contraindicada por el riesgo de empeorar la congestión.",
     ],
     referencias: [
-      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC" },
+      { guia: "2023 ESC Guidelines for the management of acute coronary syndromes", anio: 2023, organizacion: "ESC", comentario: "En shock cardiogénico post-IAM, prioriza revascularización urgente de la arteria culpable." },
+      { guia: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes", anio: 2025, organizacion: "ACC/AHA", comentario: "Mismo enfoque: PCI urgente de la arteria culpable y soporte hemodinámico individualizado, evitando sobrecarga de volumen. Convergen completamente." },
     ],
   },
   {
@@ -492,7 +515,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "En TEP normotenso, la disfunción del ventrículo derecho más biomarcadores positivos define riesgo intermedio-alto, que requiere monitorización estrecha por posible deterioro.",
     ],
     referencias: [
-      { guia: "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism", anio: 2019, organizacion: "ESC" },
+      { guia: "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism", anio: 2019, organizacion: "ESC", comentario: "Clasifica en 4 categorías (bajo / intermedio-bajo / intermedio-alto / alto riesgo) según hemodinamia, disfunción de VD y biomarcadores." },
+      { guia: "2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults", anio: 2026, organizacion: "AHA/ACC (multisociedad)", comentario: "Guía muy reciente que reemplaza el esquema europeo de 4 niveles por 5 categorías clínicas (A-E). Este paciente, con hipotensión sostenida, correspondería a la categoría E (máximo riesgo), equivalente al 'alto riesgo' de la ESC. Por ser la más actualizada, es la más pertinente de citar en un examen reciente, aunque el concepto de fondo (inestabilidad hemodinámica = reperfusión urgente) es igual en ambas." },
     ],
   },
   {
@@ -524,7 +548,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El mavacamten (inhibidor de la miosina cardiaca) es una opción terapéutica más reciente para pacientes sintomáticos con miocardiopatía hipertrófica obstructiva pese a tratamiento médico óptimo.",
     ],
     referencias: [
-      { guia: "2023 ESC Guidelines for the Management of Cardiomyopathies", anio: 2023, organizacion: "ESC" },
+      { guia: "2023 ESC Guidelines for the Management of Cardiomyopathies", anio: 2023, organizacion: "ESC", comentario: "Usa el score numérico HCM Risk-SCD (riesgo estimado a 5 años) para decidir sobre desfibrilador implantable." },
+      { guia: "2024 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy", anio: 2024, organizacion: "AHA/ACC (multisociedad)", comentario: "No usa un score numérico; aplica una lista de factores de riesgo mayores (antecedente familiar de muerte súbita, grosor septal ≥30 mm, síncope inexplicado, TVNS, aneurisma apical, FEVI <50%). Es una diferencia metodológica real entre sociedades; conviene precisar en el examen si piden el score europeo o el listado americano." },
     ],
   },
   {
@@ -556,7 +581,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El objetivo hemodinámico inicial en cualquier disección aórtica aguda es reducir el estrés de la pared aórtica: presión sistólica 100-120 mmHg y frecuencia cardiaca 60-80 lpm, típicamente con betabloqueante intravenoso como primera línea.",
     ],
     referencias: [
-      { guia: "2024 ESC Guidelines for the Management of Peripheral Arterial and Aortic Diseases", anio: 2024, organizacion: "ESC" },
+      { guia: "2024 ESC Guidelines for the Management of Peripheral Arterial and Aortic Diseases", anio: 2024, organizacion: "ESC", comentario: "Tipo A (aorta ascendente) = cirugía urgente; tipo B no complicado = manejo médico." },
+      { guia: "2022 ACC/AHA/AATS/ACR/ASA/SCA/SCAI/SIR/STS/SVM Guideline for the Diagnosis and Management of Aortic Disease", anio: 2022, organizacion: "ACC/AHA (multisociedad)", comentario: "Misma clasificación por tipo (A/B) y misma indicación de cirugía urgente en tipo A. Convergen completamente." },
     ],
   },
   {
@@ -587,7 +613,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "El pulso paradójico se define como una caída de la presión arterial sistólica mayor a 10 mmHg durante la inspiración; refleja la interdependencia ventricular exagerada que ocurre cuando el pericardio a tensión limita el llenado cardiaco.",
     ],
     referencias: [
-      { guia: "2015 ESC Guidelines for the Diagnosis and Management of Pericardial Diseases", anio: 2015, organizacion: "ESC" },
+      { guia: "2015 ESC Guidelines for the Diagnosis and Management of Pericardial Diseases", anio: 2015, organizacion: "ESC", comentario: "Describe la tríada de Beck y el pulso paradójico como hallazgos clásicos de taponamiento cardiaco." },
+      { guia: "No existe una guía dedicada de enfermedades pericárdicas del ACC/AHA", anio: 2015, organizacion: "ACC/AHA (sin guía específica)", comentario: "Igual que en pericarditis aguda, el ACC/AHA no tiene guía propia sobre taponamiento; la comunidad americana también usa esta guía ESC 2015 como referencia. No hay divergencia que comparar." },
     ],
   },
   {
@@ -619,7 +646,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Siempre debe buscarse y corregirse la causa del QT prolongado (fármacos, alteraciones electrolíticas como hipokalemia/hipomagnesemia, bradicardia marcada) además del tratamiento agudo del episodio.",
     ],
     referencias: [
-      { guia: "2022 ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death", anio: 2022, organizacion: "ESC" },
+      { guia: "2022 ESC Guidelines for the Management of Patients with Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death", anio: 2022, organizacion: "ESC", comentario: "Magnesio IV de primera línea en torsades de pointes, independiente del nivel sérico." },
+      { guia: "2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death", anio: 2017, organizacion: "AHA/ACC/HRS", comentario: "Misma recomendación de magnesio IV como primera línea en torsades de pointes. Convergen completamente." },
     ],
   },
   {
@@ -650,7 +678,8 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Un ITB >1.40 no descarta enfermedad arterial periférica; sugiere arterias no compresibles (frecuente en diabetes o enfermedad renal crónica por calcificación arterial) y requiere una prueba alternativa, como el índice dedo-brazo.",
     ],
     referencias: [
-      { guia: "2024 ESC Guidelines for the Management of Peripheral Arterial and Aortic Diseases", anio: 2024, organizacion: "ESC" },
+      { guia: "2024 ESC Guidelines for the Management of Peripheral Arterial and Aortic Diseases", anio: 2024, organizacion: "ESC", comentario: "ITB ≤0.90 confirma el diagnóstico; primera línea no invasiva de tamizaje." },
+      { guia: "2024 ACC/AHA/AACVPR/APMA/ABC/SCAI/SVM/SVN/SVS/SIR/VESS Guideline for the Management of Lower Extremity Peripheral Artery Disease", anio: 2024, organizacion: "ACC/AHA (multisociedad)", comentario: "Misma prueba de primera línea (ITB) y mismo umbral diagnóstico. Publicada el mismo año que la europea; convergen completamente." },
     ],
   },
 ];
