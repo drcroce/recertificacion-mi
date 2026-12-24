@@ -31,6 +31,8 @@ const PREGUNTAS_NEUROLOGIA = [
     },
     pearls: [
       "'Tiempo es cerebro': cada minuto de retraso en la reperfusión se asocia a pérdida de tejido cerebral viable; los objetivos de tiempo puerta-aguja son un indicador clave de calidad en el manejo del ictus agudo.",
+      "Dosis: tenecteplasa 0.25 mg/kg en bolo único (máximo 25 mg), o alteplasa 0.9 mg/kg (máximo 90 mg), 10% en bolo y el resto en 60 minutos.",
+      "Con imagen avanzada, la guía de 2026 admite trombólisis en pacientes seleccionados entre 4.5 y 9 horas o con inicio desconocido.",
     ],
     referencias: [
       {
@@ -99,6 +101,7 @@ const PREGUNTAS_NEUROLOGIA = [
     pearls: [
       "La monitorización seriada de la capacidad vital forzada es clave en Guillain-Barré: una caída significativa predice la necesidad de soporte ventilatorio antes de que aparezca insuficiencia respiratoria franca.",
       "Regla 20-30-40 para intubar: capacidad vital <20 mL/kg, presión inspiratoria máxima menos negativa que -30 cmH2O o espiratoria máxima <40 cmH2O. Los corticoides no sirven.",
+      "Dosis en quien no camina sin ayuda: inmunoglobulina 0.4 g/kg al día por 5 días (primeras 2 semanas) o 4-5 recambios plasmáticos (primeras 4 semanas). No se combinan de forma seguida.",
     ],
     referencias: [
       {
@@ -133,12 +136,19 @@ const PREGUNTAS_NEUROLOGIA = [
     pearls: [
       "La 'cefalea en trueno' (thunderclap headache) —máxima intensidad en menos de un minuto— es una señal de alarma clásica que obliga a descartar hemorragia subaracnoidea, disección arterial cervicocefálica, y otras causas graves antes de atribuirla a una causa primaria benigna.",
       "La tomografía hecha en las primeras 6 horas, en equipo moderno y leída por un experto, tiene una sensibilidad cercana al 100%. Después de ese plazo, si es normal hay que seguir con punción lumbar o angioTC.",
+      "Confirmada la hemorragia por aneurisma, se da nimodipino oral y se trata el aneurisma. Los antifibrinolíticos de rutina no se recomiendan (guía europea 2026).",
     ],
     referencias: [
       {
         guia: "Guidelines for the Management of Aneurysmal Subarachnoid Hemorrhage",
         anio: 2023,
         organizacion: "AHA/ASA",
+      },
+      {
+        guia: "ESO/EANS/ESMINT guideline on aneurysmal subarachnoid haemorrhage",
+        organizacion: "ESO/EANS/ESMINT",
+        anio: 2026,
+        comentario: "DOI 10.1093/esj/aakag043",
       },
     ],
   },
@@ -545,8 +555,9 @@ const PREGUNTAS_NEUROLOGIA = [
       E: "Afecta el cuarto y quinto dedos y la musculatura intrínseca.",
     },
     pearls: [
-      "Los signos de Tinel (percusión sobre el túnel carpiano que reproduce los síntomas) y de Phalen (flexión sostenida de la muñeca que reproduce los síntomas) son maniobras clínicas de apoyo diagnóstico para el síndrome del túnel carpiano, aunque la electromiografía/estudios de conducción nerviosa confirman el diagnóstico y evalúan la severidad.",
+      "Los signos de Tinel (percusión sobre el túnel carpiano que reproduce los síntomas) y de Phalen (flexión sostenida de la muñeca que reproduce los síntomas) son maniobras clínicas de apoyo diagnóstico para el síndrome del túnel carpiano, pero ninguno basta por sí solo. La AAOS 2024 recomienda la escala clínica CTS-6 y deja la electromiografía o la ecografía para los casos dudosos.",
       "Si es bilateral y sin causa clara en un varón mayor, piense en amiloidosis por transtiretina. También en hipotiroidismo, diabetes, acromegalia y embarazo.",
+      "La infiltración con corticoide alivia a corto plazo, pero no da mejoría a largo plazo (AAOS 2024).",
     ],
     referencias: [
       {
@@ -565,29 +576,31 @@ const PREGUNTAS_NEUROLOGIA = [
     tipo: "Urgencias",
     enunciado: "Paciente con hemorragia intracerebral espontánea confirmada por tomografía, presión arterial sistólica de 200 mmHg al ingreso. ¿Cuál es el manejo apropiado de la presión arterial en la fase aguda?",
     opciones: {
-      A: "Bajar la sistólica de forma controlada a cerca de 140 mmHg (rango 130-150)",
+      A: "Bajar la sistólica de forma controlada a 130-140 mmHg en 30-60 minutos",
       B: "No se debe modificar la presión arterial bajo ninguna circunstancia en la hemorragia intracerebral aguda",
       C: "La presión arterial debe reducirse de forma extremadamente agresiva a menos de 100 mmHg de sistólica lo más rápido posible, sin considerar el ritmo de descenso",
       D: "El manejo de la presión arterial no tiene ninguna relación con el pronóstico en la hemorragia intracerebral",
       E: "Se debe inducir hipertensión arterial deliberada como estrategia terapéutica en toda hemorragia intracerebral",
     },
     respuestaCorrecta: "A",
-    explicacion: "En la hemorragia intracerebral aguda con presión arterial marcadamente elevada, la evidencia respalda la reducción cuidadosa y relativamente rápida de la presión arterial sistólica hacia un objetivo aproximado de 140 mmHg, ya que este enfoque se ha asociado a mejor control del crecimiento del hematoma (uno de los principales determinantes de mal pronóstico) sin un aumento significativo del riesgo de eventos isquémicos cerebrales cuando se realiza de forma cuidadosa y monitorizada.",
+    explicacion: "En la hemorragia intracerebral aguda con presión arterial marcadamente elevada, la evidencia respalda la reducción cuidadosa y relativamente rápida de la presión arterial sistólica hacia 130-140 mmHg en los 30-60 minutos siguientes al inicio del tratamiento, idealmente en las primeras 6 horas (AHA/ASA 2026), ya que este enfoque se ha asociado a mejor control del crecimiento del hematoma (uno de los principales determinantes de mal pronóstico) sin un aumento significativo del riesgo de eventos isquémicos cerebrales cuando se realiza de forma cuidadosa y monitorizada.",
     justificacionDistractores: {
       B: "No modificar la presión arterial elevada en este contexto expone al paciente a mayor riesgo de expansión del hematoma, un determinante importante de peor pronóstico funcional y mortalidad.",
-      C: "Una reducción extremadamente agresiva por debajo de 100 mmHg no es el objetivo recomendado; los estudios han evaluado objetivos más moderados (alrededor de 140 mmHg), y una reducción excesivamente agresiva podría comprometer la perfusión cerebral.",
+      C: "Una reducción extremadamente agresiva por debajo de 100 mmHg no es el objetivo recomendado; la meta es 130-140 mmHg y el tratamiento se detiene al llegar a 130, y una reducción excesivamente agresiva podría comprometer la perfusión cerebral.",
       D: "El manejo de la presión arterial sí tiene relación directa con el pronóstico, ya que influye en el riesgo de expansión del hematoma, uno de los factores más importantes asociados a peores desenlaces funcionales.",
       E: "Inducir hipertensión deliberada no es una estrategia terapéutica recomendada en hemorragia intracerebral; de hecho, la presión arterial elevada no controlada se asocia a mayor riesgo de expansión del hematoma.",
     },
     pearls: [
       "La expansión del hematoma, que ocurre con mayor frecuencia en las primeras horas tras el inicio de la hemorragia intracerebral, es uno de los predictores más importantes de mal pronóstico funcional y mortalidad, lo que subraya la importancia del manejo temprano de la presión arterial.",
-      "Guía AHA/ASA 2022: con sistólica entre 150 y 220 mmHg, meta de 140 (130-150), iniciando en las 2 primeras horas y evitando oscilaciones. Bajar de 130 puede ser dañino.",
+      "La meta de 130-140 mmHg vale para una sistólica inicial de 140 a 220 mmHg. Si pasa de 220, el descenso debe ser más lento.",
+      "Revierta la anticoagulación en la primera hora: complejo protrombínico y vitamina K 10 mg IV si toma warfarina, idarucizumab si toma dabigatrán. El andexanet ya no se comercializa en Estados Unidos. No transfunda plaquetas por el solo uso de antiagregantes.",
     ],
     referencias: [
       {
-        guia: "2022 Guideline for the Management of Patients with Spontaneous Intracerebral Hemorrhage",
-        anio: 2022,
+        guia: "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage",
         organizacion: "AHA/ASA",
+        anio: 2026,
+        comentario: "Sustituye a la de 2022. DOI 10.1161/STR.0000000000000541",
       },
     ],
   },
@@ -616,12 +629,19 @@ const PREGUNTAS_NEUROLOGIA = [
     pearls: [
       "Aunque el patrón clínico ayuda a orientar el diagnóstico diferencial, la demencia mixta (coexistencia de patología de Alzheimer y vascular) es común en la práctica clínica real, especialmente en pacientes de edad avanzada con múltiples factores de riesgo.",
       "En toda evaluación inicial descarte causas tratables: TSH, vitamina B12, depresión, fármacos anticolinérgicos, apnea del sueño e hipoacusia.",
+      "Los biomarcadores en sangre pueden sustituir al PET de amiloide o al líquido cefalorraquídeo solo si la prueba tiene sensibilidad y especificidad de 90% o más, y en consulta especializada. No sirven para tamizaje.",
     ],
     referencias: [
       {
         guia: "Alzheimer's Association clinical practice guideline for the diagnostic evaluation, testing, counseling, and disclosure of suspected Alzheimer's disease and related disorders (DETeCD-ADRD)",
         organizacion: "Alzheimer's Association",
         anio: 2025,
+      },
+      {
+        guia: "Alzheimer's Association Clinical Practice Guideline on the use of blood-based biomarkers",
+        organizacion: "Alzheimer's Association",
+        anio: 2025,
+        comentario: "DOI 10.1002/alz.70535",
       },
     ],
   },

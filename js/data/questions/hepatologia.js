@@ -23,7 +23,7 @@ const PREGUNTAS_HEPATOLOGIA = [
       E: "Diálisis de urgencia como primera línea en todos los casos",
     },
     respuestaCorrecta: "A",
-    explicacion: "El tratamiento de primera línea de la encefalopatía hepática es la lactulosa, un disacárido no absorbible que reduce la producción y absorción de amoníaco intestinal, titulada para lograr 2-3 deposiciones blandas al día. La rifaximina se agrega como terapia adicional en casos recurrentes o refractarios a lactulosa sola, pero no reemplaza a la lactulosa como primera línea.",
+    explicacion: "El tratamiento de primera línea de la encefalopatía hepática es la lactulosa, un disacárido no absorbible que reduce la producción y absorción de amoníaco intestinal, titulada para lograr 2-3 deposiciones blandas al día. La rifaximina se añade a la lactulosa, no la reemplaza: la ACG 2026 lo sugiere también en el episodio agudo, y lo recomienda si hay recurrencia pese a la lactulosa.",
     justificacionDistractores: {
       B: "La restricción proteica estricta y prolongada ya no se recomienda, ya que puede empeorar el estado nutricional del paciente cirrótico sin beneficio claro sobre la encefalopatía; se prefiere mantener un aporte proteico adecuado.",
       C: "Los antibióticos no son el tratamiento de primera línea de la encefalopatía hepática en ausencia de una infección identificada como factor precipitante; la lactulosa es el pilar inicial del tratamiento específico.",
@@ -32,13 +32,20 @@ const PREGUNTAS_HEPATOLOGIA = [
     },
     pearls: [
       "Siempre debe buscarse un factor precipitante de la encefalopatía hepática (infección, sangrado gastrointestinal, deshidratación, estreñimiento, incumplimiento de lactulosa, uso de sedantes) además de iniciar el tratamiento específico.",
-      "No restrinja proteínas: la meta es 1.2-1.5 g/kg al día. La rifaximina se añade tras el segundo episodio.",
+      "No restrinja proteínas: la meta es 1.2-1.5 g/kg al día. Después del primer episodio se deja lactulosa de mantenimiento.",
+      "No use el amoníaco para guiar el tratamiento. Si es normal en un paciente confuso, busque otra causa.",
     ],
     referencias: [
       {
+        guia: "ACG Clinical Guideline: Hepatic Encephalopathy",
+        organizacion: "ACG",
+        anio: 2026,
+        comentario: "DOI 10.14309/ajg.0000000000003899",
+      },
+      {
         guia: "Hepatic Encephalopathy in Chronic Liver Disease: Practice Guideline by the AASLD and EASL",
-        anio: 2014,
         organizacion: "AASLD/EASL",
+        anio: 2014,
       },
     ],
   },
@@ -130,11 +137,12 @@ const PREGUNTAS_HEPATOLOGIA = [
     justificacionDistractores: {
       B: "La lamivudina tiene una barrera genética baja a la resistencia, con desarrollo relativamente rápido de mutaciones de resistencia durante el tratamiento prolongado, por lo que ya no se recomienda como primera línea, siendo reemplazada por antivirales con perfiles superiores como entecavir y tenofovir.",
       C: "Sí existen tratamientos antivirales efectivos disponibles y ampliamente utilizados para la hepatitis B crónica, que logran supresión viral sostenida en la mayoría de los pacientes tratados apropiadamente.",
-      D: "El tratamiento antiviral no está indicado en todas las fases de la infección por hepatitis B crónica; por ejemplo, en la fase inmunotolerante (con ALT normal pese a alta carga viral) generalmente no se recomienda tratamiento inmediato, difiriendo según criterios específicos de cada fase.",
+      D: "No todas las fases se tratan. En la inmunotolerante (HBeAg positivo, ALT normal y ADN muy alto), la guía de 2025 sugiere tratar si hay más de 40 años, o inflamación o fibrosis significativas. En los demás se decide de forma individual.",
       E: "Los corticoides no son el tratamiento de la hepatitis B crónica activa; de hecho, la inmunosupresión sin cobertura antiviral concomitante puede precipitar una reactivación grave de la hepatitis B en portadores conocidos.",
     },
     pearls: [
       "En pacientes que requerirán inmunosupresión (por ejemplo, quimioterapia o terapias biológicas) y tienen infección por hepatitis B (incluso en fase inactiva), se recomienda iniciar profilaxis antiviral para prevenir la reactivación, un fenómeno potencialmente grave.",
+      "Sin cirrosis, el tratamiento está indicado con ALT de 2 veces el límite o más y ADN ≥20 000 UI/mL si el HBeAg es positivo, o ≥2000 UI/mL si es negativo. La zona indeterminada se decide con el paciente.",
     ],
     referencias: [
       {
@@ -204,12 +212,25 @@ const PREGUNTAS_HEPATOLOGIA = [
     pearls: [
       "La respuesta favorable al tratamiento con corticoides puede usarse como criterio de apoyo diagnóstico en casos de hepatitis autoinmune con presentación atípica o incierta, aunque el diagnóstico idealmente se establece antes de iniciar el tratamiento cuando sea posible.",
       "Mida la actividad de TPMT antes de la azatioprina. La budesonida es una alternativa si no hay cirrosis.",
+      "Si no se tolera la azatioprina o hay déficit homocigoto de TPMT, la alternativa es micofenolato, con anticoncepción segura.",
     ],
     referencias: [
       {
         guia: "AASLD Practice Guidance: Diagnosis and Management of Autoimmune Hepatitis",
         anio: 2019,
         organizacion: "AASLD",
+      },
+      {
+        guia: "EASL Clinical Practice Guidelines on the management of autoimmune hepatitis",
+        organizacion: "EASL",
+        anio: 2025,
+        comentario: "DOI 10.1016/j.jhep.2025.03.017",
+      },
+      {
+        guia: "British Society of Gastroenterology guidelines for diagnosis and management of autoimmune hepatitis",
+        organizacion: "BSG",
+        anio: 2025,
+        comentario: "DOI 10.1136/gutjnl-2024-333171",
       },
     ],
   },
@@ -316,12 +337,19 @@ const PREGUNTAS_HEPATOLOGIA = [
     },
     pearls: [
       "La enfermedad de Wilson debe considerarse en el diagnóstico diferencial de cualquier paciente joven (generalmente menor de 40 años) con enfermedad hepática inexplicada, especialmente si se acompaña de manifestaciones neuropsiquiátricas, dado que es una causa tratable de enfermedad hepática que de otra forma podría progresar a falla hepática si no se reconoce oportunamente.",
+      "Se confirma con cobre en orina de 24 horas, puntaje de Leipzig y estudio genético. Tratamiento: quelantes (penicilamina o trientina) o zinc. Si hay enfermedad hepática importante se usan solo quelantes.",
     ],
     referencias: [
       {
         guia: "AASLD Practice Guidance: Diagnosis and Treatment of Wilson Disease",
         anio: 2022,
         organizacion: "AASLD",
+      },
+      {
+        guia: "EASL-ERN Clinical Practice Guidelines on Wilson's disease",
+        organizacion: "EASL/ERN",
+        anio: 2025,
+        comentario: "DOI 10.1016/j.jhep.2024.11.007",
       },
     ],
   },
@@ -348,14 +376,22 @@ const PREGUNTAS_HEPATOLOGIA = [
       E: "Predomina la elevación de transaminasas, con antimúsculo liso.",
     },
     pearls: [
-      "Si la respuesta al año es insuficiente, se añade elafibranor o seladelpar, o bezafibrato donde esté disponible.",
+      "La respuesta se evalúa entre los 6 y los 12 meses. Si es insuficiente, se añade elafibranor 80 mg o seladelpar 10 mg al día. Los fibratos son la opción donde no se consiguen.",
       "El ácido obeticólico se retiró del mercado de Estados Unidos en septiembre de 2025, y la Unión Europea ya había revocado su autorización. No debe figurar como segunda línea.",
+      "Para el prurito moderado o grave la guía de 2026 propone linerixibat, que causa diarrea con frecuencia.",
     ],
     referencias: [
       {
-        guia: "AASLD Practice Guidance for the Diagnosis and Treatment of Primary Biliary Cholangitis",
-        anio: 2019,
+        guia: "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis",
+        organizacion: "AGA/AASLD",
+        anio: 2026,
+        comentario: "DOI 10.1053/j.gastro.2026.08.025",
+      },
+      {
+        guia: "Primary Biliary Cholangitis: 2018 Practice Guidance",
         organizacion: "AASLD",
+        anio: 2019,
+        comentario: "DOI 10.1002/hep.30145",
       },
     ],
   },

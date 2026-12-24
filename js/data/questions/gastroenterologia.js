@@ -33,12 +33,19 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
       "Glasgow-Blatchford de 0-1: riesgo muy bajo, puede manejarse de forma ambulatoria.",
       "Eritromicina 250 mg IV, 20 a 90 minutos antes de la endoscopia, mejora la visualización.",
       "Tras el tratamiento endoscópico de una úlcera de alto riesgo: inhibidor de bomba de protones en dosis altas durante 3 días y luego dos veces al día hasta completar 14 días.",
+      "La ESGE 2026 no recomienda la endoscopia antes de 12 horas, salvo inestabilidad persistente pese a la reanimación. Admite metoclopramida IV en casos seleccionados si no hay eritromicina.",
     ],
     referencias: [
       {
         guia: "ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding",
         anio: 2021,
         organizacion: "ACG",
+      },
+      {
+        guia: "Endoscopic diagnosis and management of peptic ulcer bleeding: ESGE Guideline, Update 2026",
+        organizacion: "ESGE",
+        anio: 2026,
+        comentario: "DOI 10.1055/a-2863-8314",
       },
     ],
   },
@@ -201,12 +208,25 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
     },
     pearls: [
       "Advertir a los pacientes que no deben iniciar una dieta libre de gluten por cuenta propia antes de completar la evaluación diagnóstica es un punto educativo clave, ya que una vez iniciada la dieta, confirmar el diagnóstico se vuelve mucho más difícil.",
+      "Las guías europea (2025) y británica (2026) admiten el diagnóstico sin biopsia en adultos seleccionados con antitransglutaminasa IgA de 10 veces el límite o más. La europea pide además menos de 45 años y una segunda muestra positiva. Con 4 veces el límite, como aquí, la biopsia sigue siendo necesaria.",
     ],
     referencias: [
       {
         guia: "ACG Clinical Guidelines: Diagnosis and Management of Celiac Disease",
         anio: 2023,
         organizacion: "ACG",
+      },
+      {
+        guia: "ESsCD 2025 Updated Guidelines on the Diagnosis and Management of Coeliac Disease in Adults",
+        organizacion: "ESsCD",
+        anio: 2025,
+        comentario: "DOI 10.1002/ueg2.70119",
+      },
+      {
+        guia: "The 2026 BSG guidelines on the diagnosis and management of adult coeliac disease",
+        organizacion: "BSG",
+        anio: 2026,
+        comentario: "DOI 10.1136/gutjnl-2025-337747",
       },
     ],
   },
@@ -259,7 +279,7 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
       E: "Colectomía electiva tras resolver este episodio",
     },
     respuestaCorrecta: "A",
-    explicacion: "La guía ACG de diverticulitis, basada en ensayos clínicos aleatorizados, respalda que en pacientes seleccionados con diverticulitis aguda no complicada (sin signos de complicación ni comorbilidad significativa), los antibióticos pueden omitirse con manejo sintomático y observación estrecha, ya que estudios han mostrado desenlaces comparables con y sin antibióticos en este subgrupo específico — un cambio significativo respecto a la práctica tradicional de tratar siempre con antibióticos.",
+    explicacion: "La guía ACG de 2026, basada en ensayos clínicos aleatorizados, sugiere que en pacientes seleccionados con diverticulitis aguda no complicada (sin signos de complicación ni comorbilidad significativa), los antibióticos pueden omitirse con manejo sintomático y observación estrecha, ya que estudios han mostrado desenlaces comparables con y sin antibióticos en este subgrupo específico — un cambio significativo respecto a la práctica tradicional de tratar siempre con antibióticos.",
     justificacionDistractores: {
       B: "En pacientes seleccionados con enfermedad no complicada, los antibióticos no acortan la evolución ni reducen complicaciones.",
       C: "Se reserva para la enfermedad complicada, la sepsis o la intolerancia oral.",
@@ -267,14 +287,22 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
       E: "La cirugía no se indica por un episodio no complicado.",
     },
     pearls: [
-      "Tras un episodio de diverticulitis aguda, se recomienda colonoscopia diferida (no durante el episodio agudo, por riesgo de perforación) aproximadamente 6-8 semanas después, si el paciente no tiene una colonoscopia reciente que haya evaluado adecuadamente el colon.",
+      "La colonoscopia se difiere 6-8 semanas. La ACG 2026 la recomienda tras una diverticulitis complicada. En la no complicada la sugiere si hay signos de alarma o el tamizaje no está al día.",
       "Sí se dan antibióticos si hay inmunosupresión, fragilidad, vómitos, PCR >140 mg/L, leucocitos >15 000/µL, síntomas de más de 5 días o un segmento inflamado largo o con colección líquida.",
+      "No hace falta evitar nueces, semillas ni maíz. Reducen las recurrencias la actividad física, el peso saludable, no fumar y limitar los AINE.",
     ],
     referencias: [
       {
-        guia: "ACG Clinical Guidelines: Diagnosis and Management of Acute Diverticulitis",
-        anio: 2021,
+        guia: "ACG Clinical Guideline: Colonic Diverticulitis",
         organizacion: "ACG",
+        anio: 2026,
+        comentario: "DOI 10.14309/ajg.0000000000004047",
+      },
+      {
+        guia: "AGA Clinical Practice Update on Medical Management of Colonic Diverticulitis",
+        organizacion: "AGA",
+        anio: 2021,
+        comentario: "Fuente de los criterios para dar antibióticos. DOI 10.1053/j.gastro.2020.09.059",
       },
     ],
   },
@@ -303,6 +331,7 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
     pearls: [
       "Los esquemas que contienen claritromicina o levofloxacino deben evitarse como primera línea a menos que se haya confirmado sensibilidad a esos antibióticos específicamente, dado el aumento documentado de resistencia (aproximadamente 20% para claritromicina en varias regiones).",
       "La erradicación se confirma siempre con prueba de aliento, antígeno fecal o biopsia, al menos 4 semanas después de los antibióticos y 2 semanas sin inhibidor de bomba.",
+      "Alternativas si no hay alergia a la penicilina: triple con rifabutina, o doble con un bloqueador de ácido competitivo del potasio (vonoprazán) y amoxicilina, ambas por 14 días.",
     ],
     referencias: [
       {
@@ -635,7 +664,7 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
       E: "Ileítis terminal; colonoscopia urgente",
     },
     respuestaCorrecta: "A",
-    explicacion: "El patrón clásico de dolor periumbilical que migra a la fosa iliaca derecha, junto con anorexia, náuseas, fiebre leve, y dolor localizado en el punto de McBurney con signos de irritación peritoneal, es altamente sugestivo de apendicitis aguda. En presentaciones clínicas típicas, el diagnóstico puede establecerse principalmente por criterios clínicos, aunque la imagen (ecografía o tomografía) se usa frecuentemente para confirmación, especialmente en presentaciones atípicas. El manejo definitivo estándar es la apendicectomía, aunque estudios recientes han evaluado el tratamiento antibiótico como alternativa en casos seleccionados de apendicitis no complicada.",
+    explicacion: "El patrón clásico de dolor periumbilical que migra a la fosa iliaca derecha, junto con anorexia, náuseas, fiebre leve, y dolor localizado en el punto de McBurney con signos de irritación peritoneal, es altamente sugestivo de apendicitis aguda. En presentaciones clínicas típicas, el diagnóstico puede establecerse principalmente por criterios clínicos, aunque la imagen (ecografía o tomografía) se usa frecuentemente para confirmación, especialmente en presentaciones atípicas. El manejo definitivo estándar es la apendicectomía, y la WSES acepta el tratamiento solo con antibióticos en casos seleccionados de apendicitis no complicada.",
     justificacionDistractores: {
       B: "Suele seguir a una infección viral y no produce irritación peritoneal localizada.",
       C: "Es infrecuente en jóvenes y no explica la migración típica del dolor.",
@@ -644,14 +673,16 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
     },
     pearls: [
       "El dolor que inicia periumbilical (referido, por inervación visceral) y luego migra a fosa iliaca derecha (dolor somático localizado, por irritación peritoneal directa) refleja la progresión fisiopatológica típica de la apendicitis, desde inflamación visceral inicial hasta irritación peritoneal parietal focal.",
-      "Con antibióticos solos, alrededor de 3 de cada 10 pacientes terminan operados en el primer año. El apendicolito aumenta ese riesgo.",
+      "Con antibióticos solos, cerca de 3 de cada 10 pacientes terminan operados en los primeros 90 días, y 4 de cada 10 si hay apendicolito, que también aumenta las complicaciones (ensayo CODA).",
       "En mujeres en edad fértil, pida siempre prueba de embarazo.",
+      "En la apendicitis no complicada la cirugía puede esperar hasta 24 horas sin más complicaciones. En la complicada, el antibiótico posoperatorio se limita a 2-3 días.",
     ],
     referencias: [
       {
-        guia: "2020 World Society of Emergency Surgery (WSES) Jerusalem Guidelines for Diagnosis and Treatment of Acute Appendicitis",
-        anio: 2020,
+        guia: "Diagnosis and Treatment of Acute Appendicitis: 2025 Edition of the WSES Jerusalem Guidelines",
         organizacion: "WSES",
+        anio: 2026,
+        comentario: "Actualiza la edición de 2020. DOI 10.1001/jamasurg.2025.6218",
       },
     ],
   },
@@ -680,12 +711,19 @@ const PREGUNTAS_GASTROENTEROLOGIA = [
     pearls: [
       "La gastroparesia diabética es más frecuente en pacientes con diabetes de larga evolución y mal control glucémico crónico, reflejando el daño progresivo del sistema nervioso autónomo que regula la motilidad gastrointestinal.",
       "Antes de pedir la prueba, suspenda 48-72 horas opioides, anticolinérgicos y procinéticos. Los agonistas de GLP-1 también retrasan el vaciamiento.",
+      "La gammagrafía debe durar 4 horas, no 2. La AGA 2025 sugiere empezar con metoclopramida o eritromicina, y no con domperidona ni prucaloprida.",
     ],
     referencias: [
       {
         guia: "ACG Clinical Guideline: Gastroparesis",
         anio: 2022,
         organizacion: "ACG",
+      },
+      {
+        guia: "AGA Clinical Practice Guideline on Management of Gastroparesis",
+        organizacion: "AGA",
+        anio: 2025,
+        comentario: "DOI 10.1053/j.gastro.2025.08.004",
       },
     ],
   },

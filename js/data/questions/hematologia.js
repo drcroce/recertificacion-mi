@@ -133,13 +133,21 @@ const PREGUNTAS_HEMATOLOGIA = [
     },
     pearls: [
       "La PTI es un diagnóstico de exclusión: no existe una prueba confirmatoria específica, por lo que siempre debe descartarse activamente otras causas de trombocitopenia antes de establecer el diagnóstico.",
-      "En adultos con menos de 30 000 plaquetas/µL se inicia un curso corto de corticoides (prednisona, o dexametasona 40 mg por 4 días). Pida siempre VIH y hepatitis C.",
+      "En adultos con menos de 30 000 plaquetas/µL se trata con un curso corto de corticoides, de 6 semanas o menos (prednisona, o dexametasona 40 mg por 4 días). La ASH 2026 sugiere combinarlo desde el inicio con rituximab o un agente trombopoyético. Pida siempre VIH y hepatitis C.",
+      "Si el sangrado amenaza la vida se combinan corticoide en dosis alta, inmunoglobulina IV, plaquetas, ácido tranexámico y un agonista de trombopoyetina.",
     ],
     referencias: [
       {
-        guia: "American Society of Hematology 2019 Guidelines for Immune Thrombocytopenia",
-        anio: 2019,
+        guia: "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults",
         organizacion: "ASH",
+        anio: 2026,
+        comentario: "Actualización parcial de la de 2019. DOI 10.1182/bloodadvances.2026021269",
+      },
+      {
+        guia: "American Society of Hematology 2019 Guidelines for Immune Thrombocytopenia",
+        organizacion: "ASH",
+        anio: 2019,
+        comentario: "Siguen vigentes el umbral de tratamiento y la duración del corticoide.",
       },
     ],
   },
@@ -308,6 +316,12 @@ const PREGUNTAS_HEMATOLOGIA = [
         anio: 2014,
         organizacion: "National Heart, Lung, and Blood Institute",
       },
+      {
+        guia: "American Society of Hematology 2020 guidelines for sickle cell disease: management of acute and chronic pain",
+        organizacion: "ASH",
+        anio: 2020,
+        comentario: "DOI 10.1182/bloodadvances.2020001851",
+      },
     ],
   },
   {
@@ -376,6 +390,12 @@ const PREGUNTAS_HEMATOLOGIA = [
         anio: 2013,
         organizacion: "International Society on Thrombosis and Haemostasis",
       },
+      {
+        guia: "Updated definition and scoring of disseminated intravascular coagulation in 2025",
+        organizacion: "ISTH",
+        anio: 2025,
+        comentario: "Propone detectar la fase temprana según la enfermedad de base. DOI 10.1016/j.jtha.2025.03.038",
+      },
     ],
   },
   {
@@ -402,13 +422,19 @@ const PREGUNTAS_HEMATOLOGIA = [
     },
     pearls: [
       "A diferencia de la deficiencia de folato, la deficiencia de vitamina B12 puede causar manifestaciones neurológicas significativas (degeneración combinada subaguda); por ello, nunca debe tratarse empíricamente solo con ácido fólico sin descartar o corregir simultáneamente un posible déficit de B12, ya que el folato puede corregir la anemia mientras el daño neurológico subyacente continúa progresando sin ser detectado.",
-      "La metformina y los inhibidores de bomba de protones usados por años son causas frecuentes. Si la B12 está entre 200 y 300 pg/mL, pida ácido metilmalónico. El óxido nitroso puede precipitar el cuadro.",
+      "La metformina y los inhibidores de bomba de protones usados por años son causas frecuentes. Según NICE, una B12 total menor de 180 pg/mL confirma el déficit y una mayor de 350 lo hace poco probable. Entre ambas, pida ácido metilmalónico. Un hemograma normal no lo descarta. El óxido nitroso puede precipitar el cuadro.",
     ],
     referencias: [
       {
-        guia: "British Society for Haematology Guidelines for the Diagnosis and Management of Cobalamin and Folate Disorders",
-        anio: 2014,
+        guia: "Vitamin B12 deficiency in over 16s: diagnosis and management (NG239)",
+        organizacion: "NICE",
+        anio: 2024,
+      },
+      {
+        guia: "Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
         organizacion: "British Society for Haematology",
+        anio: 2014,
+        comentario: "DOI 10.1111/bjh.12959",
       },
     ],
   },

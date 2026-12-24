@@ -144,12 +144,19 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "CURB-65 ≥3 se asocia a mortalidad significativamente elevada y generalmente amerita hospitalización; puntajes de 4-5 deben hacer considerar manejo en cuidados intensivos.",
+      "La ATS 2025 sugiere corticoide sistémico en la neumonía grave y lo desaconseja en la no grave.",
     ],
     referencias: [
       {
         guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline",
         anio: 2019,
         organizacion: "ATS/IDSA",
+      },
+      {
+        guia: "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline",
+        organizacion: "ATS",
+        anio: 2025,
+        comentario: "Actualiza cuatro preguntas de la guía de 2019. DOI 10.1164/rccm.202507-1692ST",
       },
     ],
   },
@@ -178,12 +185,19 @@ const PREGUNTAS_NEUMOLOGIA = [
     pearls: [
       "La elección del antibiótico empírico en NAC depende del sitio de manejo (ambulatorio vs. hospitalizado), presencia de comorbilidades, y factores de riesgo para patógenos resistentes (SARM, Pseudomonas) — no es una elección única para todos los pacientes.",
       "Duración: 5 días como regla, siempre con estabilidad clínica. La actualización ATS 2025 acepta entre 3 y 5 días en pacientes ambulatorios u hospitalizados no graves que alcanzan estabilidad.",
+      "La ecografía pulmonar es una alternativa aceptable a la radiografía para el diagnóstico si hay experiencia en el centro (ATS 2025).",
     ],
     referencias: [
       {
         guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline",
         anio: 2019,
         organizacion: "ATS/IDSA",
+      },
+      {
+        guia: "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline",
+        organizacion: "ATS",
+        anio: 2025,
+        comentario: "Duración, virus positivo, ecografía y corticoides. DOI 10.1164/rccm.202507-1692ST",
       },
     ],
   },
@@ -279,12 +293,19 @@ const PREGUNTAS_NEUMOLOGIA = [
     pearls: [
       "El neumotórax espontáneo primario es característicamente más frecuente en hombres jóvenes, altos y delgados, asociado a la ruptura de bullas subpleurales apicales (blebs), sin enfermedad pulmonar subyacente evidente.",
       "La BTS 2023 decide por síntomas más que por tamaño: un neumotórax primario con pocos síntomas puede observarse sin drenaje aunque sea grande. Otra opción es un dispositivo ambulatorio con válvula de Heimlich.",
+      "La guía europea de 2024 recomienda la aspiración con aguja antes que el tubo como tratamiento inicial del neumotórax primario.",
     ],
     referencias: [
       {
         guia: "British Thoracic Society Guideline for Pleural Disease",
         anio: 2023,
         organizacion: "British Thoracic Society",
+      },
+      {
+        guia: "Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax",
+        organizacion: "ERS/EACTS/ESTS",
+        anio: 2024,
+        comentario: "DOI 10.1183/13993003.00797-2023",
       },
     ],
   },
@@ -346,7 +367,7 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "La evaluación multidisciplinaria (neumólogo, radiólogo, y patólogo cuando hay biopsia disponible) es el estándar recomendado para el diagnóstico definitivo de fibrosis pulmonar idiopática, dada la complejidad de diferenciarla de otras neumonías intersticiales.",
-      "Nintedanib o pirfenidona frenan la caída de la capacidad vital. Nerandomilast se aprobó en Estados Unidos en 2025. La combinación de prednisona, azatioprina y N-acetilcisteína está contraindicada porque aumentó la mortalidad (PANTHER).",
+      "Nintedanib o pirfenidona frenan la caída de la capacidad vital. Nerandomilast se aprobó en Estados Unidos en octubre de 2025, y en diciembre para la fibrosis pulmonar progresiva. La combinación de prednisona, azatioprina y N-acetilcisteína está contraindicada porque aumentó la mortalidad (PANTHER).",
     ],
     referencias: [
       {
@@ -380,6 +401,7 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "El cuestionario STOP-BANG es una herramienta de tamizaje clínico ampliamente utilizada para estimar el riesgo de apnea obstructiva del sueño antes de proceder con estudios confirmatorios más formales como la polisomnografía.",
+      "Desde diciembre de 2024 la tirzepatida está aprobada en Estados Unidos para la apnea moderada o grave en adultos con obesidad, junto con dieta y ejercicio.",
     ],
     referencias: [
       {
@@ -413,7 +435,7 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "Un tórax silente (ausencia de sibilancias audibles) en un paciente con exacerbación asmática severa NO es un signo tranquilizador; puede indicar obstrucción tan severa que no hay suficiente flujo de aire para generar sibilancias, siendo un signo de alarma de insuficiencia respiratoria inminente.",
-      "Meta de saturación: 93-95% en adultos. Si no responde en la primera hora, sulfato de magnesio 2 g IV en 20 minutos. Una PaCO2 normal en una crisis grave indica agotamiento.",
+      "GINA 2026 bajó la meta de oxígeno: se inicia si la saturación es menor de 92% y se mantiene entre 92 y 95%. Si no responde en la primera hora, sulfato de magnesio 2 g IV en 20 minutos. Una PaCO2 normal en una crisis grave indica agotamiento.",
     ],
     referencias: [
       {

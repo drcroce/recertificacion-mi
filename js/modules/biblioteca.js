@@ -260,7 +260,7 @@ const MedIntBiblioteca = (function () {
       filas: [
         ["Emergencia hipertensiva", "Bajar no más de 25% en la primera hora"],
         ["Disección aórtica", "Sistólica <120 mmHg y frecuencia ≤60 lpm"],
-        ["Hemorragia intracerebral", "Sistólica 130-150 mmHg (meta 140)"],
+        ["Hemorragia intracerebral", "Sistólica 130-140 mmHg en 30-60 min (AHA/ASA 2026)"],
         ["Ictus isquémico con trombólisis", "<185/110 antes y <180/105 durante 24 horas"],
         ["Shock séptico", "PAM 65 mmHg; 60-65 en ≥65 años (SSC 2026)"],
       ],
@@ -415,6 +415,13 @@ const MedIntBiblioteca = (function () {
 
   const NOVEDADES = [
     ["EPOC", "Grupo E con 2 exacerbaciones moderadas", "Basta 1 exacerbación moderada", "GOLD 2026 y 2027", "NEUMO-0001"],
+    ["Hemorragia intracerebral", "Sistólica de 140 mmHg (130-150)", "130-140 mmHg en 30-60 minutos", "AHA/ASA 2026", "NEURO-0017"],
+    ["Crisis de asma", "Saturación de 93-95%", "92-95%; oxígeno solo si baja de 92%", "GINA 2026", "NEUMO-0012"],
+    ["Trombocitopenia inmune", "Corticoide solo al inicio", "Se sugiere añadir rituximab o un agente trombopoyético", "ASH 2026", "HEMA-0004"],
+    ["Encefalopatía hepática", "Rifaximina solo si hay recurrencia", "Se sugiere añadirla también en el episodio agudo", "ACG 2026", "HEPATO-0001"],
+    ["Hepatitis B inmunotolerante", "Observar", "Se sugiere tratar si hay más de 40 años, inflamación o fibrosis", "AASLD/IDSA 2025", "HEPATO-0004"],
+    ["Enfermedad celíaca en adultos", "Biopsia siempre", "Sin biopsia en casos seleccionados con anticuerpos ≥10 veces el límite (Europa)", "ESsCD 2025 y BSG 2026", "GASTRO-0006"],
+    ["Neumonía de la comunidad", "Mínimo 5 días de antibiótico", "3 a 5 días si hay estabilidad clínica", "ATS 2025", "NEUMO-0005"],
     ["Sepsis", "PAM 65 mmHg para todos", "60-65 mmHg desde los 65 años", "SSC 2026", "INFE-0001"],
     ["Riesgo cardiovascular", "Pooled Cohort Equations, umbral de 7.5%", "PREVENT; riesgo intermedio desde 5%", "ACC/AHA 2026", "PREV-0002"],
     ["Colesterol", "Umbral de 70 mg/dL en prevención secundaria (ACC/AHA)", "Meta <55 mg/dL en muy alto riesgo", "ACC/AHA 2026", "CARD-0008"],
@@ -430,7 +437,7 @@ const MedIntBiblioteca = (function () {
     ["Síndrome hepatorrenal", "48 horas de albúmina antes del diagnóstico", "24 horas según ADQI/ICA; en discusión", "ADQI/ICA 2024", "NEFR-0012"],
     ["iSGLT2 antes de cirugía", "Suspender 3 días (ertugliflozina 4)", "Individualizar; la ficha de la FDA mantiene los 3-4 días", "ADA 2027", "ENDO-0018"],
     ["Migraña aguda", "Cambiar el AINE por un triptán", "Añadir el triptán al AINE", "ACP 2025", "NEURO-0007"],
-    ["Colangitis biliar primaria", "Ácido obeticólico en segunda línea", "Retirado; elafibranor o seladelpar", "FDA 2025", "HEPATO-0010"],
+    ["Colangitis biliar primaria", "Ácido obeticólico en segunda línea", "Retirado; elafibranor o seladelpar", "AGA/AASLD 2026", "HEPATO-0010"],
     ["Esclerosis múltiple", "Cuatro localizaciones y diseminación en tiempo", "Cinco, con nervio óptico; el tiempo no siempre se exige", "McDonald 2024", "NEURO-0005"],
     ["Diabetes insípida", "Central y nefrogénica", "Deficiencia y resistencia a la vasopresina", "Cambio de nombre, 2022", "HIDRO-0006"],
     ["Hígado graso", "Hígado graso no alcohólico (NAFLD)", "Enfermedad esteatósica metabólica (MASLD)", "Consenso 2023", "HEPATO-0007"],
