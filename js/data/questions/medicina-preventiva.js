@@ -37,9 +37,10 @@ const PREGUNTAS_MEDICINA_PREVENTIVA = [
     ],
     referencias: [
       {
-        guia: "Recommended Adult Immunization Schedule",
-        anio: 2026,
-        organizacion: "ACIP/CDC",
+        guia: "Recommended Adult Immunization Schedule, United States, 2025 (addendum del 2 de julio de 2025)",
+        organizacion: "CDC",
+        anio: 2025,
+        comentario: "Es el calendario que el CDC mantenía publicado en diciembre de 2026.",
       },
     ],
   },
@@ -138,6 +139,7 @@ const PREGUNTAS_MEDICINA_PREVENTIVA = [
     },
     pearls: [
       "El resultado de la densitometría ósea se expresa como T-score (comparación con adultos jóvenes sanos); un T-score de -2.5 o menor define osteoporosis, mientras que valores entre -1.0 y -2.5 definen osteopenia.",
+      "En hombres la evidencia es insuficiente para recomendar o desaconsejar el tamizaje (USPSTF 2025). En mujeres posmenopáusicas menores de 65 años se aplica primero una herramienta clínica de riesgo.",
     ],
     referencias: [
       {

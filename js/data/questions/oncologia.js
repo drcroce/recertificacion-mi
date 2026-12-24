@@ -63,12 +63,19 @@ const PREGUNTAS_ONCOLOGIA = [
     },
     pearls: [
       "El descenso del umbral de edad de 50 a 45 años para el tamizaje colorrectal refleja el aumento documentado de incidencia de cáncer colorrectal de inicio temprano (early-onset) en las últimas décadas.",
+      "Las pruebas de ADN tumoral en sangre ya existen, pero detectan peor los adenomas avanzados y los tumores en estadio I. La American Cancer Society (2026) las reserva para quien rechaza las demás. Toda prueba positiva obliga a colonoscopia, de preferencia antes de 6 meses.",
     ],
     referencias: [
       {
         guia: "Final Recommendation Statement: Screening for Colorectal Cancer",
         anio: 2021,
         organizacion: "USPSTF",
+      },
+      {
+        guia: "Colorectal cancer screening: An update to the American Cancer Society guideline, 2026",
+        organizacion: "American Cancer Society",
+        anio: 2026,
+        comentario: "DOI 10.3322/caac.70083",
       },
     ],
   },
@@ -133,15 +140,16 @@ const PREGUNTAS_ONCOLOGIA = [
     ],
     referencias: [
       {
+        guia: "British Society for Haematology updated guidelines for the diagnosis and management of tumour lysis syndrome",
+        organizacion: "British Society for Haematology",
+        anio: 2025,
+        comentario: "Sustituye a la de 2015. DOI 10.1111/bjh.70092",
+      },
+      {
         guia: "Guidelines for the management of pediatric and adult tumor lysis syndrome: an evidence-based review",
         organizacion: "J Clin Oncol",
         anio: 2008,
         comentario: "Coiffier y cols.",
-      },
-      {
-        guia: "Guidelines for the management of tumour lysis syndrome in adults and children with haematological malignancies",
-        organizacion: "British Committee for Standards in Haematology",
-        anio: 2015,
       },
     ],
   },
@@ -170,18 +178,25 @@ const PREGUNTAS_ONCOLOGIA = [
     pearls: [
       "La vacunación contra el VPH no elimina la necesidad de continuar con el tamizaje según las guías vigentes, ya que la vacuna no cubre todos los genotipos oncogénicos del virus.",
       "Si la muestra la toma la propia paciente y es negativa, la American Cancer Society (2025) aconseja repetirla a los 3 años. La OMS admite la prueba de VPH cada 5-10 años desde los 30.",
+      "Para dejar el tamizaje, la American Cancer Society pide pruebas de VPH negativas a los 60 y a los 65 años.",
     ],
     referencias: [
       {
         guia: "Cervical Cancer: Screening",
         organizacion: "USPSTF",
         anio: 2018,
-        comentario: "Última versión definitiva localizada; el borrador de diciembre de 2024 prefiere la prueba de VPH e incluye la autotoma.",
+        comentario: "Sigue en revisión: el borrador de diciembre de 2024 prefiere la prueba de VPH e incluye la autotoma. La HRSA ya adoptó ese criterio en enero de 2026.",
       },
       {
         guia: "Self-collected vaginal specimens for HPV testing and guidance on screening exit: an update to the American Cancer Society cervical cancer screening guideline",
         organizacion: "American Cancer Society",
         anio: 2025,
+      },
+      {
+        guia: "Women's Preventive Services Guidelines: Screening for Cervical Cancer",
+        organizacion: "HRSA (Estados Unidos)",
+        anio: 2026,
+        comentario: "Vigente desde el 5 de enero de 2026.",
       },
     ],
   },
@@ -209,6 +224,7 @@ const PREGUNTAS_ONCOLOGIA = [
     },
     pearls: [
       "El tamizaje de cáncer de pulmón debe discontinuarse cuando la persona ha dejado de fumar por más de 15 años, o cuando desarrolla un problema de salud que limita sustancialmente la esperanza de vida o la capacidad/voluntad de someterse a cirugía pulmonar curativa si se detecta cáncer.",
+      "La American Cancer Society (2023) eliminó el límite de 15 años sin fumar: también tamiza a exfumadores de más tiempo, entre 50 y 80 años y con 20 paquetes-año o más.",
     ],
     referencias: [
       {
@@ -384,6 +400,12 @@ const PREGUNTAS_ONCOLOGIA = [
         anio: 2024,
         comentario: "Actualiza la guía de 2017.",
       },
+      {
+        guia: "Ley Orgánica de Cuidados Paliativos",
+        organizacion: "Asamblea Nacional del Ecuador",
+        anio: 2025,
+        comentario: "Registro Oficial, Tercer Suplemento N.º 8, 28 de marzo de 2025. Artículo 3, numeral 3.",
+      },
     ],
   },
   {
@@ -414,6 +436,12 @@ const PREGUNTAS_ONCOLOGIA = [
       "No la combine con alopurinol: le quita el sustrato.",
     ],
     referencias: [
+      {
+        guia: "British Society for Haematology updated guidelines for the diagnosis and management of tumour lysis syndrome",
+        organizacion: "British Society for Haematology",
+        anio: 2025,
+        comentario: "Sustituye a la de 2015. DOI 10.1111/bjh.70092",
+      },
       {
         guia: "Guidelines for the management of pediatric and adult tumor lysis syndrome: an evidence-based review",
         organizacion: "J Clin Oncol",

@@ -38,6 +38,12 @@ const PREGUNTAS_GERIATRIA = [
         anio: 2023,
         organizacion: "AGS",
       },
+      {
+        guia: "Alternative Treatments to Selected Medications in the 2023 AGS Beers Criteria",
+        organizacion: "AGS",
+        anio: 2025,
+        comentario: "Lista complementaria, no una edición nueva. DOI 10.1111/jgs.19500",
+      },
     ],
   },
   {
@@ -64,12 +70,19 @@ const PREGUNTAS_GERIATRIA = [
     },
     pearls: [
       "La revisión de medicamentos es uno de los componentes más importantes y modificables de la evaluación de riesgo de caídas — muchos adultos mayores toman múltiples fármacos que aumentan este riesgo (sedantes, antihipertensivos, anticolinérgicos) sin que se haya reevaluado su necesidad continua.",
+      "El ejercicio (fuerza y equilibrio) es la intervención con mejor respaldo: la USPSTF 2024 lo recomienda a todo mayor de 65 años con riesgo de caídas (grado B) y deja la evaluación multifactorial a criterio individual (grado C). Dos caídas en un año, como aquí, inclinan a hacerla.",
     ],
     referencias: [
       {
         guia: "World Guidelines for Falls Prevention and Management for Older Adults: A Global Initiative",
         anio: 2022,
         organizacion: "Age and Ageing / World Falls Guidelines Task Force",
+      },
+      {
+        guia: "Interventions to Prevent Falls in Community-Dwelling Older Adults",
+        organizacion: "USPSTF",
+        anio: 2024,
+        comentario: "DOI 10.1001/jama.2024.8481",
       },
     ],
   },
@@ -104,6 +117,12 @@ const PREGUNTAS_GERIATRIA = [
         guia: "Clarifying Confusion: The Confusion Assessment Method — A New Method for Detection of Delirium",
         anio: 1990,
         organizacion: "Annals of Internal Medicine / Inouye et al.",
+      },
+      {
+        guia: "Practice Guideline for the Prevention and Treatment of Delirium",
+        organizacion: "American Psychiatric Association",
+        anio: 2025,
+        comentario: "DOI 10.1176/appi.ajp.25182013",
       },
     ],
   },
@@ -201,9 +220,10 @@ const PREGUNTAS_GERIATRIA = [
     ],
     referencias: [
       {
-        guia: "Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline",
-        anio: 2019,
-        organizacion: "European Pressure Ulcer Advisory Panel / National Pressure Injury Advisory Panel",
+        guia: "Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline. The International Guideline, Fourth Edition",
+        organizacion: "NPIAP/EPUAP/PPPIA",
+        anio: 2026,
+        comentario: "Guía viva, publicada por capítulos desde 2025. Sustituye a la de 2019. internationalguideline.com",
       },
     ],
   },
@@ -232,12 +252,19 @@ const PREGUNTAS_GERIATRIA = [
     pearls: [
       "El cambio de enfoque hacia priorizar la fuerza muscular (en lugar de solo la masa muscular) como criterio inicial refleja evidencia de que la 'calidad' funcional del músculo tiene mayor relevancia clínica y pronóstica que la cantidad de masa muscular aislada.",
       "Cortes EWGSOP2: prensión <27 kg en hombres y <16 kg en mujeres, o más de 15 segundos para levantarse 5 veces de la silla. SARC-F sirve de cribado.",
+      "El consenso mundial GLIS (2024) incluye en la definición la masa, la fuerza y la fuerza específica del músculo. El bajo rendimiento físico pasa a ser una consecuencia, no un componente. Aún no fija puntos de corte.",
     ],
     referencias: [
       {
         guia: "Sarcopenia: Revised European Consensus on Definition and Diagnosis (EWGSOP2)",
         anio: 2019,
         organizacion: "European Working Group on Sarcopenia in Older People",
+      },
+      {
+        guia: "The Conceptual Definition of Sarcopenia: Delphi Consensus from the Global Leadership Initiative in Sarcopenia (GLIS)",
+        organizacion: "GLIS",
+        anio: 2024,
+        comentario: "DOI 10.1093/ageing/afae052",
       },
     ],
   },
@@ -265,12 +292,19 @@ const PREGUNTAS_GERIATRIA = [
     },
     pearls: [
       "La planificación anticipada de cuidados no es un evento único, sino un proceso continuo que puede y debe revisarse periódicamente a medida que cambian las circunstancias de salud, los valores, o las preferencias del paciente a lo largo del tiempo.",
+      "En Ecuador, desde 2025 la Ley Orgánica de Cuidados Paliativos ampara las decisiones anticipadas para el final de la vida. Déjelas escritas en la historia clínica.",
     ],
     referencias: [
       {
         guia: "Advance Care Planning: A Consensus Definition from a Multidisciplinary Delphi Panel",
         anio: 2017,
         organizacion: "Journal of Pain and Symptom Management",
+      },
+      {
+        guia: "Ley Orgánica de Cuidados Paliativos",
+        organizacion: "Asamblea Nacional del Ecuador",
+        anio: 2025,
+        comentario: "Registro Oficial, Tercer Suplemento N.º 8, 28 de marzo de 2025. Artículo 3, numeral 3.",
       },
     ],
   },

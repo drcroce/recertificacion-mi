@@ -30,12 +30,19 @@ const PREGUNTAS_ETICA_MEDICA = [
     },
     pearls: [
       "El respeto a la autonomía no es absoluto e ilimitado en toda circunstancia (por ejemplo, se matiza en menores de edad o pacientes sin capacidad de decisión), pero en un adulto competente e informado, es uno de los pilares fundamentales de la práctica ética.",
+      "En Ecuador, la Ley de Derechos y Amparo del Paciente reconoce el derecho a aceptar o rechazar el tratamiento. El rechazo se registra en la sección de negativa del formulario de consentimiento informado del MSP.",
     ],
     referencias: [
       {
         guia: "AMA Code of Medical Ethics",
         anio: 2024,
         organizacion: "American Medical Association",
+      },
+      {
+        guia: "Ley de Derechos y Amparo del Paciente",
+        organizacion: "Ecuador",
+        anio: 1995,
+        comentario: "Reconoce el derecho a la información, a la confidencialidad y a aceptar o rechazar el tratamiento.",
       },
     ],
   },
@@ -70,6 +77,18 @@ const PREGUNTAS_ETICA_MEDICA = [
         anio: 2024,
         organizacion: "American Medical Association",
       },
+      {
+        guia: "Ley de Derechos y Amparo del Paciente",
+        organizacion: "Ecuador",
+        anio: 1995,
+        comentario: "Reconoce el derecho a la información, a la confidencialidad y a aceptar o rechazar el tratamiento.",
+      },
+      {
+        guia: "Reglamento para el Manejo de Información Confidencial en el Sistema Nacional de Salud",
+        organizacion: "MSP (Ecuador)",
+        anio: 2015,
+        comentario: "Acuerdo Ministerial 5216-A.",
+      },
     ],
   },
   {
@@ -96,12 +115,19 @@ const PREGUNTAS_ETICA_MEDICA = [
     },
     pearls: [
       "Las directivas avanzadas (como las órdenes de no reanimar) deben ser claras, específicas para la situación clínica presentada, y estar apropiadamente documentadas y accesibles al equipo tratante para poder aplicarse correctamente en el momento necesario.",
+      "En Ecuador, la Ley Orgánica de Cuidados Paliativos (2025) reconoce a quien está en fase final de vida el derecho a decidir de forma anticipada, incluida la decisión de no ser reanimado.",
     ],
     referencias: [
       {
         guia: "AMA Code of Medical Ethics",
         anio: 2024,
         organizacion: "American Medical Association",
+      },
+      {
+        guia: "Ley Orgánica de Cuidados Paliativos",
+        organizacion: "Asamblea Nacional del Ecuador",
+        anio: 2025,
+        comentario: "Registro Oficial, Tercer Suplemento N.º 8, 28 de marzo de 2025. Artículo 3, numeral 3.",
       },
     ],
   },
@@ -168,6 +194,12 @@ const PREGUNTAS_ETICA_MEDICA = [
         guia: "AMA Code of Medical Ethics",
         anio: 2024,
         organizacion: "American Medical Association",
+      },
+      {
+        guia: "Ley de Derechos y Amparo del Paciente",
+        organizacion: "Ecuador",
+        anio: 1995,
+        comentario: "Reconoce el derecho a la información, a la confidencialidad y a aceptar o rechazar el tratamiento.",
       },
     ],
   },

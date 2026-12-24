@@ -30,17 +30,19 @@ const PREGUNTAS_ENFERMEDADES_METABOLICAS = [
     },
     pearls: [
       "Los xantomas tendinosos (especialmente en el tendón de Aquiles y los extensores de los dedos) son un hallazgo relativamente específico de hipercolesterolemia familiar y deben motivar la búsqueda activa de esta condición genética.",
+      "Meta de LDL en la forma heterocigota sin enfermedad cardiovascular: menos de 70 mg/dL (ACC/AHA 2026). Si la estatina no basta, se añaden ezetimiba o un inhibidor de PCSK9.",
     ],
     referencias: [
+      {
+        guia: "2026 ACC/AHA/Multisociety Guideline on the Management of Dyslipidemia",
+        organizacion: "ACC/AHA",
+        anio: 2026,
+        comentario: "DOI 10.1161/CIR.0000000000001423",
+      },
       {
         guia: "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias",
         organizacion: "ESC/EAS",
         anio: 2025,
-      },
-      {
-        guia: "National Lipid Association Recommendations for the Diagnosis and Management of Familial Hypercholesterolemia",
-        organizacion: "NLA",
-        anio: 2011,
       },
     ],
   },
@@ -139,12 +141,19 @@ const PREGUNTAS_ENFERMEDADES_METABOLICAS = [
       "A diferencia de la pancreatitis por otras causas donde la etiología no siempre requiere manejo específico dirigido, la pancreatitis por hipertrigliceridemia sí tiene un manejo dirigido específico (reducción rápida de triglicéridos) además del manejo de soporte general de la pancreatitis aguda.",
       "Los triglicéridos altos pueden dar amilasa falsamente normal y seudohiponatremia. La plasmaféresis baja la cifra con rapidez, pero no ha demostrado mejorar los desenlaces frente a la insulina.",
       "Busque la causa: diabetes descontrolada, alcohol, estrógenos, hipotiroidismo, embarazo y fármacos.",
+      "Si los triglicéridos pasan siempre de 1000 mg/dL y no responden, piense en quilomicronemia familiar: la guía de 2026 recomienda olezarsén junto con dieta muy baja en grasa para prevenir la pancreatitis.",
     ],
     referencias: [
       {
         guia: "Endocrine Society Clinical Practice Guideline: Evaluation and Management of Hypertriglyceridemia",
         anio: 2012,
         organizacion: "Endocrine Society",
+      },
+      {
+        guia: "2026 ACC/AHA/Multisociety Guideline on the Management of Dyslipidemia",
+        organizacion: "ACC/AHA",
+        anio: 2026,
+        comentario: "DOI 10.1161/CIR.0000000000001423",
       },
     ],
   },
@@ -173,12 +182,19 @@ const PREGUNTAS_ENFERMEDADES_METABOLICAS = [
     pearls: [
       "Ciertos medicamentos (incluyendo algunos anticonvulsivantes, barbitúricos, y otros fármacos que inducen el sistema enzimático del citocromo P450) pueden precipitar episodios agudos de porfiria en pacientes susceptibles, por lo que la revisión cuidadosa de medicamentos es importante tanto en el diagnóstico como en la prevención de futuros episodios.",
       "La crisis se trata con hemina IV y glucosa, suspendiendo el desencadenante. El givosirán previene las crisis recurrentes. Evite barbitúricos, fenitoína, sulfas y ayuno prolongado.",
+      "El seguimiento incluye estudio de los familiares y vigilancia de cáncer primario de hígado.",
     ],
     referencias: [
       {
         guia: "AGA Clinical Practice Update on Diagnosis and Management of Acute Hepatic Porphyrias: Expert Review",
         organizacion: "AGA",
         anio: 2023,
+      },
+      {
+        guia: "Guidelines for the management of acute porphyria: recommendations from the International Porphyria Network",
+        organizacion: "International Porphyria Network",
+        anio: 2026,
+        comentario: "DOI 10.1016/S2352-3026(26)00044-X",
       },
     ],
   },
@@ -242,12 +258,19 @@ const PREGUNTAS_ENFERMEDADES_METABOLICAS = [
     pearls: [
       "Se recomienda realizar tamizaje para deficiencia de alfa-1 antitripsina (mediante nivel sérico y, si está indicado, genotipificación) en todo paciente con EPOC de inicio temprano, enfisema sin factores de riesgo típicos claros, o enfermedad hepática inexplicada, dado que es una condición subdiagnosticada con implicaciones tanto para el paciente como para el asesoramiento genético familiar.",
       "GOLD recomienda medir alfa-1 antitripsina una vez a todo paciente con EPOC. Con genotipo PiZZ y obstrucción se valora el tratamiento sustitutivo IV, que frena la pérdida de densidad pulmonar.",
+      "Si el nivel es menor de 116 mg/dL con PCR normal, se pide genotipo o fenotipo. El tratamiento sustitutivo se reserva para déficit grave (<57.2 mg/dL) con enfisema y sin tabaquismo activo (SEPAR 2026).",
     ],
     referencias: [
       {
         guia: "American Thoracic Society/European Respiratory Society Statement: Standards for the Diagnosis and Management of Individuals with Alpha-1 Antitrypsin Deficiency",
         anio: 2003,
         organizacion: "ATS/ERS",
+      },
+      {
+        guia: "Spanish Clinical Practice Guidelines for the Diagnosis and Management of Alpha-1 Antitrypsin Deficiency: 2026 Update",
+        organizacion: "SEPAR",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.arbres.2026.06.004",
       },
     ],
   },

@@ -31,12 +31,19 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     },
     pearls: [
       "El anti-dsDNA y el anti-Sm son los anticuerpos más específicos para LES (aunque menos sensibles que el ANA), y el anti-dsDNA además se correlaciona con actividad de la enfermedad, particularmente la nefritis lúpica.",
+      "Todo paciente con lupus recibe hidroxicloroquina salvo contraindicación, con una dosis media de 5 mg/kg al día o menos para proteger la retina. La prednisona se baja a 5 mg al día o menos en 6 meses, e idealmente se suspende (ACR 2025).",
     ],
     referencias: [
       {
         guia: "2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria for Systemic Lupus Erythematosus",
         anio: 2019,
         organizacion: "EULAR/ACR",
+      },
+      {
+        guia: "2025 American College of Rheumatology Guideline for the Treatment of Systemic Lupus Erythematosus",
+        organizacion: "ACR",
+        anio: 2026,
+        comentario: "DOI 10.1002/art.43452",
       },
     ],
   },
@@ -110,12 +117,19 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     pearls: [
       "La tríada clásica de la granulomatosis con poliangeítis es afectación de vía aérea superior, pulmón y riñón; el c-ANCA/PR3 tiene alta especificidad para esta entidad en el contexto clínico apropiado.",
       "El avacopán permite reducir los corticoides. La plasmaféresis se valora si la creatinina es mayor de 3.4 mg/dL o hay hemorragia alveolar con hipoxemia. Dé profilaxis para Pneumocystis.",
+      "Las pautas reducidas de corticoide (PEXIVAS) son tan eficaces como las altas y causan menos infecciones graves. En la hemorragia alveolar el papel de la plasmaféresis se discute: KDIGO la admite con hipoxemia y la BSR 2025 no la ve bien justificada.",
     ],
     referencias: [
       {
         guia: "KDIGO 2024 Clinical Practice Guideline for the Management of ANCA-Associated Vasculitis",
         anio: 2024,
         organizacion: "KDIGO",
+      },
+      {
+        guia: "The 2025 British Society for Rheumatology management recommendations for ANCA-associated vasculitis",
+        organizacion: "BSR",
+        anio: 2025,
+        comentario: "DOI 10.1093/rheumatology/keaf240",
       },
     ],
   },
@@ -144,6 +158,7 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     pearls: [
       "El riesgo de malignidad asociada es más elevado en los primeros años tras el diagnóstico de dermatomiositis, particularmente en el primer año, por lo que la vigilancia debe ser más intensiva en ese período inicial.",
       "Anti-TIF1γ y anti-NXP2 aumentan el riesgo de cáncer. Anti-MDA5 anuncia enfermedad pulmonar intersticial rápidamente progresiva, a veces sin debilidad.",
+      "El riesgo de cáncer aumenta desde 3 años antes hasta 3 años después del comienzo. El panel básico incluye radiografía de tórax y laboratorio; con riesgo alto se añaden tomografía y marcadores tumorales (IMACS 2023).",
     ],
     referencias: [
       {
@@ -212,12 +227,14 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     },
     pearls: [
       "La enfermedad de Behçet tiene una distribución geográfica característica, siendo más prevalente a lo largo de la histórica 'ruta de la seda' (desde el Mediterráneo oriental hasta el este de Asia), lo que puede influir en el índice de sospecha clínica según el origen del paciente.",
+      "Tratamiento: colchicina de primera línea en la afectación de piel, mucosas y articulaciones; apremilast o anti-TNF si no responde. Con afectación de ojos, vasos o sistema nervioso se da corticoide con inmunosupresor, y se anima a usar pronto un anticuerpo anti-TNF.",
     ],
     referencias: [
       {
-        guia: "2018 Update of the EULAR Recommendations for the Management of Behçet's Syndrome",
-        anio: 2018,
+        guia: "EULAR recommendations for the management of Behçet's syndrome: 2025 update",
         organizacion: "EULAR",
+        anio: 2026,
+        comentario: "Sustituye a la de 2018. DOI 10.1016/j.ard.2026.02.009",
       },
     ],
   },

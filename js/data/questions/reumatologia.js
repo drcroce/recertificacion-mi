@@ -56,7 +56,7 @@ const PREGUNTAS_REUMATOLOGIA = [
       E: "El tratamiento no requiere ajustes ni monitorización objetiva una vez iniciado",
     },
     respuestaCorrecta: "A",
-    explicacion: "La estrategia 'treat-to-target' en artritis reumatoide implica iniciar un FAME convencional (típicamente metotrexato) tempranamente tras el diagnóstico, con monitorización regular de la actividad de la enfermedad mediante herramientas objetivas (como el DAS28), ajustando el tratamiento de forma proactiva hasta alcanzar el objetivo de remisión o, si no es alcanzable, baja actividad de la enfermedad. Si el control es insuficiente tras 3-6 meses de metotrexato optimizado, la recomendación actual es escalar directamente a un FAME biológico o sintético dirigido, sin retrasar ese paso.",
+    explicacion: "La estrategia 'treat-to-target' en artritis reumatoide implica iniciar un FAME convencional (típicamente metotrexato) tempranamente tras el diagnóstico, con monitorización regular de la actividad de la enfermedad mediante herramientas objetivas (como el DAS28), ajustando el tratamiento de forma proactiva hasta alcanzar el objetivo de remisión o, si no es alcanzable, baja actividad de la enfermedad. Si el control es insuficiente tras 3-6 meses de metotrexato optimizado, se añade un FAME biológico sin retrasar ese paso. Un inhibidor de JAK se considera solo después de valorar el riesgo cardiovascular, trombótico y de cáncer.",
     justificacionDistractores: {
       B: "Los AINE controlan síntomas pero no modifican el curso de la enfermedad ni previenen el daño articular estructural; el tratamiento debe incluir un FAME que sí modifique el curso de la enfermedad.",
       C: "Esperar a que aparezca daño estructural visible en radiografía antes de iniciar FAME retrasa el tratamiento y permite progresión de daño irreversible; el objetivo es iniciar tempranamente para prevenir ese daño, no esperar a que ocurra.",
@@ -65,14 +65,15 @@ const PREGUNTAS_REUMATOLOGIA = [
     },
     pearls: [
       "La 'ventana de oportunidad' en artritis reumatoide se refiere al período temprano de la enfermedad donde el tratamiento agresivo tiene mayor probabilidad de prevenir daño articular irreversible.",
-      "La actualización EULAR 2025 simplificó las recomendaciones previas: ya no estratifica la elección del segundo fármaco según factores de mal pronóstico (autoanticuerpos, alta actividad); ante fallo de metotrexato, la recomendación general es escalar a biológico o sintético dirigido.",
+      "La actualización EULAR 2025 simplificó las recomendaciones previas: ya no estratifica la elección del segundo fármaco según factores de mal pronóstico (autoanticuerpos, alta actividad); si falla el metotrexato, se añade un biológico, y el inhibidor de JAK queda como opción tras valorar sus riesgos.",
       "Al metotrexato se le añade un ciclo corto de corticoide mientras hace efecto, con retirada lo antes posible, idealmente en 3 meses. Dé ácido fólico y pida pruebas de hepatitis B, C y tuberculosis.",
     ],
     referencias: [
       {
-        guia: "EULAR recommendations for the management of rheumatoid arthritis with synthetic and biological disease-modifying antirheumatic drugs: 2025 update",
-        anio: 2025,
+        guia: "EULAR recommendations for the management of rheumatoid arthritis with synthetic and biologic disease-modifying antirheumatic drugs: 2025 update",
         organizacion: "EULAR",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.ard.2026.01.023",
       },
     ],
   },
@@ -101,12 +102,19 @@ const PREGUNTAS_REUMATOLOGIA = [
     pearls: [
       "La arteritis de células gigantes con síntomas visuales es una urgencia reumatológica: el tratamiento con corticoides en dosis alta debe iniciarse de inmediato ante la sospecha clínica, sin esperar la confirmación histológica, para prevenir la ceguera irreversible.",
       "Con síntomas visuales: metilprednisolona 500-1000 mg IV al día por 3 días y luego prednisona 1 mg/kg. La biopsia sigue siendo útil en las dos primeras semanas. Tocilizumab o upadacitinib permiten reducir el corticoide.",
+      "Sin síntomas visuales, la dosis inicial es de 40-60 mg de prednisona al día. Todo caso sospechoso debe verlo un especialista en 24 horas (EULAR 2025).",
     ],
     referencias: [
       {
+        guia: "2025 EULAR recommendations for the management of polymyalgia rheumatica and primary large vessel vasculitis",
+        organizacion: "EULAR",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.ard.2026.06.009",
+      },
+      {
         guia: "American College of Rheumatology/Vasculitis Foundation Guideline for the Management of Giant Cell Arteritis and Takayasu Arteritis",
-        anio: 2021,
         organizacion: "ACR/Vasculitis Foundation",
+        anio: 2021,
       },
     ],
   },
@@ -135,6 +143,7 @@ const PREGUNTAS_REUMATOLOGIA = [
     pearls: [
       "Los criterios de clasificación ASAS para espondiloartritis axial permiten dos vías de entrada: sacroileítis por imagen más al menos una característica de espondiloartritis, o HLA-B27 positivo más al menos dos características adicionales de espondiloartritis, reflejando la naturaleza combinada del diagnóstico.",
       "Tratamiento: ejercicio y AINE a dosis plena. Si fallan dos AINE, un anti-TNF, anti-IL-17 o inhibidor de JAK. Los corticoides sistémicos y el metotrexato no sirven para la enfermedad axial.",
+      "ASAS y SPARTAN revisaron estos criterios en 2025 y son más exigentes: en un registro suizo, cerca de 3 de cada 10 pacientes que cumplían los de 2009 no cumplían los nuevos.",
     ],
     referencias: [
       {
@@ -202,13 +211,20 @@ const PREGUNTAS_REUMATOLOGIA = [
     },
     pearls: [
       "La respuesta rápida y marcada a dosis bajas de corticoides (generalmente en días) es tan característica de la polimialgia reumática que su ausencia debe hacer reconsiderar el diagnóstico.",
-      "Prednisona 12.5-25 mg al día, con reducción a lo largo de un año o más. Sarilumab está aprobado cuando recae al bajar el corticoide.",
+      "Prednisona 15-25 mg al día, con reducción a lo largo de un año o más. En casos seleccionados se añade un inhibidor del receptor de IL-6 (sarilumab o tocilizumab), y el metotrexato es la alternativa (EULAR 2025).",
     ],
     referencias: [
       {
-        guia: "2015 Recommendations for the Management of Polymyalgia Rheumatica: A European League Against Rheumatism/American College of Rheumatology Collaborative Initiative",
-        anio: 2015,
+        guia: "2025 EULAR recommendations for the management of polymyalgia rheumatica and primary large vessel vasculitis",
+        organizacion: "EULAR",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.ard.2026.06.009",
+      },
+      {
+        guia: "2015 Recommendations for the Management of Polymyalgia Rheumatica",
         organizacion: "EULAR/ACR",
+        anio: 2015,
+        comentario: "Versión previa.",
       },
     ],
   },
@@ -237,6 +253,7 @@ const PREGUNTAS_REUMATOLOGIA = [
     pearls: [
       "La biopsia de glándula salival menor (labial) puede ser útil para confirmar el diagnóstico de síndrome de Sjögren cuando hay incertidumbre diagnóstica, mostrando característicamente infiltración linfocítica focal.",
       "Señales de riesgo de linfoma: aumento parotídeo persistente, púrpura palpable, C4 bajo, crioglobulinas y citopenias. En embarazo, los anti-Ro obligan a vigilar el bloqueo cardiaco fetal.",
+      "El nombre actual es enfermedad de Sjögren, no síndrome.",
     ],
     referencias: [
       {
@@ -337,12 +354,19 @@ const PREGUNTAS_REUMATOLOGIA = [
     },
     pearls: [
       "El término histórico 'enfermedad sin pulso' refleja el hallazgo clásico de disminución o ausencia de pulsos periféricos en la arteritis de Takayasu, debido al estrechamiento progresivo de las arterias afectadas por la inflamación crónica de la pared vascular.",
+      "Tratamiento: prednisona 40-60 mg al día junto con un ahorrador de corticoide en todos los pacientes (EULAR 2025).",
     ],
     referencias: [
       {
         guia: "EULAR Recommendations for the use of imaging in large vessel vasculitis in clinical practice: 2023 update",
         organizacion: "EULAR",
         anio: 2024,
+      },
+      {
+        guia: "2025 EULAR recommendations for the management of polymyalgia rheumatica and primary large vessel vasculitis",
+        organizacion: "EULAR",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.ard.2026.06.009",
       },
     ],
   },

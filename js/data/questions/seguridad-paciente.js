@@ -64,13 +64,19 @@ const PREGUNTAS_SEGURIDAD_PACIENTE = [
     },
     pearls: [
       "SBAR se ha adoptado ampliamente más allá de su origen (fue adaptado del ámbito militar y de aviación) precisamente porque estandariza qué información debe comunicarse y en qué orden, reduciendo la variabilidad y el riesgo de omisiones críticas.",
-      "Para el cambio de guardia, I-PASS es la herramienta con mejor evidencia: redujo los eventos adversos prevenibles en un estudio multicéntrico (N Engl J Med 2014).",
+      "Para el cambio de guardia, I-PASS es la herramienta con mejor evidencia: redujo 23% los errores médicos y 30% los eventos adversos prevenibles en nueve hospitales (N Engl J Med 2014).",
     ],
     referencias: [
       {
         guia: "SBAR Technique for Communication: A Situational Briefing Model",
         anio: 2017,
         organizacion: "Institute for Healthcare Improvement",
+      },
+      {
+        guia: "Changes in medical errors after implementation of a handoff program",
+        organizacion: "N Engl J Med",
+        anio: 2014,
+        comentario: "Estudio I-PASS. DOI 10.1056/NEJMsa1405556",
       },
     ],
   },
@@ -101,9 +107,10 @@ const PREGUNTAS_SEGURIDAD_PACIENTE = [
     ],
     referencias: [
       {
-        guia: "National Patient Safety Goals",
-        anio: 2024,
+        guia: "National Performance Goals, Hospital Program",
         organizacion: "The Joint Commission",
+        anio: 2026,
+        comentario: "Desde enero de 2026 sustituyen en hospitales a los National Patient Safety Goals.",
       },
     ],
   },
@@ -167,9 +174,10 @@ const PREGUNTAS_SEGURIDAD_PACIENTE = [
     ],
     referencias: [
       {
-        guia: "National Patient Safety Goals",
-        anio: 2024,
+        guia: "National Performance Goals, Hospital Program",
         organizacion: "The Joint Commission",
+        anio: 2026,
+        comentario: "Desde enero de 2026 sustituyen en hospitales a los National Patient Safety Goals.",
       },
     ],
   },
