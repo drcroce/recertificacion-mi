@@ -245,12 +245,19 @@ const PREGUNTAS_FARMACOLOGIA_CLINICA = [
       "El fragmento de anticuerpo Fab específico contra digoxina (digoxina inmune Fab) es el tratamiento de elección para la toxicidad digitálica severa o potencialmente mortal (particularmente con arritmias significativas), uniéndose directamente a la digoxina circulante y facilitando su eliminación.",
       "Hay que distinguir dos cosas: la hipopotasemia, la hipomagnesemia y la hipercalcemia favorecen la toxicidad. En la intoxicación aguda, en cambio, un potasio mayor de 5 mEq/L es marcador de gravedad e indica anticuerpos Fab.",
       "Amiodarona, verapamilo, claritromicina y la falla renal elevan la digoxina. La arritmia más sugestiva es la taquicardia auricular con bloqueo.",
+      "La AHA 2025 recomienda los anticuerpos Fab en toda intoxicación digitálica con riesgo vital. La hemodiálisis no sirve para extraer digoxina.",
     ],
     referencias: [
       {
         guia: "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure",
         anio: 2022,
         organizacion: "AHA/ACC/HFSA",
+      },
+      {
+        guia: "Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+        organizacion: "AHA",
+        anio: 2025,
+        comentario: "Capítulo de digoxina y otros glucósidos cardiacos.",
       },
     ],
   },

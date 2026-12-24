@@ -380,6 +380,7 @@ const PREGUNTAS_NEUROLOGIA = [
     },
     pearls: [
       "Herramientas como el score ABCD2 se han usado históricamente para estratificar el riesgo tras un AIT, aunque las guías más recientes enfatizan que ningún score reemplaza la evaluación diagnóstica urgente (imagen vascular y cardiaca) para identificar la causa específica.",
+      "El riesgo de ictus a 90 días puede llegar al 17.8%, y casi la mitad ocurre en los primeros 2 días (AHA 2023).",
     ],
     referencias: [
       {

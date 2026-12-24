@@ -429,7 +429,7 @@ const PREGUNTAS_CARDIOLOGIA = [
     pearls: [
       "Colchicina + AINE reduce recurrencias de pericarditis de forma significativa comparado con AINE solo (evidencia de los ensayos COPE e ICAP).",
       "El dolor de la pericarditis clásicamente mejora al sentarse e inclinarse hacia adelante, y empeora en decúbito.",
-      "La colchicina se mantiene 3 meses en el primer episodio, y el ejercicio intenso se suspende hasta que cedan los síntomas y se normalicen la PCR y el ECG.",
+      "La colchicina se mantiene al menos 3 meses en el primer episodio y al menos 6 en las recurrencias. El ejercicio se suspende como mínimo 1 mes y se retoma cuando ceden los síntomas y se normalizan la PCR y el ECG (ESC 2025).",
     ],
     referencias: [
       {

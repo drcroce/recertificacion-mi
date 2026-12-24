@@ -139,7 +139,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "La presión venosa central (o su estimación clínica mediante ingurgitación yugular) ayuda a diferenciar rápidamente el shock hipovolémico/distributivo (baja) del cardiogénico/obstructivo (elevada) en la evaluación inicial.",
-      "Hemoderivados en proporción cercana a 1:1:1, pocos cristaloides, ácido tranexámico en las primeras 3 horas (1 g IV en 10 minutos) y calcio si hay transfusión masiva.",
+      "Hemoderivados en proporción cercana a 1:1:1, pocos cristaloides, ácido tranexámico en las primeras 3 horas (1 g IV en 10 minutos y luego 1 g en 8 horas) y calcio si hay transfusión masiva.",
     ],
     referencias: [
       {
@@ -428,6 +428,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     pearls: [
       "La supervivencia en fibrilación ventricular disminuye aproximadamente 7-10% por cada minuto de retraso en la desfibrilación sin RCP, subrayando por qué la desfibrilación temprana es la prioridad absoluta en este ritmo.",
       "En ritmo desfibrilable, la epinefrina se da tras la segunda descarga y la amiodarona (300 mg) o la lidocaína tras la tercera. En ritmo no desfibrilable, la epinefrina se da cuanto antes.",
+      "Dosis en adultos (AHA 2025): epinefrina 1 mg cada 3-5 minutos; amiodarona 300 mg y luego 150 mg, o lidocaína 1-1.5 mg/kg y luego 0.5-0.75 mg/kg.",
     ],
     referencias: [
       {

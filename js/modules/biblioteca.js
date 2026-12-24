@@ -446,6 +446,8 @@ const MedIntBiblioteca = (function () {
     ["Colangitis biliar primaria", "Ácido obeticólico en segunda línea", "Retirado; elafibranor o seladelpar", "AGA/AASLD 2026", "HEPATO-0010"],
     ["Esclerosis múltiple", "Cuatro localizaciones y diseminación en tiempo", "Cinco, con nervio óptico; el tiempo no siempre se exige", "McDonald 2024", "NEURO-0005"],
     ["Diabetes insípida", "Central y nefrogénica", "Deficiencia y resistencia a la vasopresina", "Cambio de nombre, 2022", "HIDRO-0006"],
+    ["Paro por hipotermia (<30 °C)", "Hasta tres descargas antes de recalentar", "Una descarga; las siguientes y la epinefrina, desde 30 °C (Europa admite tres)", "AHA 2025", "URG-0005"],
+    ["Hipertensión portal", "Baveno VII", "Baveno VIII: carvedilol para prevenir la descompensación, y la rigidez del bazo ayuda a estimar el riesgo", "Baveno VIII, 2026", "HEPATO-0003"],
     ["Hígado graso", "Hígado graso no alcohólico (NAFLD)", "Enfermedad esteatósica metabólica (MASLD)", "Consenso 2023", "HEPATO-0007"],
   ];
 

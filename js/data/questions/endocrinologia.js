@@ -223,6 +223,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "La indicación de PAAF depende del tamaño del nódulo y del patrón ecográfico de riesgo (sistema TI-RADS), no solo del tamaño aislado.",
+      "La ATA publicó en 2025 una guía nueva, pero solo de cáncer diferenciado de tiroides. Para los nódulos siguen vigentes los umbrales de 2015: 1 cm si la sospecha es alta o intermedia y 1.5 cm si es baja.",
     ],
     referencias: [
       {
@@ -289,12 +290,19 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "En pacientes con cardiopatía isquémica o adultos mayores frágiles, la levotiroxina se inicia a dosis bajas con titulación gradual para evitar precipitar isquemia o arritmias.",
+      "Dosis plena: 1.6-1.8 µg/kg al día en quien tiene poca función tiroidea residual (ETA 2025).",
     ],
     referencias: [
       {
         guia: "2014 American Thyroid Association Guidelines for Hypothyroidism",
         anio: 2014,
         organizacion: "ATA",
+      },
+      {
+        guia: "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
+        organizacion: "European Thyroid Association",
+        anio: 2025,
+        comentario: "DOI 10.1530/ETJ-25-0123",
       },
     ],
   },
@@ -397,6 +405,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "La paratiroidectomía es el único tratamiento curativo del hiperparatiroidismo primario; los criterios de intervención en pacientes 'asintomáticos' incluyen edad <50 años, calcio >1 mg/dL sobre el límite superior normal, T-score ≤-2.5, fractura vertebral, o deterioro de la función renal (TFG <60 mL/min) o litiasis/nefrocalcinosis.",
+      "El quinto taller (2022) también cuenta la hipercalciuria: más de 250 mg en 24 horas en mujeres o más de 300 mg en hombres. Basta un criterio para indicar la cirugía.",
     ],
     referencias: [
       {
@@ -456,7 +465,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
       E: "Fentermina a largo plazo",
     },
     respuestaCorrecta: "A",
-    explicacion: "Las actualizaciones recientes de las guías de diabetes han incorporado, por primera vez, el respaldo a la terapia basada en GLP-1 y/o la cirugía metabólica como opciones para el manejo de la obesidad en personas con diabetes tipo 1 con IMC elevado, ampliando las herramientas disponibles más allá del manejo exclusivo de la dosis de insulina.",
+    explicacion: "La ADA incorporó en su edición de 2026 el respaldo a la terapia basada en GLP-1 y/o la cirugía metabólica como opciones para el manejo de la obesidad en adultos con diabetes tipo 1 e IMC de 30 kg/m² o más (27.5 o más en ascendencia asiática), ampliando las herramientas disponibles más allá del manejo exclusivo de la dosis de insulina.",
     justificacionDistractores: {
       B: "Reduce el peso, pero en diabetes tipo 1 aumenta mucho el riesgo de cetoacidosis y no está recomendado para tratar la obesidad.",
       C: "Produce una pérdida de peso modesta y obliga a varias inyecciones al día. No es la opción preferida para tratar la obesidad.",
@@ -535,6 +544,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "El cáncer pulmonar de células pequeñas es la causa paraneoplásica clásica de SIADH; siempre debe buscarse una etiología subyacente (tumoral, farmacológica, pulmonar o del sistema nervioso central).",
+      "Criterios: osmolalidad sérica menor de 275 mOsm/kg, urinaria mayor de 100 mOsm/kg y sodio urinario mayor de 30 mEq/L con ingesta normal de sal. En la hiponatremia crónica no suba el sodio más de 10 mEq/L en 24 horas.",
     ],
     referencias: [
       {

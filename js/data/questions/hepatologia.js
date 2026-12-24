@@ -109,12 +109,19 @@ const PREGUNTAS_HEPATOLOGIA = [
       "Los antibióticos profilácticos (como norfloxacino o ceftriaxona) sí tienen un rol importante, pero en el contexto de un episodio agudo de hemorragia variceal ya ocurrido, no en la profilaxis primaria antes del primer sangrado.",
       "La actualización AASLD 2024 introdujo un cambio de paradigma relevante: recomienda iniciar betabloqueante no selectivo tempranamente ante evidencia de hipertensión portal clínicamente significativa, incluso antes de documentar várices en la endoscopia — no solo una vez que las várices ya están presentes.",
       "El carvedilol (6.25 a 12.5 mg al día) es el preferido porque baja más la presión portal. Se reduce o suspende si la sistólica es menor de 90 mmHg o hay lesión renal aguda.",
+      "Baveno VIII (2026) mantiene el carvedilol para prevenir la primera descompensación cuando hay hipertensión portal clínicamente significativa.",
     ],
     referencias: [
       {
         guia: "AASLD Practice Guidance on Risk Stratification and Management of Portal Hypertension and Varices in Cirrhosis",
         anio: 2024,
         organizacion: "AASLD",
+      },
+      {
+        guia: "Baveno VIII - Advancing consensus in portal hypertension",
+        organizacion: "J Hepatol",
+        anio: 2026,
+        comentario: "Consenso de marzo de 2026. Sustituye a Baveno VII. DOI 10.1016/j.jhep.2026.07.030",
       },
     ],
   },
@@ -257,7 +264,7 @@ const PREGUNTAS_HEPATOLOGIA = [
       E: "Las estatinas son seguras y reducen el riesgo cardiovascular, primera causa de muerte en estos pacientes.",
     },
     pearls: [
-      "Metas de peso: 5% mejora la esteatosis, 7-10% la inflamación y 10% o más la fibrosis.",
+      "Metas de peso (AASLD 2023): bajar 3-5% mejora la esteatosis; para mejorar la esteatohepatitis y la fibrosis suele hacer falta más del 10%.",
       "En esteatohepatitis con fibrosis F2-F3, Estados Unidos aprobó resmetirom (2024) y semaglutida 2.4 mg (2025).",
       "FIB-4 = (edad × AST) / (plaquetas × √ALT). En mayores de 65 años el corte inferior es 2.0. Puede calcularlo en la sección Práctica.",
     ],
@@ -298,7 +305,7 @@ const PREGUNTAS_HEPATOLOGIA = [
     },
     pearls: [
       "El inicio temprano del tratamiento con flebotomía, antes del desarrollo de cirrosis, se asocia con una expectativa de vida comparable a la población general, subrayando la importancia del diagnóstico y tratamiento oportunos en esta condición.",
-      "Se confirma con genotipo HFE (C282Y homocigoto). Meta de ferritina 50-100 ng/mL. Evite los mariscos crudos por el riesgo de sepsis por Vibrio vulnificus.",
+      "Se confirma con genotipo HFE (C282Y homocigoto). Meta de ferritina (EASL 2022): menos de 50 ng/mL en la fase de inducción y menos de 100 en el mantenimiento. Evite los mariscos crudos por el riesgo de sepsis por Vibrio vulnificus.",
     ],
     referencias: [
       {

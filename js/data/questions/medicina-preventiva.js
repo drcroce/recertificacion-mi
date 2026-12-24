@@ -96,7 +96,7 @@ const PREGUNTAS_MEDICINA_PREVENTIVA = [
       E: "Iniciarla en días alternos",
     },
     respuestaCorrecta: "B",
-    explicacion: "Las recomendaciones actuales han limitado significativamente el uso rutinario de aspirina en prevención primaria, particularmente en adultos mayores de 60 años, donde el riesgo de sangrado (gastrointestinal, intracraneal) generalmente supera el beneficio cardiovascular neto. En adultos de 40-59 años con riesgo cardiovascular a 10 años elevado, la decisión debe individualizarse mediante un proceso de decisión compartida, considerando el balance riesgo-beneficio específico del paciente.",
+    explicacion: "Las recomendaciones actuales han limitado significativamente el uso rutinario de aspirina en prevención primaria, particularmente en adultos mayores de 60 años, donde el riesgo de sangrado (gastrointestinal, intracraneal) generalmente supera el beneficio cardiovascular neto. En adultos de 40-59 años con riesgo cardiovascular a 10 años de 10% o más, la decisión debe individualizarse mediante un proceso de decisión compartida, considerando el balance riesgo-beneficio específico del paciente.",
     justificacionDistractores: {
       A: "Ese criterio se aplica de forma individual entre los 40 y los 59 años.",
       C: "En ASCEND, la reducción de eventos se compensó con hemorragias mayores.",

@@ -99,6 +99,7 @@ const PREGUNTAS_ACIDO_BASE = [
     pearls: [
       "La acidosis tubular renal tipo 1 (distal) se asocia a un riesgo aumentado de nefrolitiasis y nefrocalcinosis, debido a la combinación de orina persistentemente alcalina (que favorece la precipitación de fosfato de calcio) y otros factores metabólicos asociados a esta condición.",
       "Anion gap urinario (Na + K − Cl): positivo en la acidosis tubular distal y negativo en la diarrea. Causas a buscar: Sjögren, lupus, anfotericina y topiramato.",
+      "Revisiones recientes usan 5.3 como corte de pH urinario; el 5.5 es el clásico.",
     ],
     referencias: [
       {

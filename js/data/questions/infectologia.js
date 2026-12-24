@@ -611,7 +611,7 @@ const PREGUNTAS_INFECTOLOGIA = [
       E: "Fiebre amarilla; aislamiento y soporte",
     },
     respuestaCorrecta: "A",
-    explicacion: "El cuadro clínico (fiebre, mialgias intensas —particularmente en pantorrillas—, inyección conjuntival, con antecedente de exposición a agua contaminada) progresando a ictericia y falla renal (enfermedad de Weil) es característico de leptospirosis severa. Dado que las pruebas confirmatorias (serología, PCR) pueden no estar disponibles de inmediato o tener sensibilidad limitada en la fase temprana, el tratamiento antibiótico empírico (penicilina G intravenosa o ceftriaxona en enfermedad severa; doxiciclina en casos leves) debe iniciarse ante la sospecha clínica, sin esperar la confirmación diagnóstica.",
+    explicacion: "El cuadro clínico (fiebre, mialgias intensas —particularmente en pantorrillas—, inyección conjuntival, con antecedente de exposición a agua contaminada) progresando a ictericia y falla renal (enfermedad de Weil) es característico de leptospirosis severa. Dado que las pruebas confirmatorias (serología, PCR) pueden no estar disponibles de inmediato o tener sensibilidad limitada en la fase temprana, el tratamiento antibiótico empírico (penicilina G intravenosa o ceftriaxona en enfermedad severa; doxiciclina en casos leves, con amoxicilina, ampicilina o azitromicina como alternativas) debe iniciarse ante la sospecha clínica, sin esperar la confirmación diagnóstica.",
     justificacionDistractores: {
       B: "La serología suele ser negativa en la primera semana. Esperarla retrasa un tratamiento que debe darse por sospecha.",
       C: "La hepatitis viral cursa con transaminasas muy altas y no explica las mialgias en pantorrillas, la inyección conjuntival ni la falla renal temprana.",
@@ -689,6 +689,8 @@ const PREGUNTAS_INFECTOLOGIA = [
     pearls: [
       "Las 'manchas rosadas' (rose spots) —una erupción macular tenue en el tronco— son un hallazgo clásico pero poco sensible de la fiebre tifoidea, presente solo en una minoría de los casos.",
       "El cultivo de médula ósea es el más sensible y sigue siendo útil aunque el paciente ya haya recibido antibióticos.",
+      "Un solo hemocultivo detecta cerca de la mitad de los casos y el cultivo de médula ósea, cerca del 80%. Conviene tomar varios hemocultivos.",
+      "Tratamiento empírico: ceftriaxona o azitromicina. Si viene de Pakistán o Irak, donde la resistencia a ceftriaxona es frecuente: azitromicina si no hay complicaciones y un carbapenémico si las hay.",
     ],
     referencias: [
       {

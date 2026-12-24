@@ -135,6 +135,7 @@ const PREGUNTAS_TRASTORNOS_HIDROELECTROLITICOS = [
     pearls: [
       "La monitorización estrecha de electrolitos (fósforo, potasio, magnesio) durante los primeros días de reinicio de la nutrición es esencial en pacientes de alto riesgo, permitiendo la identificación y corrección temprana de las alteraciones antes de que generen complicaciones clínicas significativas.",
       "ASPEN 2020: comenzar con 10-20 kcal/kg en las primeras 24 horas y subir un tercio de la meta cada 1-2 días. Tiamina 100 mg antes de dar glucosa y durante 5-7 días.",
+      "ASPEN gradúa la caída de fósforo, potasio o magnesio en los primeros 5 días: leve 10-20%, moderada 20-30%, grave más de 30% o con disfunción de órganos.",
     ],
     referencias: [
       {

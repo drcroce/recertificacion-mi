@@ -72,12 +72,19 @@ const PREGUNTAS_URGENCIAS = [
     pearls: [
       "La duración de acción de la naloxona puede ser más corta que la de algunos opioides (especialmente los de acción prolongada), por lo que puede requerirse monitorización estrecha y dosis repetidas ante recurrencia de la depresión respiratoria.",
       "La meta es recuperar la ventilación (12 respiraciones por minuto o más), no despertar del todo al paciente. Ventile con bolsa y mascarilla mientras prepara la naloxona: 0.04-0.4 mg IV y aumentos según respuesta, o 4 mg intranasal.",
+      "AHA 2025: si hay pulso y no respira bien, primero la vía aérea y la ventilación; la naloxona no debe retrasarlas. Tras la respuesta se observa al paciente hasta que el riesgo de recaída sea bajo, y se va de alta con naloxona y con instrucciones de uso.",
     ],
     referencias: [
       {
         guia: "2023 American Heart Association Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning",
         organizacion: "AHA",
         anio: 2023,
+      },
+      {
+        guia: "Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+        organizacion: "AHA",
+        anio: 2025,
+        comentario: "Actualiza el capítulo de intoxicación por opioides de 2023. DOI 10.1161/CIR.0000000000001380",
       },
     ],
   },
@@ -174,13 +181,19 @@ const PREGUNTAS_URGENCIAS = [
     },
     pearls: [
       "El principio 'nadie está muerto hasta que está caliente y muerto' refleja que en la hipotermia severa, las funciones vitales pueden estar tan disminuidas que un paciente puede parecer clínicamente sin signos vitales pero aún ser potencialmente recuperable tras un recalentamiento apropiado, por lo que los esfuerzos de reanimación no deben suspenderse prematuramente basándose solo en la evaluación inicial en el contexto de hipotermia severa.",
-      "Si hay paro con temperatura menor de 30 °C, muchos protocolos limitan las descargas a tres y difieren la epinefrina hasta superar los 30 °C. Se prolonga la reanimación y se traslada a un centro con ECMO.",
+      "Si hay paro con temperatura menor de 30 °C, la AHA 2025 propone una sola descarga y, si falla, diferir las siguientes y la epinefrina hasta llegar a 30 °C. El protocolo europeo admite hasta tres descargas. Se prolonga la reanimación y se traslada a un centro con ECMO.",
     ],
     referencias: [
       {
         guia: "Wilderness Medical Society Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia",
         anio: 2019,
         organizacion: "Wilderness Medical Society",
+      },
+      {
+        guia: "Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+        organizacion: "AHA",
+        anio: 2025,
+        comentario: "Descargas y epinefrina en el paro por hipotermia.",
       },
     ],
   },
