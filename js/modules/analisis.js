@@ -25,7 +25,7 @@ const MedIntAnalisis = (function () {
     const intentos = MedIntStorage.get("progreso:intentos", []);
 
     const statsEspecialidad = {};
-    const statsTipo = {}; // solo cuenta errores, para detectar el tipo predominante
+    const statsTipo = {}; // errores y total por tipo, para comparar tasas
     const statsNivel = {};
 
     intentos.forEach((intento) => {
@@ -48,13 +48,13 @@ const MedIntAnalisis = (function () {
         statsNivel[pregunta.nivel].total++;
         if (esCorrecta) statsNivel[pregunta.nivel].correctas++;
 
-        if (!esCorrecta) {
-          statsTipo[pregunta.tipo] = (statsTipo[pregunta.tipo] || 0) + 1;
-        }
+        const t = (statsTipo[pregunta.tipo] = statsTipo[pregunta.tipo] || { errores: 0, total: 0 });
+        t.total++;
+        if (!esCorrecta) t.errores++;
       });
     });
 
-    let tendencia = "Datos insuficientes";
+    let tendencia = "Sin datos aún";
     if (intentos.length >= 2) {
       const mitad = Math.floor(intentos.length / 2);
       const promedio = (arr) => arr.reduce((s, i) => s + i.puntaje, 0) / arr.length;
@@ -62,9 +62,9 @@ const MedIntAnalisis = (function () {
       const avgSegunda = promedio(intentos.slice(mitad));
       const diferencia = avgSegunda - avgPrimera;
 
-      if (diferencia >= 5) tendencia = "📈 Mejorando";
-      else if (diferencia <= -5) tendencia = "📉 Empeorando";
-      else tendencia = "➡️ Estable";
+      if (diferencia >= 5) tendencia = "Mejorando";
+      else if (diferencia <= -5) tendencia = "Empeorando";
+      else tendencia = "Estable";
     }
 
     return { statsEspecialidad, statsTipo, statsNivel, tendencia, totalIntentos: intentos.length };
@@ -81,8 +81,8 @@ const MedIntAnalisis = (function () {
 
     if (datos.totalIntentos === 0) {
       contenedor.innerHTML = `
-        <p class="estado-vacio">Aún no hay exámenes registrados para generar un análisis. Completa al menos un examen primero.</p>
-        <button type="button" class="btn btn--secundario" data-analisis-volver>← Volver</button>
+        <p class="estado-vacio">Aún no hay exámenes. El análisis aparecerá cuando termine el primero.</p>
+        <button type="button" class="btn btn--secundario" data-analisis-volver>Volver</button>
       `;
       contenedor.querySelector("[data-analisis-volver]").addEventListener("click", onVolver);
       return;
@@ -99,7 +99,10 @@ const MedIntAnalisis = (function () {
     const debiles = filasEspecialidad.filter((f) => f.pct < UMBRAL_DEBIL);
     const fuertes = filasEspecialidad.filter((f) => f.pct >= UMBRAL_FUERTE);
 
-    const tipoErrorPredominante = Object.entries(datos.statsTipo).sort((a, b) => b[1] - a[1])[0];
+    const tipoErrorPredominante = Object.entries(datos.statsTipo)
+      .filter(([, t]) => t.errores > 0 && t.total >= 5)
+      .map(([tipo, t]) => [tipo, t, Math.round((t.errores / t.total) * 100)])
+      .sort((a, b) => b[2] - a[2])[0];
 
     const nivelesConDatos = Object.entries(datos.statsNivel).map(([nivel, s]) => ({
       nivel,
@@ -124,15 +127,15 @@ const MedIntAnalisis = (function () {
         ? `<ul>${debiles
             .map(
               (f) =>
-                `<li><strong>${f.especialidad}</strong> — ${f.pct}% de acierto (prioridad ${clasificarPrioridad(f.pct)}). Repasar en Modo Estudio filtrando por esta especialidad.</li>`
+                `<li><strong>${f.especialidad}</strong>: ${f.pct}% de acierto. <button type="button" class="enlace" data-practicar="${f.especialidad}">Practicar</button></li>`
             )
             .join("")}</ul>`
-        : `<p class="estado-vacio">No se detectaron especialidades con desempeño débil (menos de ${UMBRAL_DEBIL}%) — buen trabajo. Continúa reforzando con exámenes mixtos.</p>`;
+        : `<p class="estado-vacio">No se detectaron especialidades con desempeño débil (menos de ${UMBRAL_DEBIL}%). Siga con simulacros mixtos.</p>`;
 
     contenedor.innerHTML = `
       <div class="analisis-header">
         <h3>Análisis de desempeño</h3>
-        <button type="button" class="btn btn--secundario" data-analisis-volver>← Volver</button>
+        <button type="button" class="btn btn--secundario" data-analisis-volver>Volver</button>
       </div>
       <p class="analisis-header__meta">Basado en ${datos.totalIntentos} examen(es) registrado(s).</p>
 
@@ -157,7 +160,7 @@ const MedIntAnalisis = (function () {
 
       ${
         tipoErrorPredominante
-          ? `<p>Tipo de pregunta donde más fallas: <strong>${tipoErrorPredominante[0]}</strong> (${tipoErrorPredominante[1]} error${tipoErrorPredominante[1] === 1 ? "" : "es"}).</p>`
+          ? `<p>Tipo de pregunta con más errores: <strong>${tipoErrorPredominante[0]}</strong> (falla el ${tipoErrorPredominante[2]}% de ${tipoErrorPredominante[1].total}).</p>`
           : ""
       }
 
@@ -174,6 +177,12 @@ const MedIntAnalisis = (function () {
     `;
 
     contenedor.querySelector("[data-analisis-volver]").addEventListener("click", onVolver);
+    contenedor.querySelectorAll("[data-practicar]").forEach((b) =>
+      b.addEventListener("click", () => {
+        onVolver();
+        MedIntEstudio.abrir({ especialidad: b.dataset.practicar });
+      })
+    );
   }
 
   return { render };

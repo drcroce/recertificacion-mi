@@ -2,303 +2,272 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Dr. Luis Croce" />
-  <title>Guía de Recertificación — Medicina Interna</title>
-
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <meta name="description" content="Banco de 267 preguntas de Medicina Interna con explicación, repaso espaciado, simulacros y práctica de gasometrías. Dr. Luis Croce." />
+  <meta name="theme-color" content="#2f6f5e" />
+  <title>Guía de Recertificación en Medicina Interna</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <script>
+    // Aplica el tema antes de pintar, para evitar el destello blanco en modo oscuro.
+    try {
+      var t = JSON.parse(localStorage.getItem("medint:config:tema")) || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+      document.documentElement.dataset.tema = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/base.css?v=20261224" />
+  <link rel="stylesheet" href="css/layout.css?v=20261224" />
+  <link rel="stylesheet" href="css/components.css?v=20261224" />
 </head>
 <body>
-
+  <a class="saltar" href="#contenido">Ir al contenido</a>
   <div class="app-shell">
 
     <header class="app-header">
       <div class="app-header__marca">
-        <h1 class="app-header__titulo">Guía de Recertificación — Medicina Interna</h1>
-        <!-- Firma visual: traza de ECG, puramente decorativa y aria-hidden -->
-        <svg class="app-header__ecg" viewBox="0 0 220 28" aria-hidden="true" focusable="false">
-          <path d="M0,14 L40,14 L48,14 L54,4 L62,26 L68,10 L74,14 L86,14 L94,14 L100,4 L106,24 L112,14 L120,14 L220,14" />
-        </svg>
+        <h1 class="app-header__titulo">Guía de Recertificación en Medicina Interna</h1>
         <span class="app-header__autor">Dr. Luis Croce</span>
       </div>
       <div class="app-header__controles">
-        <button type="button" class="boton-tema" data-fullscreen-toggle title="Pantalla completa">⛶ Pantalla completa</button>
-        <button type="button" class="boton-tema" data-theme-toggle>🌙 Modo oscuro</button>
+        <button type="button" class="boton-tema boton-tema--pc" data-fullscreen-toggle>Pantalla completa</button>
+        <button type="button" class="boton-tema" data-theme-toggle>Modo oscuro</button>
       </div>
     </header>
 
     <aside class="app-sidebar">
-      <nav aria-label="Navegación principal">
-        <a href="#estudio" class="app-nav-link" data-nav-link="estudio">📖 Estudio</a>
-        <a href="#examen" class="app-nav-link" data-nav-link="examen">📝 Examen</a>
-        <a href="#historial" class="app-nav-link" data-nav-link="historial">📊 Historial</a>
-        <a href="#biblioteca" class="app-nav-link" data-nav-link="biblioteca">📚 Biblioteca</a>
+      <nav aria-label="Secciones">
+        <a href="#inicio" class="app-nav-link" data-nav-link="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" /></svg><span>Inicio</span></a>
+        <a href="#estudio" class="app-nav-link" data-nav-link="estudio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.8 8 .9 2.5-1.700 5-1.900 8-.9v13c-3-1-5.500-.8-8 .9-2.500-1.700-5-1.900-8-.9zM12 6.400v13" /></svg><span>Estudio</span></a>
+        <a href="#examen" class="app-nav-link" data-nav-link="examen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h3" /></svg><span>Examen</span></a>
+        <a href="#practica" class="app-nav-link" data-nav-link="practica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 3.500h5M10.500 3.500v6L5 18.500c-.6 1 .1 2 1.200 2h11.600c1.100 0 1.800-1 1.200-2l-5.500-9v-6M8 14.500h8" /></svg><span>Práctica</span></a>
+        <a href="#biblioteca" class="app-nav-link" data-nav-link="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4v16M8.500 4v16M12.500 4.500l4.500 15.500M4 20h5M4 4h5" /></svg><span>Biblioteca</span></a>
+        <a href="#historial" class="app-nav-link" data-nav-link="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" /></svg><span>Historial</span></a>
       </nav>
-
-      <div class="sidebar-backup">
-        <p class="sidebar-backup__titulo">Copia de seguridad</p>
-        <button type="button" class="btn btn--secundario sidebar-backup__boton" data-backup-exportar>
-          ⬇️ Exportar progreso
-        </button>
-        <label class="btn btn--secundario sidebar-backup__boton">
-          ⬆️ Importar progreso
-          <input type="file" accept="application/json" data-backup-importar hidden />
-        </label>
-        <p class="sidebar-backup__mensaje" data-backup-mensaje></p>
-      </div>
     </aside>
 
-    <main class="app-contenido">
+    <main class="app-contenido" id="contenido">
 
-      <!-- ============================================================
-           Cada <section> corresponde a un módulo funcional. En la
-           Fase 1 solo existe el esqueleto con un estado de carga
-           visible; el contenido real se construye en las Fases 4-9.
-           ============================================================ -->
+      <section data-seccion="inicio">
+        <h2>Qué estudiar hoy</h2>
+        <div data-inicio-contenido></div>
+      </section>
 
-      <section data-seccion="estudio">
-        <h2>Modo Estudio</h2>
+      <section data-seccion="estudio" hidden>
+        <h2>Estudio</h2>
+        <details class="card filtros-estudio">
+          <summary>Filtros y opciones <span data-filtros-cuenta></span></summary>
+          <div class="filtros-estudio__campos">
+            <label>Especialidad <select data-filtro-especialidad></select></label>
+            <label>Tema <select data-filtro-tema></select></label>
+            <label>Nivel <select data-filtro-nivel></select></label>
+            <label>Tipo <select data-filtro-tipo></select></label>
+            <label>Mostrar
+              <select data-filtro-estado>
+                <option value="">Todas</option>
+                <option value="pendientes">Para repasar hoy</option>
+                <option value="nuevas">Sin responder</option>
+                <option value="falladas">Falladas</option>
+                <option value="favoritas">Favoritas</option>
+                <option value="dificiles">Marcadas como difíciles</option>
+                <option value="repasar">Marcadas para repasar</option>
+              </select>
+            </label>
+            <label>Buscar <input type="search" data-filtro-busqueda placeholder="potasio, Wells, CARD-0005" /></label>
+          </div>
+          <div class="filtros-estudio__opciones">
+            <label><input type="checkbox" data-estudio-mezclar /> Mezclar el orden</label>
+            <label><input type="checkbox" data-estudio-recordar /> Responder antes de ver las opciones</label>
+            <button type="button" class="btn btn--secundario btn--chico" data-filtro-limpiar>Quitar filtros</button>
+          </div>
+        </details>
 
-        <div class="panel-resumen" aria-label="Resumen de tu progreso">
-          <div class="stat-card">
-            <span class="stat-card__valor" data-stat="total-preguntas">—</span>
-            <span class="stat-card__etiqueta">Preguntas en el banco</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__valor" data-stat="favoritas">—</span>
-            <span class="stat-card__etiqueta">⭐ Favoritas</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__valor" data-stat="dificiles">—</span>
-            <span class="stat-card__etiqueta">⚠️ Difíciles</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__valor" data-stat="repasar">—</span>
-            <span class="stat-card__etiqueta">📌 Para repasar</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__valor" data-stat="intentos">—</span>
-            <span class="stat-card__etiqueta">Exámenes realizados</span>
-          </div>
+        <div class="estudio-navegacion" data-estudio-navegacion>
+          <button type="button" class="btn btn--secundario" data-estudio-anterior>Anterior</button>
+          <span data-estudio-progreso class="estudio-navegacion__progreso" aria-live="polite"></span>
+          <button type="button" class="btn btn--primario" data-estudio-siguiente>Siguiente</button>
         </div>
-
-        <div class="card filtros-estudio">
-          <div class="filtros-estudio__fila">
-            <select data-filtro-especialidad aria-label="Filtrar por especialidad"></select>
-            <select data-filtro-tema aria-label="Filtrar por tema"></select>
-            <select data-filtro-nivel aria-label="Filtrar por nivel"></select>
-            <select data-filtro-tipo aria-label="Filtrar por tipo"></select>
-          </div>
-          <div class="filtros-estudio__fila">
-            <input
-              type="search"
-              data-filtro-busqueda
-              placeholder="Buscar por palabra clave…"
-              aria-label="Buscar por palabra clave"
-            />
-            <label><input type="checkbox" data-filtro-favoritas /> ⭐ Solo favoritas</label>
-            <label><input type="checkbox" data-filtro-dificiles /> ⚠️ Solo difíciles</label>
-            <label><input type="checkbox" data-filtro-repasar /> 📌 Solo para repasar</label>
-            <button type="button" class="btn btn--secundario" data-filtro-limpiar>Limpiar filtros</button>
-          </div>
-        </div>
-
-        <div class="estudio-navegacion">
-          <button type="button" class="btn btn--secundario" data-estudio-anterior>← Anterior</button>
-          <span data-estudio-progreso class="estudio-navegacion__progreso">Pregunta 0 de 0</span>
-          <button type="button" class="btn btn--primario" data-estudio-siguiente>Siguiente →</button>
-        </div>
-
         <div data-estudio-pregunta></div>
-        <p class="estado-vacio" data-estudio-vacio hidden>Ninguna pregunta coincide con los filtros seleccionados.</p>
+        <p class="estado-vacio" data-estudio-vacio hidden></p>
+        <p class="nota nota--teclado">Con teclado: A-E para responder, flechas para avanzar.</p>
       </section>
 
       <section data-seccion="examen" hidden>
-        <h2>Modo Examen</h2>
+        <h2>Examen</h2>
 
         <div class="card examen-aviso-reanudar" data-examen-aviso-reanudar hidden>
-          <p>Tienes un examen en curso que no terminaste. ¿Deseas continuarlo o descartarlo?</p>
+          <p data-examen-aviso-texto></p>
           <div class="examen-aviso-reanudar__botones">
-            <button type="button" class="btn btn--primario" data-examen-reanudar>▶️ Continuar examen</button>
-            <button type="button" class="btn btn--secundario" data-examen-descartar>🗑️ Descartar</button>
+            <button type="button" class="btn btn--primario" data-examen-reanudar>Continuar</button>
+            <button type="button" class="btn btn--secundario" data-examen-descartar>Descartar</button>
           </div>
         </div>
 
         <div class="card examen-config" data-examen-config>
           <div class="examen-config__fila">
-            <label>
-              Cantidad de preguntas
+            <label>Preguntas
               <select data-examen-cantidad>
+                <option value="10">10</option>
                 <option value="20">20</option>
-                <option value="50">50</option>
+                <option value="50" selected>50</option>
                 <option value="100">100</option>
-                <option value="todo" selected>Todo el banco</option>
+                <option value="todo">Todas</option>
               </select>
             </label>
-            <label>
-              Especialidad
-              <select data-examen-especialidad></select>
-            </label>
-            <label>
-              Nivel
-              <select data-examen-nivel></select>
+            <label>Especialidad <select data-examen-especialidad></select></label>
+            <label>Nivel <select data-examen-nivel></select></label>
+            <label>Incluir
+              <select data-examen-origen>
+                <option value="todas">Todo el banco</option>
+                <option value="nuevas">Solo sin responder</option>
+                <option value="falladas">Solo falladas</option>
+              </select>
             </label>
           </div>
           <div class="examen-config__fila">
-            <label class="examen-config__checkbox">
-              <input type="checkbox" data-examen-temporizador-check />
-              Activar temporizador
-            </label>
-            <label>
-              Minutos
-              <input type="number" min="1" value="60" data-examen-temporizador-minutos disabled />
-            </label>
+            <label class="examen-config__checkbox"><input type="checkbox" data-examen-temporizador-check checked /> Con límite de tiempo</label>
+            <label>Minutos <input type="number" min="1" max="600" data-examen-temporizador-minutos /></label>
           </div>
-          <button type="button" class="btn btn--primario" data-examen-iniciar>Iniciar examen</button>
-          <button type="button" class="btn btn--secundario" data-examen-config-ver-analisis>📊 Ver mi análisis de desempeño</button>
+          <p class="nota"><span data-examen-disponibles></span> El tiempo sugerido es de 90 segundos por pregunta, y las especialidades se reparten según su peso en el banco.</p>
+          <div class="examen-resultado__acciones">
+            <button type="button" class="btn btn--primario" data-examen-iniciar>Empezar</button>
+            <button type="button" class="btn btn--secundario" data-examen-config-ver-analisis>Análisis de mis exámenes</button>
+          </div>
         </div>
 
         <div class="examen-panel-progreso" data-examen-panel-progreso hidden>
           <div class="examen-panel-progreso__fila">
-            <span data-examen-progreso class="estudio-navegacion__progreso">Pregunta 0 de 0</span>
+            <span data-examen-progreso class="estudio-navegacion__progreso"></span>
             <span data-examen-respondidas class="examen-panel-progreso__respondidas"></span>
             <span data-examen-tiempo class="examen-tiempo"></span>
           </div>
           <div class="examen-panel-progreso__fila">
-            <button type="button" class="btn btn--secundario" data-examen-anterior>← Anterior</button>
-            <button type="button" class="btn btn--secundario" data-examen-pausar>⏸️ Pausar</button>
-            <button type="button" class="btn btn--secundario" data-examen-siguiente>Siguiente →</button>
-            <button type="button" class="btn btn--primario examen-boton-finalizar" data-examen-finalizar>Finalizar examen</button>
+            <button type="button" class="btn btn--secundario" data-examen-anterior>Anterior</button>
+            <button type="button" class="btn btn--primario" data-examen-siguiente>Siguiente</button>
+            <button type="button" class="btn btn--secundario" data-examen-pausar>Pausar</button>
+            <button type="button" class="btn btn--secundario examen-boton-finalizar" data-examen-finalizar>Entregar</button>
           </div>
+          <details class="mapa"><summary>Mapa de preguntas</summary><div class="mapa__rejilla" data-examen-mapa></div></details>
         </div>
 
         <div data-examen-pregunta hidden></div>
         <div class="card" data-examen-resultado hidden></div>
-        <div class="card" data-examen-vista-detalle hidden></div>
+        <div data-examen-vista-detalle hidden></div>
+      </section>
+
+      <section data-seccion="practica" hidden>
+        <h2>Práctica</h2>
+        <div class="biblio-tabs">
+          <button type="button" class="biblio-tab" data-practica-tab="gaso">Gasometrías</button>
+          <button type="button" class="biblio-tab" data-practica-tab="calc">Calculadoras</button>
+        </div>
+        <div data-practica-panel="gaso"><div class="card" data-gaso></div></div>
+        <div data-practica-panel="calc" hidden>
+          <label class="calc-selector">Calculadora <select data-calc-selector></select></label>
+          <div data-calc></div>
+        </div>
+      </section>
+
+      <section data-seccion="biblioteca" hidden>
+        <h2>Biblioteca</h2>
+        <div class="biblio-tabs">
+          <button type="button" class="biblio-tab" data-biblio-tab="flashcards">Tarjetas</button>
+          <button type="button" class="biblio-tab" data-biblio-tab="novedades">Cambios de guías</button>
+          <button type="button" class="biblio-tab" data-biblio-tab="tablas">Tablas</button>
+          <button type="button" class="biblio-tab" data-biblio-tab="algoritmos">Algoritmos</button>
+          <button type="button" class="biblio-tab" data-biblio-tab="preparacion">Preparación</button>
+          <button type="button" class="biblio-tab" data-biblio-tab="recursos">Recursos</button>
+        </div>
+
+        <div data-biblio-panel="flashcards">
+          <div class="flashcard-config">
+            <button type="button" class="btn btn--secundario" data-biblio-modo-repaso>Repaso de hoy</button>
+            <button type="button" class="btn btn--primario" data-biblio-modo-libre>Explorar</button>
+            <span class="repaso-modo-selector__contador" data-biblio-repaso-contador></span>
+            <label>Especialidad <select data-biblio-flashcard-especialidad></select></label>
+            <button type="button" class="btn btn--secundario" data-biblio-flashcard-barajar>Barajar</button>
+          </div>
+          <p data-biblio-flashcard-progreso class="estudio-navegacion__progreso"></p>
+          <div data-biblio-flashcard></div>
+          <div class="estudio-navegacion" data-biblio-nav-libre>
+            <button type="button" class="btn btn--secundario" data-biblio-flashcard-anterior>Anterior</button>
+            <button type="button" class="btn btn--primario" data-biblio-flashcard-siguiente>Siguiente</button>
+          </div>
+        </div>
+        <div data-biblio-panel="novedades" hidden>
+          <p class="nota">Recomendaciones que cambiaron y que un banco de preguntas antiguo todavía da por válidas.</p>
+          <ul class="novedades" data-biblio-novedades></ul>
+        </div>
+        <div data-biblio-panel="tablas" hidden><div data-biblio-tablas class="biblio-grid"></div></div>
+        <div data-biblio-panel="algoritmos" hidden><div data-biblio-algoritmos class="biblio-grid"></div></div>
+        <div data-biblio-panel="preparacion" hidden><div data-biblio-preparacion class="biblio-grid"></div></div>
+        <div data-biblio-panel="recursos" hidden><div data-biblio-recursos class="biblio-grid"></div></div>
       </section>
 
       <section data-seccion="historial" hidden>
         <h2>Historial</h2>
         <div data-historial-contenido></div>
-      </section>
-
-      <section data-seccion="biblioteca" hidden>
-        <h2>Biblioteca de Apoyo</h2>
-
-        <nav class="biblio-tabs" aria-label="Secciones de la biblioteca">
-          <button type="button" class="biblio-tab" data-biblio-tab="flashcards">🗂️ Flashcards</button>
-          <button type="button" class="biblio-tab" data-biblio-tab="tablas">📋 Tablas y escalas</button>
-          <button type="button" class="biblio-tab" data-biblio-tab="algoritmos">🔀 Algoritmos</button>
-          <button type="button" class="biblio-tab" data-biblio-tab="recursos">🔗 Recursos externos</button>
-          <button type="button" class="biblio-tab" data-biblio-tab="preparacion">🎯 Preparación para el examen</button>
-        </nav>
-
-        <div data-biblio-panel="flashcards">
-          <div class="card flashcard-config">
-            <select data-biblio-flashcard-especialidad aria-label="Filtrar flashcards por especialidad"></select>
-            <button type="button" class="btn btn--secundario" data-biblio-flashcard-barajar>🔀 Barajar de nuevo</button>
+        <div class="card sidebar-backup">
+          <h3>Copia de seguridad</h3>
+          <p class="nota">Su avance se guarda solo en este navegador. Para pasarlo a otro equipo, exporte aquí e importe allá.</p>
+          <div class="examen-resultado__acciones">
+            <button type="button" class="btn btn--secundario" data-backup-exportar>Exportar progreso</button>
+            <label class="btn btn--secundario">Importar progreso<input type="file" accept="application/json" data-backup-importar class="oculto" /></label>
           </div>
-          <div class="repaso-modo-selector">
-            <button type="button" class="btn btn--primario" data-biblio-modo-repaso>📅 Repaso programado</button>
-            <button type="button" class="btn btn--secundario" data-biblio-modo-libre>🔓 Explorar libremente</button>
-            <span class="repaso-modo-selector__contador" data-biblio-repaso-contador></span>
-          </div>
-          <p data-biblio-flashcard-progreso class="estudio-navegacion__progreso"></p>
-          <div data-biblio-flashcard></div>
-          <div class="estudio-navegacion" data-biblio-nav-libre>
-            <button type="button" class="btn btn--secundario" data-biblio-flashcard-anterior>← Anterior</button>
-            <button type="button" class="btn btn--primario" data-biblio-flashcard-siguiente>Siguiente →</button>
-          </div>
-        </div>
-
-        <div data-biblio-panel="tablas" hidden>
-          <div data-biblio-tablas class="biblio-grid"></div>
-        </div>
-
-        <div data-biblio-panel="algoritmos" hidden>
-          <div data-biblio-algoritmos class="biblio-grid"></div>
-        </div>
-
-        <div data-biblio-panel="recursos" hidden>
-          <p class="estado-vacio">Estos recursos son externos a la aplicación; se abren en una pestaña nueva.</p>
-          <div data-biblio-recursos class="biblio-grid"></div>
-        </div>
-
-        <div data-biblio-panel="preparacion" hidden>
-          <div data-biblio-preparacion class="biblio-grid"></div>
+          <p class="sidebar-backup__mensaje" data-backup-mensaje role="status"></p>
         </div>
       </section>
 
     </main>
 
     <footer class="app-footer">
-      <p>Herramienta de estudio personal para preparación de recertificación en Medicina Interna.</p>
+      <p>Material de estudio del Dr. Luis Croce. Contenido revisado en diciembre de 2026. No sustituye el juicio clínico ni los protocolos locales.</p>
     </footer>
   </div>
 
-  <!-- ==================================================================
-       ORDEN DE CARGA — es intencional y no debe alterarse sin ajustar
-       las dependencias:
-         1. Núcleo (storage, state, router) — no dependen de nada más.
-         2. Schema + loader de banco — dependen del núcleo.
-         3. Archivos de preguntas por especialidad — se autorregistran
-            contra el loader (Fase 3 en adelante; vacío por ahora).
-         4. Módulos de UI (tema, y en fases futuras: estudio, examen,
-            correccion, analisis, historial, biblioteca).
-         5. app-init.js — SIEMPRE al final: orquesta el arranque.
-       ================================================================== -->
-
-  <!-- 1. Núcleo -->
-  <script src="js/core/storage.js"></script>
-  <script src="js/core/state.js"></script>
-  <script src="js/core/router.js"></script>
-  <script src="js/core/spaced-repetition.js"></script>
-
-  <!-- 2. Datos: schema y loader -->
-  <script src="js/data/schema.js"></script>
-  <script src="js/data/bank-loader.js"></script>
-
-  <!-- 3. Bancos de preguntas por especialidad (se agregan a partir de la Fase 3) -->
-  <script src="js/data/questions/cardiologia.js"></script>
-  <script src="js/data/questions/endocrinologia.js"></script>
-  <script src="js/data/questions/nefrologia.js"></script>
-  <script src="js/data/questions/neumologia.js"></script>
-  <script src="js/data/questions/infectologia.js"></script>
-  <script src="js/data/questions/medicina-critica.js"></script>
-  <script src="js/data/questions/neurologia.js"></script>
-  <script src="js/data/questions/hematologia.js"></script>
-  <script src="js/data/questions/oncologia.js"></script>
-  <script src="js/data/questions/gastroenterologia.js"></script>
-  <script src="js/data/questions/hepatologia.js"></script>
-  <script src="js/data/questions/reumatologia.js"></script>
-  <script src="js/data/questions/enfermedades-autoinmunes.js"></script>
-  <script src="js/data/questions/urgencias.js"></script>
-  <script src="js/data/questions/geriatria.js"></script>
-  <script src="js/data/questions/medicina-preventiva.js"></script>
-  <script src="js/data/questions/farmacologia-clinica.js"></script>
-  <script src="js/data/questions/enfermedades-metabolicas.js"></script>
-  <script src="js/data/questions/trastornos-hidroelectroliticos.js"></script>
-  <script src="js/data/questions/acido-base.js"></script>
-  <script src="js/data/questions/etica-medica.js"></script>
-  <script src="js/data/questions/seguridad-paciente.js"></script>
-
-  <!-- 4. Módulos de UI -->
-  <script src="js/ui/theme-toggle.js"></script>
-  <script src="js/ui/fullscreen-toggle.js"></script>
-  <script src="js/ui/backup-controls.js"></script>
-  <script src="js/ui/render-pregunta.js"></script>
-  <script src="js/ui/render-graficas.js"></script>
-  <script src="js/modules/estudio.js"></script>
-  <script src="js/modules/examen.js"></script>
-  <script src="js/modules/correccion.js"></script>
-  <script src="js/modules/analisis.js"></script>
-  <script src="js/modules/historial.js"></script>
-  <script src="js/modules/biblioteca.js"></script>
-
-  <!-- 5. Arranque -->
-  <script src="js/ui/app-init.js"></script>
-
+  <!-- Orden de carga: núcleo, datos, bancos, interfaz, módulos y arranque. No alterar. -->
+  <script src="js/core/storage.js?v=20261224"></script>
+  <script src="js/core/state.js?v=20261224"></script>
+  <script src="js/core/router.js?v=20261224"></script>
+  <script src="js/core/progreso.js?v=20261224"></script>
+  <script src="js/core/spaced-repetition.js?v=20261224"></script>
+  <script src="js/data/schema.js?v=20261224"></script>
+  <script src="js/data/bank-loader.js?v=20261224"></script>
+  <script src="js/data/questions/cardiologia.js?v=20261224"></script>
+  <script src="js/data/questions/endocrinologia.js?v=20261224"></script>
+  <script src="js/data/questions/nefrologia.js?v=20261224"></script>
+  <script src="js/data/questions/neumologia.js?v=20261224"></script>
+  <script src="js/data/questions/infectologia.js?v=20261224"></script>
+  <script src="js/data/questions/medicina-critica.js?v=20261224"></script>
+  <script src="js/data/questions/neurologia.js?v=20261224"></script>
+  <script src="js/data/questions/hematologia.js?v=20261224"></script>
+  <script src="js/data/questions/oncologia.js?v=20261224"></script>
+  <script src="js/data/questions/gastroenterologia.js?v=20261224"></script>
+  <script src="js/data/questions/hepatologia.js?v=20261224"></script>
+  <script src="js/data/questions/reumatologia.js?v=20261224"></script>
+  <script src="js/data/questions/enfermedades-autoinmunes.js?v=20261224"></script>
+  <script src="js/data/questions/urgencias.js?v=20261224"></script>
+  <script src="js/data/questions/geriatria.js?v=20261224"></script>
+  <script src="js/data/questions/medicina-preventiva.js?v=20261224"></script>
+  <script src="js/data/questions/farmacologia-clinica.js?v=20261224"></script>
+  <script src="js/data/questions/enfermedades-metabolicas.js?v=20261224"></script>
+  <script src="js/data/questions/trastornos-hidroelectroliticos.js?v=20261224"></script>
+  <script src="js/data/questions/acido-base.js?v=20261224"></script>
+  <script src="js/data/questions/etica-medica.js?v=20261224"></script>
+  <script src="js/data/questions/seguridad-paciente.js?v=20261224"></script>
+  <script src="js/ui/theme-toggle.js?v=20261224"></script>
+  <script src="js/ui/fullscreen-toggle.js?v=20261224"></script>
+  <script src="js/ui/backup-controls.js?v=20261224"></script>
+  <script src="js/ui/render-pregunta.js?v=20261224"></script>
+  <script src="js/ui/render-graficas.js?v=20261224"></script>
+  <script src="js/modules/estudio.js?v=20261224"></script>
+  <script src="js/modules/correccion.js?v=20261224"></script>
+  <script src="js/modules/analisis.js?v=20261224"></script>
+  <script src="js/modules/examen.js?v=20261224"></script>
+  <script src="js/modules/practica.js?v=20261224"></script>
+  <script src="js/modules/historial.js?v=20261224"></script>
+  <script src="js/modules/biblioteca.js?v=20261224"></script>
+  <script src="js/modules/inicio.js?v=20261224"></script>
+  <script src="js/ui/app-init.js?v=20261224"></script>
 </body>
 </html>

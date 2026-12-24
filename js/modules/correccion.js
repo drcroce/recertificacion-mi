@@ -22,7 +22,7 @@ const MedIntCorreccion = (function () {
    */
   function render(intento, contenedor, onVolver) {
     const banco = MedIntState.get().banco;
-    let soloIncorrectas = false;
+    let soloIncorrectas = intento.correctas < intento.total;
 
     function dibujar() {
       const favoritas = new Set(MedIntStorage.get("progreso:favoritas", []));
@@ -43,6 +43,7 @@ const MedIntCorreccion = (function () {
             respuestaSeleccionada: respuestaUsuario,
             mostrarExplicacion: true,
             modo: "revision",
+            orden: (intento.ordenOpciones && intento.ordenOpciones[id]) || undefined,
             favorita: favoritas.has(id),
             dificil: dificiles.has(id),
             repasar: repasar.has(id),
@@ -59,16 +60,16 @@ const MedIntCorreccion = (function () {
         <div class="correccion-header">
           <div>
             <h3>Revisión detallada</h3>
-            <p class="correccion-header__meta">${fecha} — ${intento.correctas}/${intento.total} correctas (${intento.puntaje}%)</p>
+            <p class="correccion-header__meta">${fecha}. ${intento.correctas} de ${intento.total} correctas (${intento.puntaje}%)</p>
           </div>
-          <button type="button" class="btn btn--secundario" data-correccion-volver>← Volver al resultado</button>
+          <button type="button" class="btn btn--secundario" data-correccion-volver>Volver</button>
         </div>
         <label class="correccion-filtro">
           <input type="checkbox" data-correccion-solo-incorrectas ${soloIncorrectas ? "checked" : ""} />
           Mostrar solo incorrectas o sin responder
         </label>
         <div class="correccion-lista">
-          ${preguntasHTML || '<p class="estado-vacio">No hay preguntas incorrectas en este filtro — buen trabajo.</p>'}
+          ${preguntasHTML || '<p class="estado-vacio">No hay preguntas incorrectas en este examen.</p>'}
         </div>
       `;
 
@@ -100,10 +101,6 @@ const MedIntCorreccion = (function () {
           if (set.has(idPregunta)) set.delete(idPregunta);
           else set.add(idPregunta);
           MedIntStorage.set(claves[accion], Array.from(set));
-
-          if (typeof renderizarPanelResumen === "function") {
-            renderizarPanelResumen(banco);
-          }
           dibujar();
         });
       });

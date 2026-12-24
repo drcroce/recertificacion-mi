@@ -13,7 +13,7 @@ const MedIntThemeToggle = (function () {
     document.documentElement.dataset.tema = tema;
     const boton = document.querySelector("[data-theme-toggle]");
     if (boton) {
-      boton.textContent = tema === "oscuro" ? "☀️ Modo claro" : "🌙 Modo oscuro";
+      boton.textContent = tema === "oscuro" ? "Modo claro" : "Modo oscuro";
       boton.setAttribute(
         "aria-label",
         tema === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
@@ -30,7 +30,7 @@ const MedIntThemeToggle = (function () {
   }
 
   function iniciar() {
-    const guardado = MedIntStorage.get("config:tema", "claro");
+    const guardado = MedIntStorage.get("config:tema", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
     MedIntState.update({ tema: guardado });
     aplicar(guardado);
 

@@ -1,508 +1,392 @@
 /**
  * modules/examen.js
  * ------------------------------------------------------------------
- * Motor del Modo Examen. Responsabilidades:
- *   1. Configuración: cantidad de preguntas (20/50/100/todo el banco),
- *      filtro opcional por especialidad y nivel, temporizador opcional.
- *   2. Aleatorización real: orden distinto en cada intento (Fisher-Yates).
- *   3. Cobertura garantizada: al elegir "todo el banco", se presentan
- *      TODAS las preguntas del subconjunto filtrado exactamente una
- *      vez, nunca se repiten ni se omiten.
- *   4. Temporizador opcional con auto-entrega al agotarse el tiempo.
- *   5. Pausa/reanudación: el examen en curso se persiste en
- *      core/storage.js, sobreviviendo incluso a un cierre del navegador.
- *   6. Confirmación explícita antes de finalizar, para evitar entregas
- *      accidentales.
+ * Modo Examen: configuración, cronómetro, mapa de preguntas, señales
+ * para revisar, entrega y resultado. Durante el examen no se revela
+ * ninguna respuesta.
  *
- * La corrección detallada (revisión pregunta por pregunta) es
- * responsabilidad del módulo de Corrección (Fase 7); este módulo solo
- * calcula el resultado agregado y persiste el intento completo para
- * que Corrección/Historial lo consuman después.
+ * El tiempo transcurrido se guarda cada 5 segundos y al salir de la
+ * página, de modo que recargar o cerrar no reinicia el cronómetro.
  * ------------------------------------------------------------------
  */
-
 const MedIntExamen = (function () {
-  const CLAVE_EXAMEN_ACTIVO = "progreso:examenActivo";
+  const CLAVE_ACTIVO = "progreso:examenActivo";
   const CLAVE_INTENTOS = "progreso:intentos";
+  const SEGUNDOS_POR_PREGUNTA = 90;
+  const $ = (s) => document.querySelector(s);
 
-  let examen = null; // estado del examen en curso, o null si no hay ninguno activo
-  let ultimoIntento = null; // último intento finalizado, para Corrección/Análisis
-  let intervaloTimer = null;
+  let examen = null;
+  let ultimo = null;
+  let reloj = null;
 
-  // --- Utilidades ---
+  const buscar = (id) => MedIntState.get().banco.find((q) => q.id === id);
+  const mostrar = (sel, v) => ($(sel).hidden = !v);
 
-  /** Fisher-Yates: baraja real, sin sesgo hacia el orden original. */
-  function barajar(array) {
-    const copia = array.slice();
-    for (let i = copia.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copia[i], copia[j]] = [copia[j], copia[i]];
-    }
-    return copia;
-  }
-
-  function formatearTiempo(segundosTotales) {
-    const s = Math.max(0, Math.floor(segundosTotales));
-    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  function formatearTiempo(seg) {
+    const s = Math.max(0, Math.floor(seg));
+    const h = Math.floor(s / 3600);
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
     const ss = String(s % 60).padStart(2, "0");
-    return `${mm}:${ss}`;
+    return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
   }
 
-  function guardarEstadoActivo() {
-    MedIntStorage.set(CLAVE_EXAMEN_ACTIVO, examen);
+  // --- Configuración ---
+
+  function candidatas() {
+    const esp = $("[data-examen-especialidad]").value;
+    const nivel = $("[data-examen-nivel]").value;
+    const origen = $("[data-examen-origen]").value;
+    const r = MedIntProgreso.todas();
+    return MedIntState.get().banco.filter(
+      (q) =>
+        (!esp || q.especialidad === esp) &&
+        (!nivel || q.nivel === nivel) &&
+        (origen === "todas" || (origen === "nuevas" ? !r[q.id] : r[q.id] && !r[q.id].ok))
+    );
   }
 
-  function limpiarEstadoActivo() {
-    MedIntStorage.remove(CLAVE_EXAMEN_ACTIVO);
-  }
-
-  // --- Configuración e inicio ---
-
-  function poblarSelectoresConfig() {
-    const banco = MedIntState.get().banco;
-    const especialidades = [...new Set(banco.map((q) => q.especialidad))].sort();
-    const niveles = [...new Set(banco.map((q) => q.nivel))];
-
-    const selEspecialidad = document.querySelector("[data-examen-especialidad]");
-    const selNivel = document.querySelector("[data-examen-nivel]");
-
-    if (selEspecialidad) {
-      selEspecialidad.innerHTML =
-        '<option value="">Todas las especialidades</option>' +
-        especialidades.map((e) => `<option value="${e}">${e}</option>`).join("");
-    }
-    if (selNivel) {
-      selNivel.innerHTML =
-        '<option value="">Todos los niveles</option>' +
-        niveles.map((n) => `<option value="${n}">${n}</option>`).join("");
-    }
-  }
-
-  function iniciarExamenNuevo() {
-    const banco = MedIntState.get().banco;
-    const especialidad = document.querySelector("[data-examen-especialidad]").value;
-    const nivel = document.querySelector("[data-examen-nivel]").value;
-    const cantidadValor = document.querySelector("[data-examen-cantidad]").value;
-    const temporizadorHabilitado = document.querySelector("[data-examen-temporizador-check]").checked;
-    const minutosInput = parseInt(document.querySelector("[data-examen-temporizador-minutos]").value, 10);
-
-    let subconjunto = banco.filter((q) => {
-      if (especialidad && q.especialidad !== especialidad) return false;
-      if (nivel && q.nivel !== nivel) return false;
-      return true;
+  /** Muestra proporcional al peso de cada especialidad en el banco (restos mayores). */
+  function muestraProporcional(preguntas, n) {
+    if (n >= preguntas.length) return MedIntUtil.barajar(preguntas);
+    const grupos = {};
+    preguntas.forEach((q) => (grupos[q.especialidad] = grupos[q.especialidad] || []).push(q));
+    const cuotas = MedIntUtil.barajar(Object.values(grupos)).map((g) => {
+      const x = (g.length / preguntas.length) * n;
+      return { g: MedIntUtil.barajar(g), k: Math.floor(x), resto: x % 1 };
     });
+    let faltan = n - cuotas.reduce((s, c) => s + c.k, 0);
+    cuotas.sort((a, b) => b.resto - a.resto).forEach((c) => {
+      if (faltan > 0) {
+        c.k++;
+        faltan--;
+      }
+    });
+    return MedIntUtil.barajar(cuotas.flatMap((c) => c.g.slice(0, c.k)));
+  }
 
-    if (subconjunto.length === 0) {
-      alert("No hay preguntas que coincidan con los filtros seleccionados.");
-      return;
-    }
+  function cantidadElegida() {
+    const v = $("[data-examen-cantidad]").value;
+    const total = candidatas().length;
+    return v === "todo" ? total : Math.min(parseInt(v, 10), total);
+  }
 
-    subconjunto = barajar(subconjunto); // orden distinto en cada intento, incluso con "todo el banco"
+  function actualizarConfig() {
+    const n = cantidadElegida();
+    const conTiempo = $("[data-examen-temporizador-check]").checked;
+    const min = $("[data-examen-temporizador-minutos]");
+    min.disabled = !conTiempo;
+    if (!min.dataset.manual) min.value = Math.max(1, Math.ceil((n * SEGUNDOS_POR_PREGUNTA) / 60));
+    $("[data-examen-iniciar]").disabled = n === 0;
+    $("[data-examen-disponibles]").textContent = n === 0 ? "No hay preguntas con esos filtros." : `Este examen tendrá ${n} ${n === 1 ? "pregunta" : "preguntas"}.`;
+  }
 
-    let preguntasSeleccionadas;
-    if (cantidadValor === "todo") {
-      // Cobertura garantizada: se usa el subconjunto filtrado completo,
-      // barajado, sin recortar ni repetir ninguna pregunta.
-      preguntasSeleccionadas = subconjunto;
-    } else {
-      const cantidad = parseInt(cantidadValor, 10);
-      preguntasSeleccionadas = subconjunto.slice(0, Math.min(cantidad, subconjunto.length));
-    }
+  function prepararSimulacro() {
+    if (examen) return;
+    $("[data-examen-cantidad]").value = "50";
+    $("[data-examen-especialidad]").value = "";
+    $("[data-examen-nivel]").value = "";
+    $("[data-examen-origen]").value = "todas";
+    $("[data-examen-temporizador-check]").checked = true;
+    delete $("[data-examen-temporizador-minutos]").dataset.manual;
+    pantallaConfig();
+  }
 
-    const tiempoLimiteSegundos =
-      temporizadorHabilitado && minutosInput > 0 ? minutosInput * 60 : null;
-
+  function iniciarNuevo() {
+    const n = cantidadElegida();
+    if (!n) return;
+    if (examenGuardado() && !confirm("Tiene un examen sin terminar. Si empieza otro, se descarta. ¿Continuar?")) return;
+    const seleccion = muestraProporcional(candidatas(), n);
+    const minutos = parseInt($("[data-examen-temporizador-minutos]").value, 10);
+    const limite = $("[data-examen-temporizador-check]").checked && minutos > 0 ? minutos * 60 : null;
     examen = {
-      configuracion: { especialidad, nivel, cantidadValor, tiempoLimiteSegundos },
-      preguntasIds: preguntasSeleccionadas.map((q) => q.id),
+      configuracion: {
+        especialidad: $("[data-examen-especialidad]").value,
+        nivel: $("[data-examen-nivel]").value,
+        origen: $("[data-examen-origen]").value,
+        cantidadValor: $("[data-examen-cantidad]").value,
+        tiempoLimiteSegundos: limite,
+      },
+      preguntasIds: seleccion.map((q) => q.id),
+      ordenOpciones: Object.fromEntries(seleccion.map((q) => [q.id, MedIntRenderPregunta.nuevoOrden()])),
+      señaladas: {},
       respuestas: {},
       indiceActual: 0,
-      tiempoLimiteSegundos,
+      tiempoLimiteSegundos: limite,
       tiempoAcumuladoSegundosPrevio: 0,
       tiempoInicioMs: Date.now(),
       pausado: false,
       finalizado: false,
     };
-
-    guardarEstadoActivo();
-    mostrarPantallaExamen();
-    iniciarIntervaloTimer();
-    renderizarPreguntaActual();
+    MedIntStorage.set(CLAVE_ACTIVO, examen);
+    pantallaExamen();
   }
 
-  // --- Reanudación de examen pausado/interrumpido ---
+  // --- Reanudar ---
 
-  function hayExamenGuardado() {
-    try {
-      const guardado = MedIntStorage.get(CLAVE_EXAMEN_ACTIVO, null);
-      return guardado && !guardado.finalizado ? guardado : null;
-    } catch (err) {
-      return null;
-    }
+  function examenGuardado() {
+    const g = MedIntStorage.get(CLAVE_ACTIVO, null);
+    if (!g || g.finalizado || !Array.isArray(g.preguntasIds)) return null;
+    return g.preguntasIds.some(buscar) ? g : null;
   }
-
-  function reanudarExamenGuardado() {
-    const guardado = hayExamenGuardado();
-    if (!guardado) return;
-    examen = guardado;
-    // Al reanudar, el reloj vuelve a arrancar desde "ahora"; el tiempo ya
-    // transcurrido antes de la pausa/cierre queda en tiempoAcumuladoSegundosPrevio.
+  function reanudar() {
+    examen = examenGuardado();
+    if (!examen) return;
+    examen.preguntasIds = examen.preguntasIds.filter(buscar);
+    examen.indiceActual = Math.min(examen.indiceActual, examen.preguntasIds.length - 1);
+    examen.señaladas = examen.señaladas || {};
+    examen.ordenOpciones = examen.ordenOpciones || {};
     examen.tiempoInicioMs = Date.now();
     examen.pausado = false;
-    guardarEstadoActivo();
-    mostrarPantallaExamen();
-    iniciarIntervaloTimer();
-    renderizarPreguntaActual();
+    pantallaExamen();
   }
 
-  function descartarExamenGuardado() {
-    limpiarEstadoActivo();
-    ocultarAvisoReanudacion();
-  }
+  // --- Tiempo ---
 
-  // --- Cronómetro ---
-
-  function segundosTranscurridos() {
+  function transcurrido() {
     if (!examen) return 0;
-    const enCurso = examen.pausado ? 0 : (Date.now() - examen.tiempoInicioMs) / 1000;
-    return examen.tiempoAcumuladoSegundosPrevio + enCurso;
+    return examen.tiempoAcumuladoSegundosPrevio + (examen.pausado ? 0 : (Date.now() - examen.tiempoInicioMs) / 1000);
   }
-
-  function iniciarIntervaloTimer() {
-    detenerIntervaloTimer();
-    intervaloTimer = setInterval(() => {
-      if (!examen || examen.pausado || examen.finalizado) return;
-      actualizarDisplayTiempo();
-
-      if (examen.tiempoLimiteSegundos !== null) {
-        const restante = examen.tiempoLimiteSegundos - segundosTranscurridos();
-        if (restante <= 0) {
-          finalizarExamen({ porTiempoAgotado: true });
-        }
-      }
+  function guardar() {
+    if (!examen) return;
+    if (!examen.pausado) {
+      examen.tiempoAcumuladoSegundosPrevio = transcurrido();
+      examen.tiempoInicioMs = Date.now();
+    }
+    MedIntStorage.set(CLAVE_ACTIVO, examen);
+  }
+  function arrancarReloj() {
+    clearInterval(reloj);
+    let n = 0;
+    reloj = setInterval(() => {
+      if (!examen || examen.pausado) return;
+      if (++n % 5 === 0) guardar();
+      pintarTiempo();
+      if (examen.tiempoLimiteSegundos !== null && transcurrido() >= examen.tiempoLimiteSegundos) entregar(true);
     }, 1000);
   }
-
-  function detenerIntervaloTimer() {
-    if (intervaloTimer) {
-      clearInterval(intervaloTimer);
-      intervaloTimer = null;
-    }
+  function pintarTiempo() {
+    const el = $("[data-examen-tiempo]");
+    const lim = examen.tiempoLimiteSegundos;
+    const resta = lim === null ? null : lim - transcurrido();
+    el.textContent = lim === null ? `Tiempo ${formatearTiempo(transcurrido())}` : `Quedan ${formatearTiempo(resta)}`;
+    el.classList.toggle("examen-tiempo--critico", resta !== null && resta <= 300);
   }
-
-  function actualizarDisplayTiempo() {
-    const el = document.querySelector("[data-examen-tiempo]");
-    if (!el || !examen) return;
-
-    if (examen.tiempoLimiteSegundos !== null) {
-      const restante = examen.tiempoLimiteSegundos - segundosTranscurridos();
-      el.textContent = `⏱ ${formatearTiempo(restante)} restantes`;
-      el.classList.toggle("examen-tiempo--critico", restante <= 60);
-    } else {
-      el.textContent = `⏱ ${formatearTiempo(segundosTranscurridos())} transcurridos`;
-      el.classList.remove("examen-tiempo--critico");
-    }
-  }
-
-  // --- Pausa ---
-
   function alternarPausa() {
     if (!examen) return;
     if (examen.pausado) {
       examen.tiempoInicioMs = Date.now();
       examen.pausado = false;
+      guardar();
     } else {
-      examen.tiempoAcumuladoSegundosPrevio = segundosTranscurridos();
+      guardar();
       examen.pausado = true;
+      MedIntStorage.set(CLAVE_ACTIVO, examen);
     }
-    guardarEstadoActivo();
-    actualizarBotonPausa();
+    pintar();
   }
 
-  function actualizarBotonPausa() {
-    const btn = document.querySelector("[data-examen-pausar]");
-    if (!btn || !examen) return;
-    btn.textContent = examen.pausado ? "▶️ Reanudar" : "⏸️ Pausar";
-  }
+  // --- Pregunta ---
 
-  // --- Navegación y respuesta (dentro del examen, sin revelar correcta/incorrecta) ---
-
-  function renderizarPreguntaActual() {
-    const banco = MedIntState.get().banco;
-    const contPregunta = document.querySelector("[data-examen-pregunta]");
-    if (!contPregunta || !examen) return;
-
-    const idActual = examen.preguntasIds[examen.indiceActual];
-    const pregunta = banco.find((q) => q.id === idActual);
-    if (!pregunta) return;
-
-    contPregunta.innerHTML = MedIntRenderPregunta.crearHTML(pregunta, {
-      respuestaSeleccionada: examen.respuestas[idActual] || null,
-      modo: "examen",
-      permitirExplicacion: false,
-    });
-
-    const contProgreso = document.querySelector("[data-examen-progreso]");
-    if (contProgreso) {
-      contProgreso.textContent = `Pregunta ${examen.indiceActual + 1} de ${examen.preguntasIds.length}`;
+  function pintar() {
+    const ids = examen.preguntasIds;
+    const id = ids[examen.indiceActual];
+    const cont = $("[data-examen-pregunta]");
+    if (examen.pausado) {
+      cont.innerHTML = `<div class="card pausa"><p>Examen en pausa. Las preguntas se ocultan hasta que lo reanude.</p><button type="button" class="btn btn--primario" data-accion="reanudar">Reanudar</button></div>`;
+    } else {
+      cont.innerHTML = MedIntRenderPregunta.crearHTML(buscar(id), {
+        modo: "examen",
+        respuestaSeleccionada: examen.respuestas[id] || null,
+        orden: examen.ordenOpciones[id],
+        señalada: Boolean(examen.señaladas[id]),
+      });
     }
-
-    const respondidas = Object.keys(examen.respuestas).length;
-    const contRespondidas = document.querySelector("[data-examen-respondidas]");
-    if (contRespondidas) {
-      contRespondidas.textContent = `${respondidas} de ${examen.preguntasIds.length} respondidas`;
-    }
-
-    actualizarBotonesNavegacion();
-    actualizarBotonPausa();
-    actualizarDisplayTiempo();
+    const n = Object.keys(examen.respuestas).length;
+    $("[data-examen-progreso]").textContent = `Pregunta ${examen.indiceActual + 1} de ${ids.length}`;
+    $("[data-examen-respondidas]").textContent = `${n} respondidas`;
+    $("[data-examen-anterior]").disabled = examen.pausado || examen.indiceActual === 0;
+    $("[data-examen-siguiente]").disabled = examen.pausado || examen.indiceActual >= ids.length - 1;
+    $("[data-examen-pausar]").textContent = examen.pausado ? "Reanudar" : "Pausar";
+    $("[data-examen-mapa]").innerHTML = ids
+      .map((x, i) => {
+        const clases = ["mapa__item", examen.respuestas[x] && "mapa__item--hecha", examen.señaladas[x] && "mapa__item--señal", i === examen.indiceActual && "mapa__item--actual"].filter(Boolean).join(" ");
+        const estado = `${examen.respuestas[x] ? "respondida" : "sin responder"}${examen.señaladas[x] ? ", señalada" : ""}`;
+        return `<button type="button" class="${clases}" data-ir="${i}" ${examen.pausado ? "disabled" : ""} aria-label="Pregunta ${i + 1}, ${estado}"${i === examen.indiceActual ? ' aria-current="true"' : ""}>${i + 1}</button>`;
+      })
+      .join("");
+    pintarTiempo();
   }
 
-  function actualizarBotonesNavegacion() {
-    const btnAnterior = document.querySelector("[data-examen-anterior]");
-    const btnSiguiente = document.querySelector("[data-examen-siguiente]");
-    if (btnAnterior) btnAnterior.disabled = examen.indiceActual === 0;
-    if (btnSiguiente) btnSiguiente.disabled = examen.indiceActual >= examen.preguntasIds.length - 1;
+  function ir(i) {
+    if (!examen || examen.pausado || i < 0 || i >= examen.preguntasIds.length) return;
+    examen.indiceActual = i;
+    guardar();
+    pintar();
+    $("[data-examen-panel-progreso]").scrollIntoView({ block: "start" });
   }
 
-  function manejarClickEnPregunta(evento) {
-    if (!examen || examen.pausado) return;
-    const botonOpcion = evento.target.closest("[data-opcion]");
-    const tarjeta = evento.target.closest("[data-pregunta-id]");
-    if (!botonOpcion || !tarjeta) return;
-
-    const idPregunta = tarjeta.dataset.preguntaId;
-    examen.respuestas[idPregunta] = botonOpcion.dataset.opcion;
-    guardarEstadoActivo();
-    renderizarPreguntaActual();
+  function alClic(e) {
+    if (!examen) return;
+    const accion = e.target.closest("[data-accion]")?.dataset.accion;
+    if (accion === "reanudar") return alternarPausa();
+    if (examen.pausado) return;
+    const id = examen.preguntasIds[examen.indiceActual];
+    const op = e.target.closest("[data-opcion]");
+    if (op) {
+      if (examen.respuestas[id] === op.dataset.opcion) delete examen.respuestas[id];
+      else examen.respuestas[id] = op.dataset.opcion;
+    } else if (accion === "señalar") {
+      if (examen.señaladas[id]) delete examen.señaladas[id];
+      else examen.señaladas[id] = true;
+    } else return;
+    guardar();
+    pintar();
   }
 
-  function irASiguiente() {
-    if (!examen || examen.pausado) return;
-    if (examen.indiceActual < examen.preguntasIds.length - 1) {
-      examen.indiceActual++;
-      guardarEstadoActivo();
-      renderizarPreguntaActual();
-    }
+  function alTeclado(e) {
+    if (!examen || examen.pausado || $("[data-seccion='examen']").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const i = e.key.length === 1 ? Math.max("abcde".indexOf(e.key.toLowerCase()), "12345".indexOf(e.key)) : -1;
+    if (i >= 0) $("[data-examen-pregunta]").querySelectorAll("[data-opcion]")[i]?.click();
+    else if (e.key === "ArrowRight") ir(examen.indiceActual + 1);
+    else if (e.key === "ArrowLeft") ir(examen.indiceActual - 1);
   }
 
-  function irAAnterior() {
-    if (!examen || examen.pausado) return;
-    if (examen.indiceActual > 0) {
-      examen.indiceActual--;
-      guardarEstadoActivo();
-      renderizarPreguntaActual();
-    }
-  }
+  // --- Entrega ---
 
-  // --- Finalización ---
-
-  function finalizarExamen({ porTiempoAgotado = false } = {}) {
-    if (!examen || examen.finalizado) return;
-
+  function entregar(porTiempoAgotado) {
+    if (!examen) return;
+    const ids = examen.preguntasIds;
+    const respondidas = ids.filter((id) => examen.respuestas[id]);
     if (!porTiempoAgotado) {
-      const sinResponder = examen.preguntasIds.length - Object.keys(examen.respuestas).length;
-      const mensaje =
-        sinResponder > 0
-          ? `Tienes ${sinResponder} pregunta(s) sin responder. ¿Confirmas que deseas finalizar el examen de todas formas? Esta acción no se puede deshacer.`
-          : "¿Confirmas que deseas finalizar el examen? Esta acción no se puede deshacer.";
-      if (!confirm(mensaje)) return;
+      const faltan = ids.length - respondidas.length;
+      const señal = Object.keys(examen.señaladas).length;
+      const aviso = [faltan && `${faltan} sin responder`, señal && `${señal} señaladas para revisar`].filter(Boolean).join(" y ");
+      if (!confirm(aviso ? `Le quedan ${aviso}. ¿Entregar el examen?` : "¿Entregar el examen?")) return;
     }
-
-    detenerIntervaloTimer();
-    examen.pausado = true; // congela el cronómetro antes de calcular el tiempo final
-    const tiempoFinalSegundos = segundosTranscurridos();
-
-    const banco = MedIntState.get().banco;
-    let correctas = 0;
-    examen.preguntasIds.forEach((id) => {
-      const pregunta = banco.find((q) => q.id === id);
-      if (pregunta && examen.respuestas[id] === pregunta.respuestaCorrecta) correctas++;
-    });
-    const total = examen.preguntasIds.length;
-    const sinResponder = total - Object.keys(examen.respuestas).length;
-    const puntaje = total > 0 ? Math.round((correctas / total) * 100) : 0;
-
-    const intentoCompleto = {
+    clearInterval(reloj);
+    const seg = porTiempoAgotado ? examen.tiempoLimiteSegundos : transcurrido();
+    const acierto = (id) => examen.respuestas[id] === buscar(id).respuestaCorrecta;
+    const correctas = ids.filter(acierto).length;
+    ultimo = {
       id: `intento-${Date.now()}`,
       fecha: new Date().toISOString(),
       configuracion: examen.configuracion,
-      preguntasIds: examen.preguntasIds,
+      preguntasIds: ids,
+      ordenOpciones: examen.ordenOpciones,
       respuestas: examen.respuestas,
-      tiempoUsadoSegundos: Math.round(tiempoFinalSegundos),
+      tiempoUsadoSegundos: Math.round(seg),
       correctas,
-      incorrectas: total - correctas,
-      sinResponder,
-      total,
-      puntaje,
+      incorrectas: ids.length - correctas,
+      sinResponder: ids.length - respondidas.length,
+      total: ids.length,
+      puntaje: Math.round((correctas / ids.length) * 100),
       porTiempoAgotado,
     };
-
-    const intentos = MedIntStorage.get(CLAVE_INTENTOS, []);
-    intentos.push(intentoCompleto);
-    MedIntStorage.set(CLAVE_INTENTOS, intentos);
-
-    limpiarEstadoActivo();
-    if (typeof renderizarPanelResumen === "function") {
-      renderizarPanelResumen(banco);
-    }
-
-    ultimoIntento = intentoCompleto;
-    mostrarResultado(intentoCompleto, porTiempoAgotado);
+    const intentos = MedIntStorage.get(CLAVE_INTENTOS, []) || [];
+    intentos.push(ultimo);
+    const guardado = MedIntStorage.set(CLAVE_INTENTOS, intentos);
+    MedIntProgreso.registrar(respondidas.map((id) => ({ id, ok: acierto(id) })));
+    MedIntStorage.remove(CLAVE_ACTIVO);
     examen = null;
+    pantallaResultado(guardado);
   }
 
-  function mostrarResultado(intento, porTiempoAgotado) {
-    ocultarPantallaExamen();
-    toggle("[data-examen-vista-detalle]", false);
-    const cont = document.querySelector("[data-examen-resultado]");
-    if (!cont) return;
-
-    cont.hidden = false;
+  function pantallaResultado(guardado = true) {
+    const i = ultimo;
+    const esp = {};
+    i.preguntasIds.forEach((id) => {
+      const q = buscar(id);
+      const e = (esp[q.especialidad] = esp[q.especialidad] || { ok: 0, n: 0 });
+      e.n++;
+      if (i.respuestas[id] === q.respuestaCorrecta) e.ok++;
+    });
+    const cont = $("[data-examen-resultado]");
     cont.innerHTML = `
-      ${porTiempoAgotado ? '<p class="estado-vacio">⏱ El tiempo se agotó — el examen se entregó automáticamente.</p>' : ""}
-      <div class="panel-resumen">
-        <div class="stat-card">
-          <span class="stat-card__valor">${intento.puntaje}%</span>
-          <span class="stat-card__etiqueta">Puntaje</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__valor">${intento.correctas}</span>
-          <span class="stat-card__etiqueta">Correctas</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__valor">${intento.incorrectas}</span>
-          <span class="stat-card__etiqueta">Incorrectas / sin responder</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card__valor">${formatearTiempo(intento.tiempoUsadoSegundos)}</span>
-          <span class="stat-card__etiqueta">Tiempo empleado</span>
-        </div>
-      </div>
+      ${i.porTiempoAgotado ? "<p>Se acabó el tiempo y el examen se entregó solo.</p>" : ""}
+      ${guardado ? "" : '<p class="aviso-error">No se pudo guardar este resultado: el navegador no permite más almacenamiento. Exporte su progreso.</p>'}
+      <p class="resultado__puntaje">${i.puntaje}%</p>
+      <p class="resultado__detalle">Correctas: ${i.correctas} de ${i.total}. Incorrectas: ${i.incorrectas - i.sinResponder}. Sin responder: ${i.sinResponder}. Tiempo: ${formatearTiempo(i.tiempoUsadoSegundos)}, unos ${Math.round(i.tiempoUsadoSegundos / i.total)} segundos por pregunta.</p>
       <div class="examen-resultado__acciones">
-        <button type="button" class="btn btn--primario" data-examen-ver-correccion>🔍 Ver corrección detallada</button>
-        <button type="button" class="btn btn--secundario" data-examen-ver-analisis>📊 Ver análisis de desempeño</button>
-        <button type="button" class="btn btn--secundario" data-examen-nuevo>Configurar otro examen</button>
+        <button type="button" class="btn btn--primario" data-res="correccion">Ver la corrección</button>
+        <button type="button" class="btn btn--secundario" data-res="analisis">Análisis de todos mis exámenes</button>
+        <button type="button" class="btn btn--secundario" data-res="nuevo">Configurar otro</button>
       </div>
-    `;
-
-    cont.querySelector("[data-examen-ver-correccion]")?.addEventListener("click", mostrarCorreccionDetallada);
-    cont.querySelector("[data-examen-ver-analisis]")?.addEventListener("click", mostrarAnalisisDesempeno);
-    cont.querySelector("[data-examen-nuevo]")?.addEventListener("click", () => {
-      cont.hidden = true;
-      mostrarPantallaConfiguracion();
-    });
+      <h3>Resultado por especialidad</h3>
+      <table class="analisis-tabla"><tbody>${Object.entries(esp)
+        .sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)
+        .map(([n, e]) => `<tr><td>${MedIntUtil.escapar(n)}</td><td class="num">${e.ok} de ${e.n}</td></tr>`)
+        .join("")}</tbody></table>`;
+    pantalla("[data-examen-resultado]");
   }
 
-  function mostrarCorreccionDetallada() {
-    if (!ultimoIntento) return;
-    const contResultado = document.querySelector("[data-examen-resultado]");
-    const contDetalle = document.querySelector("[data-examen-vista-detalle]");
-    if (!contResultado || !contDetalle) return;
-
-    contResultado.hidden = true;
-    contDetalle.hidden = false;
-    MedIntCorreccion.render(ultimoIntento, contDetalle, () => {
-      contDetalle.hidden = true;
-      contResultado.hidden = false;
-    });
+  function detalle(modulo, volver, ...args) {
+    pantalla("[data-examen-vista-detalle]");
+    modulo.render(...args, $("[data-examen-vista-detalle]"), volver);
+    window.scrollTo(0, 0);
   }
 
-  function mostrarAnalisisDesempeno() {
-    const contResultado = document.querySelector("[data-examen-resultado]");
-    const contDetalle = document.querySelector("[data-examen-vista-detalle]");
-    if (!contResultado || !contDetalle) return;
+  // --- Pantallas ---
 
-    contResultado.hidden = true;
-    contDetalle.hidden = false;
-    MedIntAnalisis.render(contDetalle, () => {
-      contDetalle.hidden = true;
-      contResultado.hidden = false;
-    });
+  function pantalla(...visibles) {
+    ["[data-examen-config]", "[data-examen-panel-progreso]", "[data-examen-pregunta]", "[data-examen-resultado]", "[data-examen-vista-detalle]"].forEach((s) => mostrar(s, visibles.includes(s)));
+    if (!visibles.includes("[data-examen-config]")) mostrar("[data-examen-aviso-reanudar]", false);
   }
-
-  function mostrarAnalisisDesdeConfig() {
-    const contDetalle = document.querySelector("[data-examen-vista-detalle]");
-    if (!contDetalle) return;
-    contDetalle.hidden = false;
-    MedIntAnalisis.render(contDetalle, () => {
-      contDetalle.hidden = true;
-      mostrarPantallaConfiguracion();
-    });
+  function pantallaConfig() {
+    pantalla("[data-examen-config]");
+    const g = examenGuardado();
+    mostrar("[data-examen-aviso-reanudar]", Boolean(g));
+    if (g) $("[data-examen-aviso-texto]").textContent = `Tiene un examen sin terminar: ${Object.keys(g.respuestas).length} de ${g.preguntasIds.length} respondidas.`;
+    actualizarConfig();
   }
-
-  // --- Transiciones de pantalla dentro de la sección Examen ---
-
-  function mostrarPantallaConfiguracion() {
-    toggle("[data-examen-config]", true);
-    toggle("[data-examen-panel-progreso]", false);
-    toggle("[data-examen-pregunta]", false);
-    toggle("[data-examen-resultado]", false);
-    toggle("[data-examen-vista-detalle]", false);
-    poblarSelectoresConfig();
-    verificarExamenGuardadoParaAviso();
+  function pantallaExamen() {
+    pantalla("[data-examen-panel-progreso]", "[data-examen-pregunta]");
+    arrancarReloj();
+    pintar();
   }
-
-  function mostrarPantallaExamen() {
-    toggle("[data-examen-config]", false);
-    toggle("[data-examen-panel-progreso]", true);
-    toggle("[data-examen-pregunta]", true);
-    toggle("[data-examen-resultado]", false);
-    toggle("[data-examen-vista-detalle]", false);
-    ocultarAvisoReanudacion();
-  }
-
-  function ocultarPantallaExamen() {
-    toggle("[data-examen-panel-progreso]", false);
-    toggle("[data-examen-pregunta]", false);
-  }
-
-  function toggle(selector, visible) {
-    const el = document.querySelector(selector);
-    if (el) el.hidden = !visible;
-  }
-
-  function verificarExamenGuardadoParaAviso() {
-    const guardado = hayExamenGuardado();
-    const aviso = document.querySelector("[data-examen-aviso-reanudar]");
-    if (!aviso) return;
-    aviso.hidden = !guardado;
-  }
-
-  function ocultarAvisoReanudacion() {
-    const aviso = document.querySelector("[data-examen-aviso-reanudar]");
-    if (aviso) aviso.hidden = true;
-  }
-
-  // --- Inicio del módulo ---
 
   function iniciar() {
-    const seccion = document.querySelector("[data-seccion='examen']");
-    if (!seccion) return;
+    const banco = MedIntState.get().banco;
+    const op = (v) => `<option value="${MedIntUtil.escapar(v)}">${MedIntUtil.escapar(v)}</option>`;
+    $("[data-examen-especialidad]").innerHTML = '<option value="">Todas</option>' + [...new Set(banco.map((q) => q.especialidad))].sort((a, b) => a.localeCompare(b, "es")).map(op).join("");
+    $("[data-examen-nivel]").innerHTML = '<option value="">Todos</option>' + [...new Set(banco.map((q) => q.nivel))].sort(MedIntUtil.ordenNivel).map(op).join("");
 
-    document.querySelector("[data-examen-iniciar]")?.addEventListener("click", iniciarExamenNuevo);
-    document.querySelector("[data-examen-reanudar]")?.addEventListener("click", reanudarExamenGuardado);
-    document.querySelector("[data-examen-descartar]")?.addEventListener("click", descartarExamenGuardado);
-    document.querySelector("[data-examen-pausar]")?.addEventListener("click", alternarPausa);
-    document.querySelector("[data-examen-anterior]")?.addEventListener("click", irAAnterior);
-    document.querySelector("[data-examen-siguiente]")?.addEventListener("click", irASiguiente);
-    document.querySelector("[data-examen-finalizar]")?.addEventListener("click", () => finalizarExamen());
-    document.querySelector("[data-examen-pregunta]")?.addEventListener("click", manejarClickEnPregunta);
-    document.querySelector("[data-examen-config-ver-analisis]")?.addEventListener("click", () => {
-      toggle("[data-examen-config]", false);
-      mostrarAnalisisDesdeConfig();
+    $("[data-examen-config]").addEventListener("change", (e) => {
+      if (e.target.matches("[data-examen-temporizador-minutos]")) e.target.dataset.manual = "1";
+      actualizarConfig();
     });
-
-    const checkTemporizador = document.querySelector("[data-examen-temporizador-check]");
-    const inputMinutos = document.querySelector("[data-examen-temporizador-minutos]");
-    if (checkTemporizador && inputMinutos) {
-      checkTemporizador.addEventListener("change", () => {
-        inputMinutos.disabled = !checkTemporizador.checked;
-      });
-    }
-
-    mostrarPantallaConfiguracion();
+    const clic = (s, f) => $(s).addEventListener("click", f);
+    clic("[data-examen-iniciar]", iniciarNuevo);
+    clic("[data-examen-reanudar]", reanudar);
+    clic("[data-examen-descartar]", () => {
+      if (!confirm("Se perderán las respuestas de ese examen. ¿Descartarlo?")) return;
+      MedIntStorage.remove(CLAVE_ACTIVO);
+      pantallaConfig();
+    });
+    clic("[data-examen-pausar]", alternarPausa);
+    clic("[data-examen-anterior]", () => ir(examen.indiceActual - 1));
+    clic("[data-examen-siguiente]", () => ir(examen.indiceActual + 1));
+    clic("[data-examen-finalizar]", () => entregar(false));
+    clic("[data-examen-pregunta]", alClic);
+    clic("[data-examen-mapa]", (e) => {
+      const b = e.target.closest("[data-ir]");
+      if (b) ir(+b.dataset.ir);
+    });
+    clic("[data-examen-config-ver-analisis]", () => detalle(MedIntAnalisis, pantallaConfig));
+    clic("[data-examen-resultado]", (e) => {
+      const r = e.target.closest("[data-res]")?.dataset.res;
+      if (r === "correccion") detalle(MedIntCorreccion, () => pantallaResultado(), ultimo);
+      if (r === "analisis") detalle(MedIntAnalisis, () => pantallaResultado());
+      if (r === "nuevo") pantallaConfig();
+    });
+    document.addEventListener("keydown", alTeclado);
+    window.addEventListener("pagehide", guardar);
+    document.addEventListener("visibilitychange", () => document.hidden && guardar());
+    window.addEventListener("medint:seccion-cambiada", (e) => {
+      if (e.detail.seccion === "examen" && !examen && !$("[data-examen-config]").hidden) pantallaConfig();
+    });
+    pantallaConfig();
   }
 
-  return { iniciar };
+  return { iniciar, prepararSimulacro };
 })();

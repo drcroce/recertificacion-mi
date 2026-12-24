@@ -54,7 +54,7 @@ const MedIntHistorial = (function () {
 
   function renderizarTabla(intentos) {
     if (intentos.length === 0) {
-      return '<p class="estado-vacio">Todavía no has completado ningún examen. Los resultados aparecerán aquí automáticamente.</p>';
+      return '<p class="estado-vacio">Aún no ha terminado ningún examen. Los resultados aparecerán aquí.</p>';
     }
 
     const filas = intentos
@@ -68,17 +68,18 @@ const MedIntHistorial = (function () {
           <td>${i.correctas}/${i.total}</td>
           <td>${formatearDuracion(i.tiempoUsadoSegundos)}</td>
           <td>${i.configuracion.especialidad || "Todas"}</td>
+          <td><button type="button" class="enlace" data-historial-ver="${i.id}">Ver</button></td>
         </tr>`
       )
       .join("");
 
     return `
-      <table class="analisis-tabla historial-tabla">
+      <div class="tabla-scroll"><table class="analisis-tabla historial-tabla">
         <thead>
-          <tr><th>Fecha</th><th>Puntaje</th><th>Correctas</th><th>Tiempo</th><th>Especialidad</th></tr>
+          <tr><th>Fecha</th><th>Puntaje</th><th>Correctas</th><th>Tiempo</th><th>Especialidad</th><th>Corrección</th></tr>
         </thead>
         <tbody>${filas}</tbody>
-      </table>`;
+      </table></div>`;
   }
 
   function renderizarCurvaProgreso(intentos) {
@@ -103,19 +104,6 @@ const MedIntHistorial = (function () {
       etiquetas: ultimos.map((i) => formatearFechaCorta(i.fecha)),
       valores: ultimos.map((i) => i.puntaje),
       yMax: 100,
-    });
-  }
-
-  function renderizarRadarFortalezas(intentos, banco) {
-    const stats = calcularStatsEspecialidad(intentos, banco);
-    const entradas = Object.entries(stats);
-    if (entradas.length < 3) {
-      return '<p class="estado-vacio">Se necesitan al menos 3 especialidades distintas evaluadas para dibujar el radar.</p>';
-    }
-    return MedIntGraficas.radar({
-      titulo: "Radar de fortalezas por especialidad",
-      etiquetas: entradas.map(([esp]) => esp),
-      valores: entradas.map(([, s]) => Math.round((s.correctas / s.total) * 100)),
     });
   }
 
@@ -182,14 +170,11 @@ const MedIntHistorial = (function () {
 
   function manejarReset() {
     const confirmado = confirm(
-      "Esto borrará permanentemente todo tu historial de exámenes (puntajes, tiempos, gráficas). Tus favoritas, difíciles y preguntas para repasar NO se verán afectadas. ¿Confirmas que deseas continuar? Esta acción no se puede deshacer."
+      "Esto borrará permanentemente todo su historial de exámenes (puntajes, tiempos, gráficas). El avance por pregunta, las marcas y las tarjetas se conservan. ¿Continuar? Esta acción no se puede deshacer."
     );
     if (!confirmado) return;
 
     MedIntStorage.remove(CLAVE_INTENTOS);
-    if (typeof renderizarPanelResumen === "function") {
-      renderizarPanelResumen(MedIntState.get().banco);
-    }
     renderizar();
   }
 
@@ -203,23 +188,29 @@ const MedIntHistorial = (function () {
     const banco = MedIntState.get().banco;
 
     contenedor.innerHTML = `
-      <div class="historial-acciones">
-        <button type="button" class="btn btn--secundario" data-historial-reset>🗑️ Reiniciar historial de exámenes</button>
+      <div class="historial-acciones" ${intentos.length ? "" : "hidden"}>
+        <button type="button" class="btn btn--secundario" data-historial-reset>Reiniciar historial de exámenes</button>
       </div>
 
-      <h3>Tus intentos</h3>
+      <h3>Exámenes</h3>
       ${renderizarTabla(intentos)}
 
-      <h3>Gráficas</h3>
-      <div class="historial-graficas">
+      <h3 ${intentos.length ? "" : "hidden"}>Gráficas</h3>
+      <div class="historial-graficas" ${intentos.length ? "" : "hidden"}>
         ${renderizarCurvaProgreso(intentos)}
         ${renderizarComparacionIntentos(intentos)}
         ${renderizarEvolucionPorTema(intentos, banco)}
-        ${renderizarRadarFortalezas(intentos, banco)}
         ${renderizarMapaCalor(intentos, banco)}
       </div>
     `;
 
+    contenedor.querySelectorAll("[data-historial-ver]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const intento = intentos.find((i) => i.id === b.dataset.historialVer);
+        MedIntCorreccion.render(intento, contenedor, renderizar);
+        window.scrollTo(0, 0);
+      })
+    );
     contenedor.querySelector("[data-historial-reset]")?.addEventListener("click", manejarReset);
   }
 

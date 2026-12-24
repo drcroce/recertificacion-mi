@@ -1,43 +1,22 @@
 /**
  * ui/render-pregunta.js
  * ------------------------------------------------------------------
- * Genera el HTML de una tarjeta de pregunta a partir de un objeto
- * pregunta (schema de data/schema.js) y un estado de UI. Es un
- * renderer puro (recibe datos, devuelve HTML string) para poder
- * reutilizarse sin cambios en el Modo Examen (Fase 6), donde la
- * lógica de qué pasa al responder es distinta (no se revela la
- * respuesta correcta hasta el final), pero la tarjeta visual es la
- * misma.
+ * Única fuente de HTML para una pregunta (Estudio, Examen, Corrección).
  *
- * Los botones de acción usan atributos data-* para que el módulo que
- * llama (estudio.js) pueda delegar eventos sin tener que volver a
- * enlazar listeners en cada re-render.
+ * `orden` es un arreglo con las letras ORIGINALES del banco en el
+ * orden en que se muestran. En pantalla siempre se lee A-E de arriba
+ * abajo; `data-opcion` conserva la letra original, que es la que se
+ * guarda y se corrige. Así la respuesta correcta no cae siempre en la
+ * misma posición y los exámenes ya guardados siguen siendo válidos.
  * ------------------------------------------------------------------
  */
-
 const MedIntRenderPregunta = (function () {
-  const OPCIONES = ["A", "B", "C", "D", "E"];
+  const LETRAS = ["A", "B", "C", "D", "E"];
+  const esc = MedIntUtil.escapar;
+  const CLASE_NIVEL = { Básico: "badge--nivel-basico", Intermedio: "badge--nivel-intermedio", Avanzado: "badge--nivel-avanzado" };
 
-  function claseNivel(nivel) {
-    const mapa = {
-      Básico: "badge--nivel-basico",
-      Intermedio: "badge--nivel-intermedio",
-      Avanzado: "badge--nivel-avanzado",
-    };
-    return mapa[nivel] || "";
-  }
+  const nuevoOrden = () => MedIntUtil.barajar(LETRAS);
 
-  function escapar(texto) {
-    const div = document.createElement("div");
-    div.textContent = texto;
-    return div.innerHTML;
-  }
-
-  /**
-   * @param {object} pregunta - objeto validado contra data/schema.js
-   * @param {object} estado - { mostrarExplicacion, respuestaSeleccionada, favorita, dificil, repasar, modo, permitirExplicacion }
-   *   modo: 'estudio' (revela correcta/incorrecta al seleccionar) | 'examen' (no revela hasta corregir) | 'revision' (post-examen: siempre muestra correcta/incorrecta, incluso sin respuesta)
-   */
   function crearHTML(pregunta, estado) {
     const {
       mostrarExplicacion = false,
@@ -46,102 +25,102 @@ const MedIntRenderPregunta = (function () {
       dificil = false,
       repasar = false,
       modo = "estudio",
-      permitirExplicacion = modo !== "examen",
+      orden = LETRAS,
+      ocultarOpciones = false,
+      señalada = false,
     } = estado || {};
 
-    const modoRevision = modo === "revision";
-    const yaRespondida = (modo === "estudio" && respuestaSeleccionada !== null) || modoRevision;
+    const enExamen = modo === "examen";
+    const resuelta = modo === "revision" || (modo === "estudio" && (respuestaSeleccionada !== null || mostrarExplicacion));
+    const visible = (letra) => LETRAS[orden.indexOf(letra)];
 
-    const opcionesHTML = OPCIONES.map((letra) => {
-      const esCorrecta = letra === pregunta.respuestaCorrecta;
-      const esSeleccionada = letra === respuestaSeleccionada;
-
-      let clases = "opcion-item";
-      if (yaRespondida) {
-        if (esCorrecta) clases += " opcion-item--correcta";
-        else if (esSeleccionada) clases += " opcion-item--incorrecta";
-      } else if (esSeleccionada) {
-        clases += " opcion-item--seleccionada";
-      }
-
-      return `
-        <button type="button" class="${clases}" data-opcion="${letra}" ${yaRespondida ? "disabled" : ""}>
-          <span class="opcion-item__letra">${letra}</span>
-          <span class="opcion-item__texto">${escapar(pregunta.opciones[letra])}</span>
+    const opcionesHTML = orden
+      .map((letra, i) => {
+        const correcta = letra === pregunta.respuestaCorrecta;
+        const elegida = letra === respuestaSeleccionada;
+        let clase = "opcion-item";
+        let nota = "";
+        if (resuelta && correcta) {
+          clase += " opcion-item--correcta";
+          nota = elegida ? "Su respuesta, correcta" : "Correcta";
+        } else if (resuelta && elegida) {
+          clase += " opcion-item--incorrecta";
+          nota = "Su respuesta";
+        } else if (elegida) clase += " opcion-item--seleccionada";
+        return `
+        <button type="button" class="${clase}" data-opcion="${letra}" ${resuelta ? "disabled" : `aria-pressed="${elegida}"`}>
+          <span class="opcion-item__letra">${LETRAS[i]}</span>
+          <span class="opcion-item__texto">${esc(pregunta.opciones[letra])}${nota ? `<span class="opcion-item__nota">${nota}</span>` : ""}</span>
         </button>`;
-    }).join("");
-
-    const distractoresHTML = OPCIONES.filter((l) => l !== pregunta.respuestaCorrecta)
-      .map(
-        (letra) => `
-        <li><strong>${letra}.</strong> ${escapar(pregunta.justificacionDistractores[letra])}</li>`
-      )
+      })
       .join("");
 
-    const pearlsHTML = pregunta.pearls.map((p) => `<li>${escapar(p)}</li>`).join("");
-
-    const referenciasHTML = pregunta.referencias
-      .map(
-        (ref) =>
-          `<li><strong>${escapar(ref.guia)}</strong> — ${escapar(ref.organizacion)}, ${escapar(String(ref.anio))}${
-            ref.comentario ? `<br><span class="referencia-comentario">${escapar(ref.comentario)}</span>` : ""
-          }</li>`
-      )
-      .join("");
-
-    const explicacionHTML = permitirExplicacion && mostrarExplicacion
-      ? `
-      <div class="explicacion-panel">
+    const explicacionHTML =
+      !enExamen && mostrarExplicacion
+        ? `
+      <div class="explicacion-panel" data-explicacion tabindex="-1">
+        ${
+          modo === "estudio" && respuestaSeleccionada
+            ? `<p class="veredicto ${respuestaSeleccionada === pregunta.respuestaCorrecta ? "veredicto--bien" : "veredicto--mal"}" role="status">${
+                respuestaSeleccionada === pregunta.respuestaCorrecta
+                  ? "Correcto."
+                  : `La respuesta correcta es la ${visible(pregunta.respuestaCorrecta)}. Esta pregunta volverá en el repaso.`
+              }</p>`
+            : ""
+        }
         <h4>Explicación</h4>
-        <p>${escapar(pregunta.explicacion)}</p>
-
-        <h4>Por qué las otras opciones son incorrectas</h4>
-        <ul class="distractores-lista">${distractoresHTML}</ul>
-
-        <h4>Pearls clínicos</h4>
-        <ul class="pearls-lista">${pearlsHTML}</ul>
-
+        <p>${esc(pregunta.explicacion)}</p>
+        <h4>Por qué no son las otras</h4>
+        <ul class="distractores-lista">${orden
+          .filter((l) => l !== pregunta.respuestaCorrecta)
+          .map((l) => `<li><strong>${visible(l)}.</strong> ${esc(pregunta.justificacionDistractores[l])}</li>`)
+          .join("")}</ul>
+        <h4>Para recordar</h4>
+        <ul class="pearls-lista">${pregunta.pearls.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
         <h4>Referencias</h4>
-        <ul class="referencias-lista">${referenciasHTML}</ul>
+        <ul class="referencias-lista">${pregunta.referencias
+          .map(
+            (r) =>
+              `<li>${esc(r.guia)}. ${esc(r.organizacion)}, ${esc(r.anio)}.${r.comentario ? ` <span class="referencia-comentario">${esc(r.comentario)}</span>` : ""}</li>`
+          )
+          .join("")}</ul>
       </div>`
-      : "";
+        : "";
 
-    const botonExplicacionHTML = permitirExplicacion
-      ? `
-          <button type="button" class="btn btn--secundario" data-accion="toggle-explicacion">
-            ${mostrarExplicacion ? "Ocultar explicación" : "Mostrar explicación"}
-          </button>`
-      : "";
+    const marca = (accion, activa, texto) =>
+      `<button type="button" class="btn-marca ${activa ? "activo" : ""}" data-accion="${accion}" aria-pressed="${activa}">${texto}</button>`;
+
+    const accionesHTML = enExamen
+      ? marca("señalar", señalada, señalada ? "Señalada para revisar" : "Señalar para revisar")
+      : marca("favorito", favorita, "Favorita") +
+        marca("dificil", dificil, "Difícil") +
+        marca("repasar", repasar, "Repasar") +
+        (modo === "estudio" && !ocultarOpciones && respuestaSeleccionada === null
+          ? `<button type="button" class="btn btn--secundario btn--chico" data-accion="toggle-explicacion">${mostrarExplicacion ? "Ocultar respuesta" : "Ver respuesta sin contestar"}</button>`
+          : "");
 
     return `
-      <article class="pregunta-card" data-pregunta-id="${escapar(pregunta.id)}">
+      <article class="pregunta-card" data-pregunta-id="${esc(pregunta.id)}">
         <header class="pregunta-card__header">
-          <span class="badge ${claseNivel(pregunta.nivel)}">${escapar(pregunta.nivel)}</span>
-          <span class="badge badge--neutro">${escapar(pregunta.especialidad)}</span>
-          <span class="badge badge--neutro">${escapar(pregunta.tipo)}</span>
-          <span class="pregunta-card__tema">${escapar(pregunta.tema)}</span>
+          ${
+            enExamen
+              ? `<span class="badge badge--neutro">${esc(pregunta.especialidad)}</span>`
+              : `<span class="badge badge--neutro">${esc(pregunta.especialidad)}</span>
+          <span class="badge ${CLASE_NIVEL[pregunta.nivel] || ""}">${esc(pregunta.nivel)}</span>
+          <span class="pregunta-card__tema">${ocultarOpciones ? "" : esc(pregunta.tema)}</span>`
+          }
+          <span class="pregunta-card__id">${esc(pregunta.id)}</span>
         </header>
-
-        <p class="pregunta-card__enunciado">${escapar(pregunta.enunciado)}</p>
-
-        <div class="opciones-lista">${opcionesHTML}</div>
-
-        <div class="pregunta-card__acciones">
-          <button type="button" class="btn-marca ${favorita ? "activo" : ""}" data-accion="favorito" title="Favorita">
-            ${favorita ? "⭐" : "☆"} Favorita
-          </button>
-          <button type="button" class="btn-marca ${dificil ? "activo" : ""}" data-accion="dificil" title="Difícil">
-            ⚠️ Difícil
-          </button>
-          <button type="button" class="btn-marca ${repasar ? "activo" : ""}" data-accion="repasar" title="Para repasar">
-            📌 Repasar
-          </button>
-          ${botonExplicacionHTML}
-        </div>
-
+        <p class="pregunta-card__enunciado">${esc(pregunta.enunciado)}</p>
+        ${
+          ocultarOpciones
+            ? `<div class="recordar"><p>Piense su respuesta antes de seguir.</p><button type="button" class="btn btn--primario" data-accion="ver-opciones">Ver opciones</button></div>`
+            : `<div class="opciones-lista">${opcionesHTML}</div>`
+        }
+        <div class="pregunta-card__acciones">${accionesHTML}</div>
         ${explicacionHTML}
       </article>`;
   }
 
-  return { crearHTML };
+  return { crearHTML, nuevoOrden, LETRAS };
 })();

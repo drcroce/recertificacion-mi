@@ -15,11 +15,11 @@
  */
 
 const MedIntRouter = (function () {
-  const SECCIONES_VALIDAS = ["estudio", "examen", "historial", "biblioteca"];
+  const SECCIONES_VALIDAS = ["inicio", "estudio", "examen", "practica", "biblioteca", "historial"];
 
   function seccionDesdeHash() {
     const hash = window.location.hash.replace("#", "");
-    return SECCIONES_VALIDAS.includes(hash) ? hash : "estudio";
+    return SECCIONES_VALIDAS.includes(hash) ? hash : "inicio";
   }
 
   function aplicarSeccion(seccion) {
@@ -28,8 +28,11 @@ const MedIntRouter = (function () {
     });
     document.querySelectorAll("[data-nav-link]").forEach((el) => {
       el.classList.toggle("activo", el.dataset.navLink === seccion);
+      if (el.dataset.navLink === seccion) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
     });
     MedIntState.update({ seccionActiva: seccion });
+    window.scrollTo(0, 0);
     window.dispatchEvent(new CustomEvent("medint:seccion-cambiada", { detail: { seccion } }));
   }
 

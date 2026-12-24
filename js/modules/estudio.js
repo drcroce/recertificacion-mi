@@ -1,331 +1,232 @@
 /**
  * modules/estudio.js
  * ------------------------------------------------------------------
- * Motor del Modo Estudio: aplica filtros sobre el banco cargado en
- * MedIntState, controla la navegación pregunta a pregunta dentro del
- * subconjunto filtrado, y persiste las marcas de favorita/difícil/
- * repasar a través de core/storage.js.
- *
- * Este módulo NO conoce los detalles internos de cómo se dibuja una
- * tarjeta de pregunta (eso vive en ui/render-pregunta.js); solo pasa
- * los datos y el estado de UI, y reacciona a los data-accion que el
- * renderer coloca en los botones.
+ * Modo Estudio: filtros, respuesta con corrección inmediata, marcas y
+ * registro en core/progreso.js. Inicio puede abrirlo con una lista
+ * concreta (repaso de hoy, falladas, una especialidad) con abrir().
  * ------------------------------------------------------------------
  */
-
 const MedIntEstudio = (function () {
-  let contenedor = null;
-  let listaFiltrada = [];
-  let indiceActual = 0;
-  let mostrarExplicacion = false;
-  let respuestaSeleccionada = null;
+  const $ = (s) => document.querySelector(s);
+  const MARCAS = { favorito: "progreso:favoritas", dificil: "progreso:dificiles", repasar: "progreso:repasar" };
+  const VACIOS = { especialidad: "", tema: "", nivel: "", tipo: "", estado: "", busqueda: "" };
 
-  const filtrosActuales = {
-    especialidad: "",
-    tema: "",
-    nivel: "",
-    tipo: "",
-    busqueda: "",
-    soloFavoritas: false,
-    soloDificiles: false,
-    soloRepasar: false,
-  };
+  let lista = [];
+  let indice = 0;
+  let orden = null;
+  let elegida = null;
+  let explicacion = false;
+  let opcionesVistas = false;
+  let filtros = { ...VACIOS };
+  let sesion = { hechas: 0, bien: 0 };
 
-  // --- Persistencia de marcas (favorita/difícil/repasar) ---
-
-  function obtenerSet(clave) {
-    return new Set(MedIntStorage.get(clave, []));
-  }
-
-  function guardarSet(clave, set) {
-    MedIntStorage.set(clave, Array.from(set));
-  }
+  const marcas = (clave) => new Set(MedIntStorage.get(clave, []) || []);
 
   function alternarMarca(clave, id) {
-    const set = obtenerSet(clave);
-    if (set.has(id)) set.delete(id);
-    else set.add(id);
-    guardarSet(clave, set);
-
-    // El panel de resumen (dashboard) vive en app-init.js; se
-    // actualiza aquí para reflejar el cambio sin recargar la página.
-    if (typeof renderizarPanelResumen === "function") {
-      renderizarPanelResumen(MedIntState.get().banco);
-    }
+    const s = marcas(clave);
+    if (s.has(id)) s.delete(id);
+    else s.add(id);
+    MedIntStorage.set(clave, [...s]);
   }
 
   // --- Filtros ---
 
+  function opcionesDe(valores, vacio) {
+    return `<option value="">${vacio}</option>` + valores.map((v) => `<option value="${MedIntUtil.escapar(v)}">${MedIntUtil.escapar(v)}</option>`).join("");
+  }
   function poblarSelectores() {
     const banco = MedIntState.get().banco;
-
-    const especialidades = [...new Set(banco.map((q) => q.especialidad))].sort();
-    const niveles = [...new Set(banco.map((q) => q.nivel))];
-    const tipos = [...new Set(banco.map((q) => q.tipo))].sort();
-
-    const selEspecialidad = document.querySelector("[data-filtro-especialidad]");
-    const selNivel = document.querySelector("[data-filtro-nivel]");
-    const selTipo = document.querySelector("[data-filtro-tipo]");
-
-    if (selEspecialidad) {
-      selEspecialidad.innerHTML =
-        '<option value="">Todas las especialidades</option>' +
-        especialidades.map((e) => `<option value="${e}">${e}</option>`).join("");
-    }
-    if (selNivel) {
-      selNivel.innerHTML =
-        '<option value="">Todos los niveles</option>' +
-        niveles.map((n) => `<option value="${n}">${n}</option>`).join("");
-    }
-    if (selTipo) {
-      selTipo.innerHTML =
-        '<option value="">Todos los tipos</option>' +
-        tipos.map((t) => `<option value="${t}">${t}</option>`).join("");
-    }
-
-    actualizarSelectorTema();
+    const unicos = (k) => [...new Set(banco.map((q) => q[k]))];
+    const es = (a, b) => a.localeCompare(b, "es");
+    $("[data-filtro-especialidad]").innerHTML = opcionesDe(unicos("especialidad").sort(es), "Todas las especialidades");
+    $("[data-filtro-nivel]").innerHTML = opcionesDe(unicos("nivel").sort(MedIntUtil.ordenNivel), "Todos los niveles");
+    $("[data-filtro-tipo]").innerHTML = opcionesDe(unicos("tipo").sort(es), "Todos los tipos");
+    poblarTemas();
+  }
+  function poblarTemas() {
+    const base = MedIntState.get().banco.filter((q) => !filtros.especialidad || q.especialidad === filtros.especialidad);
+    $("[data-filtro-tema]").innerHTML = opcionesDe([...new Set(base.map((q) => q.tema))].sort((a, b) => a.localeCompare(b, "es")), "Todos los temas");
+    $("[data-filtro-tema]").value = filtros.tema;
   }
 
-  /** El selector de tema depende de la especialidad elegida (o muestra todos si no hay filtro). */
-  function actualizarSelectorTema() {
-    const banco = MedIntState.get().banco;
-    const selTema = document.querySelector("[data-filtro-tema]");
-    if (!selTema) return;
+  function textoDe(q) {
+    if (!q._busca) Object.defineProperty(q, "_busca", { value: MedIntUtil.normalizar([q.id, q.enunciado, q.tema, q.especialidad, Object.values(q.opciones).join(" "), q.explicacion, q.pearls.join(" ")].join(" ")) });
+    return q._busca;
+  }
 
-    const base = filtrosActuales.especialidad
-      ? banco.filter((q) => q.especialidad === filtrosActuales.especialidad)
-      : banco;
-
-    const temas = [...new Set(base.map((q) => q.tema))].sort();
-    selTema.innerHTML =
-      '<option value="">Todos los temas</option>' +
-      temas.map((t) => `<option value="${t}">${t}</option>`).join("");
+  function filtrar() {
+    const r = MedIntProgreso.todas();
+    const fav = marcas(MARCAS.favorito), dif = marcas(MARCAS.dificil), rep = marcas(MARCAS.repasar);
+    const palabras = MedIntUtil.normalizar(filtros.busqueda).split(/\s+/).filter(Boolean);
+    const porEstado = {
+      nuevas: (q) => !r[q.id],
+      falladas: (q) => r[q.id] && !r[q.id].ok,
+      pendientes: (q) => MedIntProgreso.vence(r[q.id]),
+      favoritas: (q) => fav.has(q.id),
+      dificiles: (q) => dif.has(q.id),
+      repasar: (q) => rep.has(q.id),
+    }[filtros.estado];
+    return MedIntState.get().banco.filter(
+      (q) =>
+        ["especialidad", "tema", "nivel", "tipo"].every((k) => !filtros[k] || q[k] === filtros[k]) &&
+        (!porEstado || porEstado(q)) &&
+        palabras.every((p) => textoDe(q).includes(p))
+    );
   }
 
   function aplicarFiltros() {
-    const banco = MedIntState.get().banco;
-    const favoritas = obtenerSet("progreso:favoritas");
-    const dificiles = obtenerSet("progreso:dificiles");
-    const repasar = obtenerSet("progreso:repasar");
-
-    const busqueda = filtrosActuales.busqueda.trim().toLowerCase();
-
-    listaFiltrada = banco.filter((q) => {
-      if (filtrosActuales.especialidad && q.especialidad !== filtrosActuales.especialidad) return false;
-      if (filtrosActuales.tema && q.tema !== filtrosActuales.tema) return false;
-      if (filtrosActuales.nivel && q.nivel !== filtrosActuales.nivel) return false;
-      if (filtrosActuales.tipo && q.tipo !== filtrosActuales.tipo) return false;
-      if (filtrosActuales.soloFavoritas && !favoritas.has(q.id)) return false;
-      if (filtrosActuales.soloDificiles && !dificiles.has(q.id)) return false;
-      if (filtrosActuales.soloRepasar && !repasar.has(q.id)) return false;
-      if (busqueda) {
-        const texto = (q.enunciado + " " + q.tema + " " + q.especialidad).toLowerCase();
-        if (!texto.includes(busqueda)) return false;
-      }
-      return true;
-    });
-
-    indiceActual = 0;
-    mostrarExplicacion = false;
-    respuestaSeleccionada = null;
+    lista = filtrar();
+    if ($("[data-estudio-mezclar]").checked) lista = MedIntUtil.barajar(lista);
+    indice = 0;
+    sesion = { hechas: 0, bien: 0 };
+    prepararPregunta();
     renderizar();
   }
 
-  // --- Renderizado ---
+  function sincronizarControles() {
+    Object.keys(VACIOS).forEach((k) => {
+      const el = $(`[data-filtro-${k}]`);
+      if (el) el.value = filtros[k];
+    });
+    const activos = Object.values(filtros).filter(Boolean).length;
+    $("[data-filtros-cuenta]").textContent = activos ? `(${activos})` : "";
+  }
+
+  /** Abre el modo con filtros concretos. Ej.: abrir({ estado: "pendientes" }) */
+  function abrir(nuevos) {
+    filtros = { ...VACIOS, ...nuevos };
+    poblarTemas();
+    sincronizarControles();
+    aplicarFiltros();
+    MedIntRouter.navegarA("estudio");
+  }
+
+  // --- Pregunta ---
+
+  function prepararPregunta() {
+    orden = MedIntRenderPregunta.nuevoOrden();
+    elegida = null;
+    explicacion = false;
+    opcionesVistas = !$("[data-estudio-recordar]").checked;
+  }
 
   function renderizar() {
-    const contPregunta = document.querySelector("[data-estudio-pregunta]");
-    const contProgreso = document.querySelector("[data-estudio-progreso]");
-    const contVacio = document.querySelector("[data-estudio-vacio]");
-
-    if (!contPregunta) return;
-
-    if (listaFiltrada.length === 0) {
-      contPregunta.innerHTML = "";
-      contPregunta.hidden = true;
-      if (contVacio) contVacio.hidden = false;
-      if (contProgreso) contProgreso.textContent = "0 preguntas coinciden con los filtros";
+    const cont = $("[data-estudio-pregunta]");
+    const vacio = $("[data-estudio-vacio]");
+    vacio.hidden = lista.length > 0;
+    cont.hidden = lista.length === 0;
+    $("[data-estudio-anterior]").disabled = indice === 0;
+    $("[data-estudio-siguiente]").disabled = indice >= lista.length - 1;
+    if (!lista.length) {
+      vacio.textContent =
+        filtros.estado === "pendientes" ? "No tiene preguntas para repasar hoy." : "Ninguna pregunta coincide con los filtros. Pruebe a quitar alguno.";
+      $("[data-estudio-progreso]").textContent = "0 preguntas";
       return;
     }
-
-    if (contVacio) contVacio.hidden = true;
-    contPregunta.hidden = false;
-
-    const pregunta = listaFiltrada[indiceActual];
-    const favoritas = obtenerSet("progreso:favoritas");
-    const dificiles = obtenerSet("progreso:dificiles");
-    const repasar = obtenerSet("progreso:repasar");
-
-    contPregunta.innerHTML = MedIntRenderPregunta.crearHTML(pregunta, {
-      mostrarExplicacion,
-      respuestaSeleccionada,
-      favorita: favoritas.has(pregunta.id),
-      dificil: dificiles.has(pregunta.id),
-      repasar: repasar.has(pregunta.id),
+    const q = lista[indice];
+    cont.innerHTML = MedIntRenderPregunta.crearHTML(q, {
       modo: "estudio",
+      orden,
+      respuestaSeleccionada: elegida,
+      mostrarExplicacion: explicacion,
+      ocultarOpciones: !opcionesVistas,
+      favorita: marcas(MARCAS.favorito).has(q.id),
+      dificil: marcas(MARCAS.dificil).has(q.id),
+      repasar: marcas(MARCAS.repasar).has(q.id),
     });
-
-    if (contProgreso) {
-      contProgreso.textContent = `Pregunta ${indiceActual + 1} de ${listaFiltrada.length}`;
-    }
-
-    actualizarBotonesNavegacion();
+    $("[data-estudio-progreso]").textContent =
+      `${indice + 1} de ${lista.length}` + (sesion.hechas ? `, ${sesion.bien} de ${sesion.hechas} correctas` : "");
   }
 
-  function actualizarBotonesNavegacion() {
-    const btnAnterior = document.querySelector("[data-estudio-anterior]");
-    const btnSiguiente = document.querySelector("[data-estudio-siguiente]");
-    if (btnAnterior) btnAnterior.disabled = indiceActual === 0;
-    if (btnSiguiente) btnSiguiente.disabled = indiceActual >= listaFiltrada.length - 1;
+  function responder(letra) {
+    const q = lista[indice];
+    if (!q || elegida || !opcionesVistas || explicacion) return;
+    elegida = letra;
+    explicacion = true;
+    const ok = letra === q.respuestaCorrecta;
+    sesion.hechas++;
+    if (ok) sesion.bien++;
+    MedIntProgreso.registrar([{ id: q.id, ok }]);
+    renderizar();
   }
 
-  // --- Navegación ---
-
-  function irASiguiente() {
-    if (indiceActual < listaFiltrada.length - 1) {
-      indiceActual++;
-      mostrarExplicacion = false;
-      respuestaSeleccionada = null;
-      renderizar();
-    }
+  function mover(paso) {
+    const n = indice + paso;
+    if (n < 0 || n >= lista.length) return;
+    indice = n;
+    prepararPregunta();
+    renderizar();
+    $("[data-estudio-navegacion]").scrollIntoView({ block: "start" });
   }
 
-  function irAAnterior() {
-    if (indiceActual > 0) {
-      indiceActual--;
-      mostrarExplicacion = false;
-      respuestaSeleccionada = null;
-      renderizar();
-    }
+  function alClic(e) {
+    const op = e.target.closest("[data-opcion]");
+    if (op && !op.disabled) return responder(op.dataset.opcion);
+    const accion = e.target.closest("[data-accion]")?.dataset.accion;
+    if (!accion) return;
+    if (accion === "ver-opciones") opcionesVistas = true;
+    else if (accion === "toggle-explicacion") explicacion = !explicacion;
+    else if (MARCAS[accion]) alternarMarca(MARCAS[accion], lista[indice].id);
+    renderizar();
   }
 
-  // --- Delegación de eventos dentro de la tarjeta de pregunta ---
-
-  function manejarClickEnTarjeta(evento) {
-    const botonOpcion = evento.target.closest("[data-opcion]");
-    const botonAccion = evento.target.closest("[data-accion]");
-    const tarjeta = evento.target.closest("[data-pregunta-id]");
-    if (!tarjeta) return;
-    const idPregunta = tarjeta.dataset.preguntaId;
-
-    if (botonOpcion) {
-      respuestaSeleccionada = botonOpcion.dataset.opcion;
-      mostrarExplicacion = true; // en Modo Estudio, responder revela la explicación de inmediato
-      renderizar();
-      return;
-    }
-
-    if (botonAccion) {
-      const accion = botonAccion.dataset.accion;
-      if (accion === "toggle-explicacion") {
-        mostrarExplicacion = !mostrarExplicacion;
-        renderizar();
-      } else if (accion === "favorito") {
-        alternarMarca("progreso:favoritas", idPregunta);
-        renderizar();
-      } else if (accion === "dificil") {
-        alternarMarca("progreso:dificiles", idPregunta);
-        renderizar();
-      } else if (accion === "repasar") {
-        alternarMarca("progreso:repasar", idPregunta);
-        renderizar();
-      }
-    }
-  }
-
-  // --- Enlace de controles de filtro ---
-
-  function enlazarFiltros() {
-    const mapaSelectores = {
-      especialidad: "[data-filtro-especialidad]",
-      tema: "[data-filtro-tema]",
-      nivel: "[data-filtro-nivel]",
-      tipo: "[data-filtro-tipo]",
-    };
-
-    Object.keys(mapaSelectores).forEach((clave) => {
-      const el = document.querySelector(mapaSelectores[clave]);
-      if (!el) return;
-      el.addEventListener("change", () => {
-        filtrosActuales[clave] = el.value;
-        if (clave === "especialidad") {
-          actualizarSelectorTema();
-          filtrosActuales.tema = "";
-          const selTema = document.querySelector("[data-filtro-tema]");
-          if (selTema) selTema.value = "";
-        }
-        aplicarFiltros();
-      });
-    });
-
-    const inputBusqueda = document.querySelector("[data-filtro-busqueda]");
-    if (inputBusqueda) {
-      let debounce;
-      inputBusqueda.addEventListener("input", () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(() => {
-          filtrosActuales.busqueda = inputBusqueda.value;
-          aplicarFiltros();
-        }, 250);
-      });
-    }
-
-    const mapaCheckboxes = {
-      soloFavoritas: "[data-filtro-favoritas]",
-      soloDificiles: "[data-filtro-dificiles]",
-      soloRepasar: "[data-filtro-repasar]",
-    };
-
-    Object.keys(mapaCheckboxes).forEach((clave) => {
-      const el = document.querySelector(mapaCheckboxes[clave]);
-      if (!el) return;
-      el.addEventListener("change", () => {
-        filtrosActuales[clave] = el.checked;
-        aplicarFiltros();
-      });
-    });
-
-    const btnLimpiar = document.querySelector("[data-filtro-limpiar]");
-    if (btnLimpiar) {
-      btnLimpiar.addEventListener("click", () => {
-        filtrosActuales.especialidad = "";
-        filtrosActuales.tema = "";
-        filtrosActuales.nivel = "";
-        filtrosActuales.tipo = "";
-        filtrosActuales.busqueda = "";
-        filtrosActuales.soloFavoritas = false;
-        filtrosActuales.soloDificiles = false;
-        filtrosActuales.soloRepasar = false;
-
-        document.querySelectorAll("[data-filtro-especialidad], [data-filtro-tema], [data-filtro-nivel], [data-filtro-tipo]").forEach((el) => {
-          el.value = "";
-        });
-        document.querySelectorAll("[data-filtro-favoritas], [data-filtro-dificiles], [data-filtro-repasar]").forEach((el) => {
-          el.checked = false;
-        });
-        actualizarSelectorTema();
-        aplicarFiltros();
-      });
-    }
+  function alTeclado(e) {
+    if ($("[data-seccion='estudio']").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const n = "abcde".indexOf(e.key.toLowerCase());
+    const i = n >= 0 ? n : "12345".indexOf(e.key);
+    if (i >= 0 && e.key.length === 1) {
+      if (!opcionesVistas) return;
+      responder(orden[i]);
+    } else if (e.key === "ArrowRight") mover(1);
+    else if (e.key === "ArrowLeft") mover(-1);
   }
 
   function iniciar() {
-    contenedor = document.querySelector("[data-seccion='estudio']");
-    if (!contenedor) return;
-
     poblarSelectores();
-    enlazarFiltros();
-
-    const btnAnterior = document.querySelector("[data-estudio-anterior]");
-    const btnSiguiente = document.querySelector("[data-estudio-siguiente]");
-    if (btnAnterior) btnAnterior.addEventListener("click", irAAnterior);
-    if (btnSiguiente) btnSiguiente.addEventListener("click", irASiguiente);
-
-    const contPregunta = document.querySelector("[data-estudio-pregunta]");
-    if (contPregunta) contPregunta.addEventListener("click", manejarClickEnTarjeta);
-
+    let espera;
+    Object.keys(VACIOS).forEach((k) => {
+      const el = $(`[data-filtro-${k}]`);
+      el.addEventListener(k === "busqueda" ? "input" : "change", () => {
+        clearTimeout(espera);
+        espera = setTimeout(
+          () => {
+            filtros[k] = el.value;
+            if (k === "especialidad") {
+              filtros.tema = "";
+              poblarTemas();
+            }
+            sincronizarControles();
+            aplicarFiltros();
+          },
+          k === "busqueda" ? 250 : 0
+        );
+      });
+    });
+    $("[data-filtro-limpiar]").addEventListener("click", () => {
+      filtros = { ...VACIOS };
+      poblarTemas();
+      sincronizarControles();
+      aplicarFiltros();
+    });
+    ["mezclar", "recordar"].forEach((k) => {
+      const el = $(`[data-estudio-${k}]`);
+      el.checked = MedIntStorage.get(`config:${k}`, k === "mezclar");
+      el.addEventListener("change", () => {
+        MedIntStorage.set(`config:${k}`, el.checked);
+        if (k === "mezclar") aplicarFiltros();
+        else if (!elegida) {
+          opcionesVistas = !el.checked;
+          renderizar();
+        }
+      });
+    });
+    $("[data-estudio-anterior]").addEventListener("click", () => mover(-1));
+    $("[data-estudio-siguiente]").addEventListener("click", () => mover(1));
+    $("[data-estudio-pregunta]").addEventListener("click", alClic);
+    document.addEventListener("keydown", alTeclado);
     aplicarFiltros();
   }
 
-  return { iniciar };
+  return { iniciar, abrir };
 })();

@@ -23,6 +23,7 @@ const MedIntRepeticion = (function () {
   const CLAVE_ESTADO = "progreso:repeticionEspaciada";
   const FACTOR_FACILIDAD_MINIMO = 1.3;
   const FACTOR_FACILIDAD_INICIAL = 2.5;
+  const NUEVAS_POR_DIA = 20;
 
   function obtenerEstadoCompleto() {
     return MedIntStorage.get(CLAVE_ESTADO, {});
@@ -61,7 +62,7 @@ const MedIntRepeticion = (function () {
     } else {
       repeticiones += 1;
       if (repeticiones === 1) {
-        intervaloDias = 1;
+        intervaloDias = calificacion === 3 ? 4 : 1;
       } else if (repeticiones === 2) {
         intervaloDias = 6;
       } else {
@@ -90,6 +91,7 @@ const MedIntRepeticion = (function () {
     const todos = obtenerEstadoCompleto();
     const actual = obtenerEstadoTarjeta(idTarjeta);
     const siguiente = calcularSiguienteEstado(actual, calificacion);
+    siguiente.primera = actual.primera || (actual.fechaProxima ? null : MedIntProgreso.dia());
     todos[idTarjeta] = siguiente;
     guardarEstadoCompleto(todos);
     return siguiente;
@@ -99,7 +101,7 @@ const MedIntRepeticion = (function () {
   function estaPendiente(idTarjeta) {
     const estado = obtenerEstadoTarjeta(idTarjeta);
     if (!estado.fechaProxima) return true; // nunca revisada = nueva, cuenta como pendiente
-    return new Date(estado.fechaProxima).getTime() <= Date.now();
+    return MedIntProgreso.dia(new Date(estado.fechaProxima)) <= MedIntProgreso.dia(); // vence por día, no por hora
   }
 
   /**
@@ -128,11 +130,16 @@ const MedIntRepeticion = (function () {
       return b.antiguedadVencimiento - a.antiguedadVencimiento;
     });
 
-    return conPrioridad.map((item) => item.carta);
+    // Las tarjetas nuevas se dosifican: sin tope, el primer día vencerían todas.
+    const nuevasHoy = Object.values(obtenerEstadoCompleto()).filter(
+      (e) => e.primera === MedIntProgreso.dia()
+    ).length;
+    let cupo = Math.max(0, NUEVAS_POR_DIA - nuevasHoy);
+    return conPrioridad.filter((item) => !item.esNueva || cupo-- > 0).map((item) => item.carta);
   }
 
   function contarPendientes(mazoCompleto) {
-    return mazoCompleto.filter((carta) => estaPendiente(carta.id)).length;
+    return construirColaDeRepaso(mazoCompleto).length;
   }
 
   return {

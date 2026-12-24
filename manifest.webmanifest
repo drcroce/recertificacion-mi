@@ -1,0 +1,11 @@
+{
+  "name": "Guía de Recertificación en Medicina Interna",
+  "short_name": "Recertificación MI",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#2f6f5e",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

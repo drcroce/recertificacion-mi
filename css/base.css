@@ -14,19 +14,21 @@
   --color-texto: #1c2430;
   --color-texto-suave: #5a6472;
   --color-borde: #dde2e8;
+  --color-borde-control: #8a94a1;
 
   --color-primario: #2f6f5e;       /* verde bosque — acción principal */
   --color-primario-hover: #255a4c;
-  --color-acento: #b3742c;         /* ámbar cálido — acento secundario, no botones primarios */
+  --sobre-primario: #ffffff;
+  --color-acento: #8f5a1c;         /* ámbar cálido — acento secundario, no botones primarios */
   --color-autor: #1c4a3a;          /* verde oscuro, más profundo que el primario — para la firma de autoría */
 
   --color-exito: #2f7d4f;
-  --color-advertencia: #b3742c;
+  --color-advertencia: #8f5a1c;
   --color-error: #b0413e;
 
   /* Badges de dificultad */
-  --nivel-basico: #3d7a52;
-  --nivel-intermedio: #b3742c;
+  --nivel-basico: #2f6642;
+  --nivel-intermedio: #8f5a1c;
   --nivel-avanzado: #a83e3e;
 
   /* Tipografía: par serif clínico (títulos) + sans-serif neutro (cuerpo).
@@ -56,19 +58,21 @@
   --color-texto: #e7ebef;
   --color-texto-suave: #9aa5b1;
   --color-borde: #2d353e;
+  --color-borde-control: #75808d;
 
-  --color-primario: #4f9c85;
-  --color-primario-hover: #63b298;
+  --color-primario: #63b298;
+  --color-primario-hover: #7cc4ac;
+  --sobre-primario: #10201b;
   --color-acento: #d4954c;
   --color-autor: #6fcaa8;
 
-  --color-exito: #4f9c6e;
+  --color-exito: #6cbf8d;
   --color-advertencia: #d4954c;
-  --color-error: #d2665f;
+  --color-error: #ea8a83;
 
-  --nivel-basico: #4f9c6e;
+  --nivel-basico: #6cbf8d;
   --nivel-intermedio: #d4954c;
-  --nivel-avanzado: #d2665f;
+  --nivel-avanzado: #ea8a83;
 
   --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
 }
@@ -122,7 +126,48 @@ a {
 
 ::selection {
   background: var(--color-primario);
-  color: white;
+  color: var(--sobre-primario);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+select,
+input[type="number"],
+input[type="search"],
+input[type="date"] {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radio-base);
+  border: 1px solid var(--color-borde-control);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-primario);
 }
 
 /* Respeta la preferencia del sistema de reducir movimiento — aplica a

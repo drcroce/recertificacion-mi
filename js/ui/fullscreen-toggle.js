@@ -20,7 +20,7 @@ const MedIntFullscreenToggle = (function () {
   function actualizarBoton() {
     const boton = document.querySelector("[data-fullscreen-toggle]");
     if (!boton) return;
-    boton.textContent = estaEnFullscreen() ? "⛶ Salir de pantalla completa" : "⛶ Pantalla completa";
+    boton.textContent = estaEnFullscreen() ? "Salir de pantalla completa" : "Pantalla completa";
   }
 
   async function alternar() {

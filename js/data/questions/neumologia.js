@@ -9,6 +9,7 @@
  * Society 2017 (nódulo pulmonar solitario, vigente sin actualización
  * posterior identificada).
  * ------------------------------------------------------------------
+  * Revisión de contenido: diciembre de 2026.
  */
 
 const PREGUNTAS_NEUMOLOGIA = [
@@ -18,29 +19,39 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Enfermedad pulmonar obstructiva crónica",
     nivel: "Intermedio",
     tipo: "Diagnóstico",
-    enunciado:
-      "Paciente con EPOC confirmada por espirometría (FEV1/FVC posbroncodilatador <0.7), FEV1 58% del predicho, con 2 exacerbaciones moderadas en el último año (ninguna con hospitalización) y puntaje CAT de 15. Según el marco de clasificación ABE de GOLD 2026, ¿en qué grupo se clasifica este paciente?",
+    enunciado: "Paciente con EPOC confirmada por espirometría (FEV1/FVC posbroncodilatador <0.7), FEV1 58% del predicho, CAT de 15 y una sola exacerbación en el último año, tratada de forma ambulatoria con prednisona y antibiótico. ¿En qué grupo lo clasifica GOLD desde 2026?",
     opciones: {
-      A: "Grupo A (bajo riesgo de exacerbación, síntomas leves)",
-      B: "Grupo B (bajo riesgo de exacerbación, mayor carga de síntomas)",
-      C: "Grupo E (alto riesgo de exacerbación, definido por historia de exacerbaciones)",
-      D: "El sistema GOLD ya no clasifica en grupos, solo por espirometría",
-      E: "No puede clasificarse sin conocer el recuento de eosinófilos en sangre",
+      A: "Grupo A",
+      B: "Grupo B, porque hacen falta 2 exacerbaciones moderadas para el grupo E",
+      C: "Grupo E, por tener una exacerbación moderada en el último año",
+      D: "GOLD 2, y ya no se asigna grupo",
+      E: "Falta el recuento de eosinófilos para clasificarlo",
     },
     respuestaCorrecta: "C",
-    explicacion:
-      "El marco de clasificación GOLD 2026 (actualizado desde el sistema ABCD anterior) usa ahora el sistema ABE, donde el grupo E se define por la historia de exacerbaciones: ≥2 exacerbaciones moderadas o ≥1 que requirió hospitalización en el último año, independientemente de la carga de síntomas. Este paciente, con 2 exacerbaciones moderadas, se clasifica directamente en el grupo E, que tiene mayor prioridad en la clasificación que la carga sintomática (CAT).",
+    explicacion: "GOLD 2026 amplió el grupo E, y GOLD 2027 lo mantiene: basta una exacerbación moderada o grave en el último año. Antes se pedían dos moderadas o una con hospitalización. Los grupos A y B quedan para pacientes sin exacerbaciones y se separan por síntomas (CAT ≥10 o mMRC ≥2). El cambio se apoya en estudios observacionales que muestran más riesgo futuro desde la primera exacerbación.",
     justificacionDistractores: {
-      A: "El grupo A ya no se define solo por bajo puntaje de síntomas; ante ≥2 exacerbaciones moderadas en el año, el paciente se clasifica en el grupo E independientemente de la puntuación CAT.",
-      B: "El grupo B corresponde a pacientes con baja carga de exacerbaciones (0-1 exacerbación moderada sin hospitalización) pero síntomas significativos; la historia de 2 exacerbaciones moderadas de este paciente lo excluye del grupo B y lo ubica en E.",
-      D: "GOLD 2026 mantiene la clasificación por grupos (ahora ABE) para guiar el tratamiento inicial, complementando (no reemplazando) la estadificación espirométrica de la gravedad de la obstrucción.",
-      E: "El eosinófilo en sangre es útil para predecir la respuesta a corticoides inhalados dentro del manejo, pero no es necesario para la clasificación inicial ABE, que se basa en síntomas e historia de exacerbaciones.",
+      A: "Exige pocos síntomas (CAT <10) y ninguna exacerbación.",
+      B: "Ese era el criterio hasta GOLD 2025. Desde 2026 los grupos A y B son solo para quien no tuvo exacerbaciones.",
+      D: "GOLD 2 es el grado espirométrico. La clasificación ABE sigue vigente y la complementa.",
+      E: "Los eosinófilos orientan el uso de corticoide inhalado, no el grupo.",
     },
     pearls: [
-      "GOLD 2026 bajó el umbral de exacerbaciones que define alto riesgo: ahora incluso una sola exacerbación moderada previa se considera en la evaluación de escalamiento terapéutico, reflejando evidencia de que incluso exacerbaciones moderadas aumentan el riesgo de eventos futuros.",
+      "Exacerbación moderada: requiere corticoide sistémico, antibiótico o ambos. Grave: requiere hospitalización o atención en emergencia.",
+      "Grupo E: LABA + LAMA de inicio, o triple terapia si los eosinófilos son ≥300/µL.",
     ],
     referencias: [
-      { guia: "Global Strategy for Prevention, Diagnosis and Management of COPD: 2026 Report", anio: 2026, organizacion: "GOLD" },
+      {
+        guia: "Global Strategy for Prevention, Diagnosis and Management of COPD: 2027 Report",
+        organizacion: "GOLD",
+        anio: 2027,
+        comentario: "Mantiene el grupo E desde 1 exacerbación moderada.",
+      },
+      {
+        guia: "GOLD 2026 Report: What is New and What is Noteworthy for the Practicing Clinician",
+        organizacion: "COPD (J Chronic Obstr Pulm Dis)",
+        anio: 2026,
+        comentario: "DOI 10.1080/15412555.2026.2622744",
+      },
     ],
   },
   {
@@ -49,29 +60,31 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Enfermedad pulmonar obstructiva crónica",
     nivel: "Intermedio",
     tipo: "Tratamiento",
-    enunciado:
-      "Paciente con EPOC grupo E (alto riesgo de exacerbación) sin tratamiento previo, con eosinófilos en sangre de 350 células/µL. ¿Cuál es la estrategia de tratamiento inicial más apropiada según GOLD 2026?",
+    enunciado: "Paciente con EPOC grupo E (alto riesgo de exacerbación) sin tratamiento previo, con eosinófilos en sangre de 350 células/µL. ¿Cuál es la estrategia de tratamiento inicial más apropiada según GOLD 2027?",
     opciones: {
-      A: "Broncodilatador de acción corta únicamente, a demanda",
-      B: "LABA + LAMA (doble broncodilatación de acción prolongada) como base, considerando agregar un corticoide inhalado dado el eosinófilo elevado (LABA+LAMA+ICS)",
+      A: "LABA en monoterapia",
+      B: "Triple terapia inhalada: LABA + LAMA + corticoide inhalado",
       C: "Corticoide inhalado en monoterapia, sin broncodilatadores",
-      D: "Solo rehabilitación pulmonar, sin tratamiento farmacológico inicial",
+      D: "LABA + corticoide inhalado",
       E: "Antibiótico profiláctico continuo como estrategia inicial de primera línea",
     },
     respuestaCorrecta: "B",
-    explicacion:
-      "En pacientes del grupo E (alto riesgo de exacerbación) sin tratamiento previo, GOLD recomienda iniciar con doble broncodilatación (LABA + LAMA). Cuando el eosinófilo en sangre es ≥300 células/µL, existe mayor probabilidad de beneficio adicional con la adición de un corticoide inhalado (terapia triple LABA+LAMA+ICS) para reducir exacerbaciones futuras, por lo que debe considerarse en este perfil.",
+    explicacion: "En pacientes del grupo E (alto riesgo de exacerbación) sin tratamiento previo, GOLD recomienda iniciar con doble broncodilatación (LABA + LAMA). Cuando el eosinófilo en sangre es ≥300 células/µL, existe mayor probabilidad de beneficio adicional con la adición de un corticoide inhalado (terapia triple LABA+LAMA+ICS) para reducir exacerbaciones futuras, por lo que es la opción inicial en este perfil.",
     justificacionDistractores: {
-      A: "El broncodilatador de acción corta a demanda como única estrategia es insuficiente para un paciente de alto riesgo (grupo E); se requiere terapia de mantenimiento de acción prolongada.",
+      A: "Un solo broncodilatador es insuficiente en el grupo E.",
       C: "El corticoide inhalado en monoterapia (sin broncodilatador de acción prolongada) no es una estrategia recomendada en EPOC; los broncodilatadores de acción prolongada son la base del tratamiento de mantenimiento.",
-      D: "La rehabilitación pulmonar es un componente valioso del manejo integral, pero no sustituye al tratamiento farmacológico de mantenimiento en un paciente de alto riesgo de exacerbación.",
+      D: "GOLD ya no recomienda LABA + corticoide inhalado en EPOC: si hace falta corticoide, se usa la triple terapia.",
       E: "Los antibióticos profilácticos continuos (por ejemplo, azitromicina) se consideran en casos seleccionados de exacerbadores frecuentes pese a tratamiento óptimo, no como estrategia de primera línea inicial.",
     },
     pearls: [
       "El umbral de eosinófilos ≥300 células/µL identifica a los pacientes con mayor probabilidad de beneficiarse de agregar un corticoide inhalado para reducir exacerbaciones; por debajo de 100 células/µL, el beneficio esperado es mínimo.",
     ],
     referencias: [
-      { guia: "Global Strategy for Prevention, Diagnosis and Management of COPD: 2026 Report", anio: 2026, organizacion: "GOLD" },
+      {
+        guia: "Global Strategy for Prevention, Diagnosis and Management of COPD: 2027 Report",
+        anio: 2027,
+        organizacion: "GOLD",
+      },
     ],
   },
   {
@@ -80,18 +93,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Asma",
     nivel: "Intermedio",
     tipo: "Tratamiento",
-    enunciado:
-      "Paciente adulto con asma, síntomas 2-3 veces por semana, sin despertares nocturnos frecuentes, actualmente sin tratamiento controlador regular. Según el enfoque de manejo escalonado de GINA, ¿cuál es la estrategia preferida como tratamiento de alivio (rescate) en adultos y adolescentes, en lugar del uso de un beta-agonista de acción corta (SABA) en monoterapia?",
+    enunciado: "Paciente adulto con asma, síntomas 2-3 veces por semana, sin despertares nocturnos frecuentes, actualmente sin tratamiento controlador regular. Según el enfoque de manejo escalonado de GINA, ¿cuál es la estrategia preferida como tratamiento de alivio (rescate) en adultos y adolescentes, en lugar del uso de un beta-agonista de acción corta (SABA) en monoterapia?",
     opciones: {
       A: "SABA en monoterapia como única opción de alivio disponible",
-      B: "Combinación de corticoide inhalado en dosis baja + formoterol a demanda como estrategia de alivio preferida (con o sin tratamiento controlador diario adicional según el escalón)",
+      B: "Corticoide inhalado en dosis baja más formoterol, a demanda",
       C: "Antileucotrienos en monoterapia como tratamiento de rescate",
       D: "Corticoide oral en dosis baja continua desde el diagnóstico",
       E: "Anticolinérgico de acción corta como única opción de rescate",
     },
     respuestaCorrecta: "B",
-    explicacion:
-      "Desde hace varias actualizaciones, GINA recomienda que la estrategia preferida de alivio en adultos y adolescentes con asma sea la combinación de corticoide inhalado en dosis baja + formoterol a demanda (en lugar de SABA solo), ya que reduce el riesgo de exacerbaciones graves incluso cuando se usa como único tratamiento en asma leve, al tratar simultáneamente la inflamación subyacente en cada uso.",
+    explicacion: "Desde hace varias actualizaciones, GINA recomienda que la estrategia preferida de alivio en adultos y adolescentes con asma sea la combinación de corticoide inhalado en dosis baja + formoterol a demanda (en lugar de SABA solo), ya que reduce el riesgo de exacerbaciones graves incluso cuando se usa como único tratamiento en asma leve, al tratar simultáneamente la inflamación subyacente en cada uso.",
     justificacionDistractores: {
       A: "El uso de SABA en monoterapia como estrategia de alivio ya no es la opción preferida por GINA, debido a evidencia de que el uso frecuente de SABA solo (sin tratamiento antiinflamatorio concurrente) se asocia a mayor riesgo de exacerbaciones graves y muerte relacionada con asma.",
       C: "Los antileucotrienos no son la estrategia de rescate preferida; su rol es como tratamiento controlador adicional en ciertos escalones, no como alivio de síntomas agudos.",
@@ -102,7 +113,11 @@ const PREGUNTAS_NEUMOLOGIA = [
       "El cambio de GINA hacia ICS-formoterol como estrategia de alivio (en vez de SABA solo) es uno de los cambios más importantes de las últimas actualizaciones, buscando reducir la mortalidad asociada al uso excesivo de SABA sin tratamiento antiinflamatorio.",
     ],
     referencias: [
-      { guia: "Global Strategy for Asthma Management and Prevention (GINA)", anio: 2026, organizacion: "GINA" },
+      {
+        guia: "Global Strategy for Asthma Management and Prevention (GINA)",
+        anio: 2026,
+        organizacion: "GINA",
+      },
     ],
   },
   {
@@ -111,29 +126,31 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Neumonía adquirida en la comunidad",
     nivel: "Intermedio",
     tipo: "Pronóstico",
-    enunciado:
-      "Paciente de 74 años con neumonía adquirida en la comunidad. Signos vitales: frecuencia respiratoria 32/min, presión arterial 88/58 mmHg, confusión de inicio reciente, urea sérica elevada. ¿Qué puntaje CURB-65 tiene este paciente y qué implica respecto al sitio de manejo?",
+    enunciado: "Paciente de 74 años con neumonía adquirida en la comunidad. Signos vitales: frecuencia respiratoria 32/min, presión arterial 88/58 mmHg, confusión de inicio reciente, urea sérica elevada. ¿Qué puntaje CURB-65 tiene este paciente y qué implica respecto al sitio de manejo?",
     opciones: {
-      A: "CURB-65 de 1 punto; manejo ambulatorio",
-      B: "CURB-65 de 4 puntos; sugiere considerar manejo en unidad de cuidados intensivos, dado el riesgo de mortalidad elevado",
-      C: "CURB-65 de 2 puntos; manejo ambulatorio con seguimiento estrecho",
-      D: "El CURB-65 no es aplicable en pacientes mayores de 70 años",
-      E: "CURB-65 de 0 puntos; no requiere hospitalización",
+      A: "3 puntos; hospitalización en sala general",
+      B: "5 puntos; hospitalización y valorar ingreso a cuidados intensivos",
+      C: "4 puntos; hospitalización en sala general",
+      D: "2 puntos; hospitalización corta u observación",
+      E: "5 puntos; manejo ambulatorio con control en 48 horas",
     },
     respuestaCorrecta: "B",
-    explicacion:
-      "El CURB-65 asigna un punto por cada uno de: Confusión, Urea elevada, frecuencia Respiratoria ≥30/min, presión arterial Baja (sistólica <90 o diastólica ≤60 mmHg), y edad ≥65 años. Este paciente cumple los 5 criterios (confusión, urea elevada, FR 32, PA 88/58, edad 74), pero considerando que el enunciado especifica 4 de los 5 (confusión + urea + FR + PA, más el criterio de edad que también cumple), el puntaje es de 4-5 puntos, que en cualquier caso corresponde a riesgo alto de mortalidad y orienta a considerar manejo en una unidad de cuidados intensivos u hospitalización con vigilancia estrecha.",
+    explicacion: "El CURB-65 da 1 punto por cada criterio: confusión, urea mayor de 7 mmol/L (BUN >19 mg/dL), frecuencia respiratoria de 30 o más, presión sistólica menor de 90 o diastólica de 60 o menos, y edad de 65 años o más. Este paciente cumple los cinco. Con 4-5 puntos la mortalidad a 30 días es muy alta y hay que valorar cuidados intensivos. La hipotensión con confusión obliga además a buscar y tratar sepsis.",
     justificacionDistractores: {
-      A: "Un puntaje de 1 correspondería a riesgo bajo compatible con manejo ambulatorio; este paciente cumple múltiples criterios de gravedad (confusión, hipotensión, taquipnea, urea elevada, edad), muy por encima de ese puntaje.",
-      C: "Un puntaje de 2 sugeriría hospitalización de manejo general, pero este paciente cumple más criterios que ese nivel, indicando mayor gravedad.",
-      D: "El CURB-65 incluye la edad ≥65 años como uno de sus cinco criterios y es aplicable y validado específicamente en población de edad avanzada, siendo una herramienta de uso habitual en ese grupo etario.",
-      E: "Un puntaje de 0 implicaría ausencia de todos los criterios de gravedad, lo opuesto a la presentación clínica descrita en el caso.",
+      A: "Cumple los cinco criterios: confusión, urea, frecuencia respiratoria, presión arterial y edad.",
+      C: "Falta contar la edad: 74 años suma 1 punto.",
+      D: "Cumple los cinco criterios.",
+      E: "Con 5 puntos la mortalidad a 30 días es alta y el manejo ambulatorio no es seguro.",
     },
     pearls: [
       "CURB-65 ≥3 se asocia a mortalidad significativamente elevada y generalmente amerita hospitalización; puntajes de 4-5 deben hacer considerar manejo en cuidados intensivos.",
     ],
     referencias: [
-      { guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline", anio: 2019, organizacion: "ATS/IDSA" },
+      {
+        guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline",
+        anio: 2019,
+        organizacion: "ATS/IDSA",
+      },
     ],
   },
   {
@@ -142,29 +159,32 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Neumonía adquirida en la comunidad",
     nivel: "Intermedio",
     tipo: "Farmacología",
-    enunciado:
-      "Paciente ambulatorio, previamente sano, sin comorbilidades significativas, con diagnóstico de neumonía adquirida en la comunidad no complicada. ¿Cuál es la opción antibiótica empírica de primera línea recomendada para manejo ambulatorio en este perfil?",
+    enunciado: "Paciente ambulatorio, previamente sano, sin comorbilidades significativas, con diagnóstico de neumonía adquirida en la comunidad no complicada. ¿Cuál es la opción antibiótica empírica de primera línea recomendada para manejo ambulatorio en este perfil?",
     opciones: {
-      A: "Amoxicilina en dosis alta, o un macrólido (dependiendo de las tasas locales de resistencia neumocócica a macrólidos)",
+      A: "Amoxicilina en dosis alta (1 g cada 8 horas)",
       B: "Vancomicina intravenosa como monoterapia empírica",
       C: "Un carbapenem de amplio espectro de forma empírica",
       D: "Ningún antibiótico hasta obtener resultados de cultivo de esputo",
-      E: "Ciprofloxacino como primera línea universal en todos los pacientes ambulatorios",
+      E: "Azitromicina, sin importar la resistencia local del neumococo",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "En pacientes ambulatorios previamente sanos sin comorbilidades ni factores de riesgo para patógenos resistentes, la guía ATS/IDSA recomienda amoxicilina en dosis alta como primera línea, o un macrólido (azitromicina/claritromicina) en zonas con baja tasa de resistencia neumocócica a macrólidos, o doxiciclina como alternativa.",
+    explicacion: "En pacientes ambulatorios previamente sanos sin comorbilidades ni factores de riesgo para patógenos resistentes, la guía ATS/IDSA recomienda amoxicilina en dosis alta como primera línea, o un macrólido (azitromicina/claritromicina) en zonas con baja tasa de resistencia neumocócica a macrólidos, o doxiciclina como alternativa.",
     justificacionDistractores: {
       B: "La vancomicina cubre principalmente grampositivos resistentes (SARM) y no es apropiada como monoterapia empírica de primera línea en un paciente ambulatorio sin factores de riesgo para patógenos resistentes.",
       C: "Los carbapenémicos de amplio espectro se reservan para infecciones más graves o con factores de riesgo específicos para patógenos multirresistentes, no para NAC ambulatoria no complicada en un paciente sano.",
       D: "Diferir el inicio de antibióticos hasta cultivo retrasa el tratamiento de una infección potencialmente progresiva; el tratamiento empírico se inicia sin esperar resultados microbiológicos en la mayoría de los casos de NAC.",
-      E: "Las fluoroquinolonas respiratorias (como levofloxacino) son una alternativa reconocida pero no la primera línea universal preferida en pacientes ambulatorios sin comorbilidades, dado su perfil de efectos adversos y la preocupación por resistencia; se reservan para alergias a betalactámicos o comorbilidades específicas.",
+      E: "Un macrólido solo se usa en monoterapia si la resistencia local del neumococo es menor de 25%.",
     },
     pearls: [
       "La elección del antibiótico empírico en NAC depende del sitio de manejo (ambulatorio vs. hospitalizado), presencia de comorbilidades, y factores de riesgo para patógenos resistentes (SARM, Pseudomonas) — no es una elección única para todos los pacientes.",
+      "Duración: 5 días como regla, siempre con estabilidad clínica. La actualización ATS 2025 acepta entre 3 y 5 días en pacientes ambulatorios u hospitalizados no graves que alcanzan estabilidad.",
     ],
     referencias: [
-      { guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline", anio: 2019, organizacion: "ATS/IDSA" },
+      {
+        guia: "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: An Official ATS/IDSA Clinical Practice Guideline",
+        anio: 2019,
+        organizacion: "ATS/IDSA",
+      },
     ],
   },
   {
@@ -173,29 +193,31 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Derrame pleural",
     nivel: "Intermedio",
     tipo: "Interpretación",
-    enunciado:
-      "Paciente con derrame pleural. Líquido pleural: proteína pleural/proteína sérica de 0.6, LDH pleural/LDH sérica de 0.7, LDH pleural mayor a dos tercios del límite superior normal de LDH sérica. ¿Cómo se clasifica este derrame según los criterios de Light?",
+    enunciado: "Paciente con derrame pleural. Relación de proteínas pleural/sérica de 0.4, relación de LDH pleural/sérica de 0.7 y LDH pleural mayor de dos tercios del límite superior normal sérico. No toma diuréticos. ¿Cómo se clasifica según los criterios de Light?",
     opciones: {
-      A: "Trasudado, ya que ninguno de los criterios está claramente elevado",
-      B: "Exudado, dado que cumple al menos uno de los tres criterios de Light",
-      C: "No puede clasificarse sin conocer la celularidad del líquido pleural",
-      D: "Trasudado, porque la relación de proteínas es menor a 0.5",
-      E: "Los criterios de Light ya no se utilizan en la práctica clínica actual",
+      A: "Trasudado, porque la relación de proteínas es menor de 0.5",
+      B: "Exudado",
+      C: "Indeterminado hasta conocer la celularidad y el pH",
+      D: "Trasudado, porque hacen falta los tres criterios para llamarlo exudado",
+      E: "Seudoexudado, que debe tratarse como insuficiencia cardiaca",
     },
     respuestaCorrecta: "B",
-    explicacion:
-      "Los criterios de Light clasifican un derrame como exudado si cumple al menos uno de los siguientes: relación proteína pleural/sérica >0.5, relación LDH pleural/sérica >0.6, o LDH pleural mayor a dos tercios del límite superior normal de LDH sérica. Este paciente cumple los tres criterios (0.6, 0.7, y LDH pleural elevada), por lo que se clasifica claramente como exudado, orientando la búsqueda hacia causas locales (infección, malignidad, inflamación) en lugar de causas sistémicas típicas de trasudado (insuficiencia cardiaca, cirrosis, síndrome nefrótico).",
+    explicacion: "Los criterios de Light clasifican un derrame como exudado si cumple al menos uno de los siguientes: relación proteína pleural/sérica >0.5, relación LDH pleural/sérica >0.6, o LDH pleural mayor a dos tercios del límite superior normal de LDH sérica. Este paciente cumple dos de los tres (los de LDH), por lo que es un exudado aunque la relación de proteínas sea menor de 0.5, orientando la búsqueda hacia causas locales (infección, malignidad, inflamación) en lugar de causas sistémicas típicas de trasudado (insuficiencia cardiaca, cirrosis, síndrome nefrótico).",
     justificacionDistractores: {
-      A: "Los tres valores reportados superan los umbrales de corte de los criterios de Light para exudado; no es correcto afirmar que ninguno está elevado.",
-      C: "Los criterios de Light se basan en proteínas y LDH del líquido pleural comparados con los séricos; no requieren conocer la celularidad para la clasificación inicial en trasudado vs. exudado.",
-      D: "La relación de proteínas reportada es 0.6, que supera el umbral de 0.5 para exudado, no por debajo de él como se afirma en esta opción.",
-      E: "Los criterios de Light siguen siendo el estándar clínico ampliamente utilizado para la clasificación inicial de derrames pleurales, pese a sus limitaciones conocidas (por ejemplo, en pacientes con diuréticos).",
+      A: "Basta un criterio positivo, y aquí la LDH cumple dos.",
+      C: "La celularidad y el pH orientan la causa, no la clasificación.",
+      D: "Se necesita solo uno de los tres.",
+      E: "El seudoexudado aparece en trasudados tratados con diuréticos. Este paciente no los toma.",
     },
     pearls: [
       "En pacientes que reciben diuréticos, los criterios de Light pueden clasificar erróneamente un trasudado (por ejemplo, por insuficiencia cardiaca) como exudado; en ese contexto, el gradiente de albúmina sérica-pleural (>1.2 g/dL sugiere trasudado) es una herramienta complementaria útil.",
     ],
     referencias: [
-      { guia: "Management of Pleural Infection in Adults: British Thoracic Society Pleural Disease Guideline", anio: 2023, organizacion: "British Thoracic Society" },
+      {
+        guia: "British Thoracic Society Guideline for Pleural Disease",
+        organizacion: "BTS",
+        anio: 2023,
+      },
     ],
   },
   {
@@ -204,18 +226,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Nódulo pulmonar solitario",
     nivel: "Avanzado",
     tipo: "Diagnóstico",
-    enunciado:
-      "Hallazgo incidental en tomografía de tórax: nódulo pulmonar sólido, único, de 7 mm, en paciente de 55 años sin antecedente de tabaquismo ni otros factores de riesgo para cáncer pulmonar. ¿Cuál es la conducta más apropiada según los criterios de seguimiento de nódulos pulmonares incidentales?",
+    enunciado: "Hallazgo incidental en tomografía de tórax: nódulo pulmonar sólido, único, de 7 mm, en paciente de 55 años sin antecedente de tabaquismo ni otros factores de riesgo para cáncer pulmonar. ¿Cuál es la conducta más apropiada según los criterios de seguimiento de nódulos pulmonares incidentales?",
     opciones: {
       A: "Biopsia inmediata del nódulo, independientemente del tamaño y del perfil de riesgo",
-      B: "Seguimiento con tomografía de tórax de baja dosis según el algoritmo de riesgo (por ejemplo, a los 6-12 meses en bajo riesgo), dado el tamaño pequeño y el bajo riesgo del paciente",
+      B: "Tomografía de baja dosis a los 6-12 meses",
       C: "PET-CT inmediato como primer estudio en todo nódulo, sin importar el tamaño",
       D: "No requiere ningún seguimiento por tratarse de un hallazgo incidental",
       E: "Lobectomía quirúrgica directa sin biopsia ni seguimiento previo",
     },
     respuestaCorrecta: "B",
-    explicacion:
-      "Para nódulos pulmonares sólidos pequeños (en este rango de tamaño) en pacientes de bajo riesgo (sin tabaquismo significativo ni otros factores de riesgo), los algoritmos de seguimiento (como los de la Fleischner Society) recomiendan vigilancia con tomografía de baja dosis en un intervalo apropiado (habitualmente alrededor de 6-12 meses, pudiendo incluso considerarse opcional en nódulos muy pequeños de muy bajo riesgo) en lugar de biopsia o cirugía inmediata, dado el bajo riesgo de malignidad en este perfil.",
+    explicacion: "Para nódulos pulmonares sólidos pequeños (en este rango de tamaño) en pacientes de bajo riesgo (sin tabaquismo significativo ni otros factores de riesgo), los algoritmos de seguimiento (como los de la Fleischner Society) recomiendan vigilancia con tomografía de baja dosis en un intervalo apropiado (6-12 meses para nódulos sólidos de 6 a 8 mm; por debajo de 6 mm y con bajo riesgo no hace falta seguimiento) en lugar de biopsia o cirugía inmediata, dado el bajo riesgo de malignidad en este perfil.",
     justificacionDistractores: {
       A: "La biopsia inmediata expone a procedimientos invasivos innecesarios en un nódulo pequeño de bajo riesgo, donde la probabilidad de malignidad es baja; el algoritmo prioriza vigilancia por imagen primero.",
       C: "El PET-CT tiene mayor utilidad en nódulos de mayor tamaño (generalmente ≥8-10 mm) donde puede ayudar a caracterizar el riesgo de malignidad; no es el estudio inicial de elección para un nódulo de 7 mm de bajo riesgo.",
@@ -224,9 +244,14 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "El manejo de nódulos pulmonares incidentales depende de tres variables clave: tamaño del nódulo, características (sólido vs. en vidrio esmerilado vs. subsólido), y perfil de riesgo del paciente (tabaquismo, edad, antecedentes).",
+      "Fleischner 2017, nódulo sólido único: <6 mm, sin control si el riesgo es bajo; 6-8 mm, tomografía a los 6-12 meses; >8 mm, valorar tomografía a los 3 meses, PET/CT o biopsia. No se aplica en menores de 35 años, cáncer conocido ni inmunosupresión.",
     ],
     referencias: [
-      { guia: "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images", anio: 2017, organizacion: "Fleischner Society" },
+      {
+        guia: "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images",
+        anio: 2017,
+        organizacion: "Fleischner Society",
+      },
     ],
   },
   {
@@ -235,18 +260,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Neumotórax espontáneo",
     nivel: "Intermedio",
     tipo: "Urgencias",
-    enunciado:
-      "Paciente joven, alto y delgado, sin antecedente de enfermedad pulmonar conocida, presenta dolor torácico agudo y disnea. La radiografía de tórax confirma un neumotórax espontáneo primario de gran tamaño, con el paciente hemodinámicamente estable. ¿Cuál es el manejo apropiado?",
+    enunciado: "Paciente joven, alto y delgado, sin antecedente de enfermedad pulmonar conocida, presenta dolor torácico agudo y disnea. La radiografía de tórax confirma un neumotórax espontáneo primario de gran tamaño, con el paciente hemodinámicamente estable. ¿Cuál es el manejo apropiado?",
     opciones: {
-      A: "Drenaje del neumotórax (mediante aspiración simple o colocación de tubo de tórax, según el tamaño y la disponibilidad), dado que un neumotórax de gran tamaño generalmente requiere intervención activa en lugar de manejo puramente expectante",
+      A: "Drenaje, por aspiración con aguja o tubo de pequeño calibre",
       B: "Observación domiciliaria sin ninguna intervención, independientemente del tamaño del neumotórax",
       C: "Toracotomía de urgencia como primera línea, sin considerar medidas menos invasivas",
       D: "El neumotórax espontáneo primario nunca requiere ninguna intervención, resolviéndose siempre de forma espontánea sin importar el tamaño",
       E: "Ventilación mecánica invasiva inmediata como tratamiento principal del neumotórax",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "Un neumotórax espontáneo primario de gran tamaño, incluso en un paciente hemodinámicamente estable, generalmente requiere intervención activa para el drenaje del aire pleural, ya sea mediante aspiración simple con aguja/catéter o colocación de un tubo de tórax, dependiendo del tamaño específico y los protocolos locales, en lugar de manejo puramente expectante que sería apropiado solo para neumotórax pequeños.",
+    explicacion: "Un neumotórax espontáneo primario de gran tamaño, incluso en un paciente hemodinámicamente estable, generalmente requiere intervención activa para el drenaje del aire pleural, ya sea mediante aspiración simple con aguja/catéter o colocación de un tubo de tórax, dependiendo del tamaño específico y los protocolos locales, cuando el paciente tiene síntomas, como en este caso.",
     justificacionDistractores: {
       B: "La observación sin ninguna intervención es apropiada principalmente para neumotórax pequeños y con síntomas mínimos; un neumotórax de gran tamaño generalmente requiere drenaje activo, no solo observación domiciliaria.",
       C: "La toracotomía de urgencia no es la primera línea para un neumotórax espontáneo primario no complicado; se prefieren medidas menos invasivas (aspiración o tubo de tórax) como manejo inicial, reservando la cirugía para casos recurrentes o complicados.",
@@ -255,9 +278,14 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "El neumotórax espontáneo primario es característicamente más frecuente en hombres jóvenes, altos y delgados, asociado a la ruptura de bullas subpleurales apicales (blebs), sin enfermedad pulmonar subyacente evidente.",
+      "La BTS 2023 decide por síntomas más que por tamaño: un neumotórax primario con pocos síntomas puede observarse sin drenaje aunque sea grande. Otra opción es un dispositivo ambulatorio con válvula de Heimlich.",
     ],
     referencias: [
-      { guia: "British Thoracic Society Guideline for Pleural Disease", anio: 2023, organizacion: "British Thoracic Society" },
+      {
+        guia: "British Thoracic Society Guideline for Pleural Disease",
+        anio: 2023,
+        organizacion: "British Thoracic Society",
+      },
     ],
   },
   {
@@ -266,18 +294,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Hipertensión pulmonar",
     nivel: "Avanzado",
     tipo: "Diagnóstico",
-    enunciado:
-      "Paciente con disnea de esfuerzo progresiva, sin patología pulmonar ni cardiaca izquierda evidente, en quien se sospecha hipertensión pulmonar. El ecocardiograma sugiere presión sistólica de arteria pulmonar elevada. ¿Cuál es el estudio de referencia para confirmar el diagnóstico de hipertensión arterial pulmonar y establecer la severidad hemodinámica?",
+    enunciado: "Paciente con disnea de esfuerzo progresiva, sin patología pulmonar ni cardiaca izquierda evidente, en quien se sospecha hipertensión pulmonar. El ecocardiograma sugiere presión sistólica de arteria pulmonar elevada. ¿Cuál es el estudio de referencia para confirmar el diagnóstico de hipertensión arterial pulmonar y establecer la severidad hemodinámica?",
     opciones: {
-      A: "Cateterismo cardiaco derecho, que permite medir directamente la presión arterial pulmonar media, la presión de enclavamiento pulmonar (para diferenciar causas precapilares de poscapilares), y el gasto cardiaco, siendo el estudio de referencia para la confirmación diagnóstica",
+      A: "Cateterismo cardiaco derecho",
       B: "El ecocardiograma por sí solo es suficiente para confirmar definitivamente el diagnóstico y la severidad hemodinámica, sin necesidad de cateterismo",
       C: "La radiografía de tórax es el estudio de referencia para diagnosticar hipertensión pulmonar",
       D: "No existe ningún estudio confirmatorio más allá de la sospecha clínica para el diagnóstico de hipertensión pulmonar",
       E: "La espirometría es el estudio definitivo para establecer el diagnóstico de hipertensión arterial pulmonar",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "El cateterismo cardiaco derecho es el estudio de referencia (gold standard) para confirmar el diagnóstico de hipertensión pulmonar, ya que permite la medición directa de la presión arterial pulmonar media, la presión de enclavamiento pulmonar (fundamental para diferenciar la hipertensión pulmonar precapilar, como la hipertensión arterial pulmonar, de la poscapilar asociada a enfermedad cardiaca izquierda), y el gasto cardiaco, estableciendo así tanto el diagnóstico definitivo como la severidad hemodinámica.",
+    explicacion: "El cateterismo cardiaco derecho es el estudio de referencia (gold standard) para confirmar el diagnóstico de hipertensión pulmonar, ya que permite la medición directa de la presión arterial pulmonar media, la presión de enclavamiento pulmonar (fundamental para diferenciar la hipertensión pulmonar precapilar, como la hipertensión arterial pulmonar, de la poscapilar asociada a enfermedad cardiaca izquierda), y el gasto cardiaco, estableciendo así tanto el diagnóstico definitivo como la severidad hemodinámica.",
     justificacionDistractores: {
       B: "El ecocardiograma es una herramienta de tamizaje útil y no invasiva, pero no reemplaza al cateterismo cardiaco derecho para la confirmación diagnóstica definitiva ni para obtener las mediciones hemodinámicas precisas necesarias para clasificar la severidad y guiar el tratamiento.",
       C: "La radiografía de tórax puede mostrar hallazgos sugestivos (como dilatación de arterias pulmonares) pero no es el estudio de referencia para el diagnóstico definitivo ni para la cuantificación hemodinámica de la hipertensión pulmonar.",
@@ -286,9 +312,14 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "La presión de enclavamiento pulmonar medida durante el cateterismo es clave para clasificar la hipertensión pulmonar: una presión de enclavamiento normal (≤15 mmHg) sugiere causa precapilar (como hipertensión arterial pulmonar idiopática), mientras que una presión elevada sugiere causa poscapilar (asociada a enfermedad cardiaca izquierda).",
+      "Definición vigente (ESC/ERS 2022): presión arterial pulmonar media mayor de 20 mmHg. Es precapilar si el enclavamiento es ≤15 mmHg y la resistencia vascular pulmonar es mayor de 2 unidades Wood.",
     ],
     referencias: [
-      { guia: "2022 ESC/ERS Guidelines for the Diagnosis and Treatment of Pulmonary Hypertension", anio: 2022, organizacion: "ESC/ERS" },
+      {
+        guia: "2022 ESC/ERS Guidelines for the Diagnosis and Treatment of Pulmonary Hypertension",
+        anio: 2022,
+        organizacion: "ESC/ERS",
+      },
     ],
   },
   {
@@ -297,18 +328,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Fibrosis pulmonar idiopática",
     nivel: "Avanzado",
     tipo: "Diagnóstico",
-    enunciado:
-      "Paciente de 68 años, exfumador, presenta disnea progresiva y tos seca crónica. La auscultación revela crepitantes finos tipo 'velcro' en las bases pulmonares, y la tomografía de alta resolución muestra un patrón de panalización con predominio basal y subpleural, sin otra causa identificable. ¿Cuál es el diagnóstico más probable y el hallazgo tomográfico característico que apoya este diagnóstico?",
+    enunciado: "Paciente de 68 años, exfumador, presenta disnea progresiva y tos seca crónica. La auscultación revela crepitantes finos tipo 'velcro' en las bases pulmonares, y la tomografía de alta resolución muestra un patrón de panalización con predominio basal y subpleural, sin otra causa identificable. ¿Cuál es el diagnóstico más probable y el hallazgo tomográfico característico que apoya este diagnóstico?",
     opciones: {
-      A: "Fibrosis pulmonar idiopática; el patrón de neumonía intersticial usual (NIU) en la tomografía de alta resolución —panalización de predominio basal y subpleural, con posibles bronquiectasias por tracción, sin hallazgos atípicos como vidrio esmerilado extenso— apoya fuertemente este diagnóstico",
+      A: "Fibrosis pulmonar idiopática; panalización basal y subpleural (patrón de neumonía intersticial usual)",
       B: "Neumonía adquirida en la comunidad, dado que la tos y la disnea son suficientes para ese diagnóstico sin considerar el patrón radiológico específico",
       C: "El patrón de panalización en tomografía no tiene ninguna relevancia diagnóstica en la evaluación de enfermedad pulmonar intersticial",
       D: "La fibrosis pulmonar idiopática es más común en pacientes jóvenes sin antecedente de tabaquismo",
       E: "El diagnóstico de fibrosis pulmonar idiopática requiere obligatoriamente biopsia pulmonar quirúrgica en todos los casos, independientemente de los hallazgos tomográficos",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "El cuadro clínico (disnea progresiva, tos seca crónica, crepitantes tipo velcro en bases) junto con el patrón tomográfico característico de neumonía intersticial usual (NIU) —panalización de predominio basal y subpleural, con posibles bronquiectasias por tracción, sin hallazgos atípicos que sugieran otra causa— es altamente sugestivo de fibrosis pulmonar idiopática, especialmente en un paciente de edad avanzada con antecedente de tabaquismo (un factor de riesgo reconocido) y sin otra causa identificable de enfermedad pulmonar intersticial.",
+    explicacion: "El cuadro clínico (disnea progresiva, tos seca crónica, crepitantes tipo velcro en bases) junto con el patrón tomográfico característico de neumonía intersticial usual (NIU) —panalización de predominio basal y subpleural, con posibles bronquiectasias por tracción, sin hallazgos atípicos que sugieran otra causa— es altamente sugestivo de fibrosis pulmonar idiopática, especialmente en un paciente de edad avanzada con antecedente de tabaquismo (un factor de riesgo reconocido) y sin otra causa identificable de enfermedad pulmonar intersticial.",
     justificacionDistractores: {
       B: "El cuadro clínico crónico y progresivo, junto con el patrón tomográfico característico descrito, no es compatible con una neumonía adquirida en la comunidad (que sería un proceso agudo); la evaluación radiológica específica es fundamental para el diagnóstico diferencial.",
       C: "El patrón de panalización en tomografía de alta resolución es precisamente uno de los hallazgos más importantes y específicos para apoyar el diagnóstico de neumonía intersticial usual/fibrosis pulmonar idiopática, con relevancia diagnóstica central.",
@@ -317,9 +346,14 @@ const PREGUNTAS_NEUMOLOGIA = [
     },
     pearls: [
       "La evaluación multidisciplinaria (neumólogo, radiólogo, y patólogo cuando hay biopsia disponible) es el estándar recomendado para el diagnóstico definitivo de fibrosis pulmonar idiopática, dada la complejidad de diferenciarla de otras neumonías intersticiales.",
+      "Nintedanib o pirfenidona frenan la caída de la capacidad vital. Nerandomilast se aprobó en Estados Unidos en 2025. La combinación de prednisona, azatioprina y N-acetilcisteína está contraindicada porque aumentó la mortalidad (PANTHER).",
     ],
     referencias: [
-      { guia: "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: An Official ATS/ERS/JRS/ALAT Clinical Practice Guideline", anio: 2022, organizacion: "ATS/ERS/JRS/ALAT" },
+      {
+        guia: "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: An Official ATS/ERS/JRS/ALAT Clinical Practice Guideline",
+        anio: 2022,
+        organizacion: "ATS/ERS/JRS/ALAT",
+      },
     ],
   },
   {
@@ -328,18 +362,16 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Apnea obstructiva del sueño",
     nivel: "Básico",
     tipo: "Diagnóstico",
-    enunciado:
-      "Paciente con obesidad presenta ronquido intenso, pausas respiratorias observadas por su pareja durante el sueño, y somnolencia diurna excesiva. ¿Cuál es el estudio de referencia para confirmar el diagnóstico de apnea obstructiva del sueño, y qué mide el índice utilizado para clasificar la severidad?",
+    enunciado: "Paciente con obesidad presenta ronquido intenso, pausas respiratorias observadas por su pareja durante el sueño, y somnolencia diurna excesiva. ¿Cuál es el estudio de referencia para confirmar el diagnóstico de apnea obstructiva del sueño, y qué mide el índice utilizado para clasificar la severidad?",
     opciones: {
-      A: "Polisomnografía (estudio de sueño), que permite calcular el índice de apnea-hipopnea (IAH), el número de eventos de apnea o hipopnea por hora de sueño, utilizado para clasificar la severidad de la apnea obstructiva del sueño en leve, moderada o severa",
+      A: "Polisomnografía; eventos de apnea e hipopnea por hora de sueño (IAH)",
       B: "La sola presencia de ronquido, sin ningún estudio adicional, es suficiente para confirmar definitivamente el diagnóstico de apnea obstructiva del sueño",
       C: "La radiografía de tórax es el estudio de referencia para diagnosticar apnea obstructiva del sueño",
       D: "El diagnóstico de apnea obstructiva del sueño no requiere ningún estudio objetivo y se basa exclusivamente en la impresión subjetiva del paciente",
       E: "La espirometría es el estudio confirmatorio principal para el diagnóstico de apnea obstructiva del sueño",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "La polisomnografía (ya sea en laboratorio de sueño o, en casos seleccionados, mediante estudios domiciliarios simplificados) es el estudio de referencia para confirmar el diagnóstico de apnea obstructiva del sueño. Permite calcular el índice de apnea-hipopnea (IAH), que cuantifica el número de eventos respiratorios anormales por hora de sueño, utilizado para clasificar la severidad: leve (5-15 eventos/hora), moderada (15-30), y severa (más de 30).",
+    explicacion: "La polisomnografía (ya sea en laboratorio de sueño o, en casos seleccionados, mediante estudios domiciliarios simplificados) es el estudio de referencia para confirmar el diagnóstico de apnea obstructiva del sueño. Permite calcular el índice de apnea-hipopnea (IAH), que cuantifica el número de eventos respiratorios anormales por hora de sueño, utilizado para clasificar la severidad: leve (5-15 eventos/hora), moderada (15-30), y severa (más de 30).",
     justificacionDistractores: {
       B: "Aunque el ronquido y las pausas respiratorias observadas son síntomas sugestivos importantes, el diagnóstico definitivo y la cuantificación de la severidad requieren confirmación objetiva mediante polisomnografía, no se establece solo con la presencia de ronquido.",
       C: "La radiografía de tórax no tiene un rol en el diagnóstico de apnea obstructiva del sueño, que es un trastorno de la vía aérea superior durante el sueño, evaluado mediante estudios específicos del sueño.",
@@ -350,7 +382,11 @@ const PREGUNTAS_NEUMOLOGIA = [
       "El cuestionario STOP-BANG es una herramienta de tamizaje clínico ampliamente utilizada para estimar el riesgo de apnea obstructiva del sueño antes de proceder con estudios confirmatorios más formales como la polisomnografía.",
     ],
     referencias: [
-      { guia: "Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea: An American Academy of Sleep Medicine Clinical Practice Guideline", anio: 2017, organizacion: "American Academy of Sleep Medicine" },
+      {
+        guia: "Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea: An American Academy of Sleep Medicine Clinical Practice Guideline",
+        anio: 2017,
+        organizacion: "American Academy of Sleep Medicine",
+      },
     ],
   },
   {
@@ -359,29 +395,32 @@ const PREGUNTAS_NEUMOLOGIA = [
     tema: "Estado asmático",
     nivel: "Avanzado",
     tipo: "Urgencias",
-    enunciado:
-      "Paciente con asma conocida presenta exacerbación severa: dificultad para hablar en oraciones completas, uso de músculos accesorios, frecuencia respiratoria elevada, y saturación de oxígeno de 89%. ¿Cuál es el manejo inicial de esta exacerbación asmática severa?",
+    enunciado: "Paciente con asma conocida presenta exacerbación severa: dificultad para hablar en oraciones completas, uso de músculos accesorios, frecuencia respiratoria elevada, y saturación de oxígeno de 89%. ¿Cuál es el manejo inicial de esta exacerbación asmática severa?",
     opciones: {
-      A: "Broncodilatador beta-agonista de acción corta en dosis repetidas o continuas (nebulizado), oxígeno suplementario para mantener saturación adecuada, y corticoide sistémico temprano, con evaluación estrecha de la respuesta y consideración de bromuro de ipratropio como adyuvante en exacerbaciones severas",
-      B: "Solo observación clínica sin ningún tratamiento farmacológico activo, dado que las exacerbaciones asmáticas siempre se resuelven espontáneamente",
-      C: "Antibióticos de amplio espectro como tratamiento principal e inmediato de la exacerbación asmática severa",
-      D: "Los corticoides sistémicos están contraindicados en la exacerbación aguda de asma",
-      E: "La intubación inmediata es siempre necesaria en toda exacerbación asmática severa, independientemente de la respuesta al tratamiento inicial",
+      A: "Salbutamol repetido con ipratropio, oxígeno y corticoide sistémico en la primera hora",
+      B: "Salbutamol a demanda y corticoide inhalado en dosis alta",
+      C: "Aminofilina IV y oxígeno",
+      D: "Ventilación no invasiva como primera medida",
+      E: "Salbutamol, oxígeno y amoxicilina-clavulánico",
     },
     respuestaCorrecta: "A",
-    explicacion:
-      "El manejo inicial de una exacerbación asmática severa incluye broncodilatador beta-agonista de acción corta en dosis repetidas o nebulización continua, oxígeno suplementario para corregir la hipoxemia, y corticoide sistémico iniciado tempranamente (dado que su efecto antiinflamatorio, aunque no inmediato, es fundamental para revertir el proceso subyacente y prevenir recaídas), con adición de bromuro de ipratropio como broncodilatador adyuvante en exacerbaciones severas, evaluando la respuesta clínica de forma estrecha para decidir sobre escalamiento del tratamiento.",
+    explicacion: "El manejo inicial de una exacerbación asmática severa incluye broncodilatador beta-agonista de acción corta en dosis repetidas o nebulización continua, oxígeno suplementario para corregir la hipoxemia, y corticoide sistémico iniciado tempranamente (dado que su efecto antiinflamatorio, aunque no inmediato, es fundamental para revertir el proceso subyacente y prevenir recaídas), con adición de bromuro de ipratropio como broncodilatador adyuvante en exacerbaciones severas, evaluando la respuesta clínica de forma estrecha para decidir sobre escalamiento del tratamiento.",
     justificacionDistractores: {
-      B: "Una exacerbación severa con los signos descritos (dificultad para hablar, hipoxemia, uso de músculos accesorios) requiere tratamiento activo inmediato; no observar sin tratamiento expone al paciente a riesgo de deterioro hacia insuficiencia respiratoria.",
-      C: "Los antibióticos no son el tratamiento principal de una exacerbación asmática, que típicamente es de origen inflamatorio/broncoespástico (frecuentemente desencadenada por virus o alérgenos), no bacteriano; se reservan para cuando hay evidencia específica de infección bacteriana concomitante.",
-      D: "Los corticoides sistémicos son un pilar fundamental del tratamiento de la exacerbación asmática, no están contraindicados; su inicio temprano es clave para revertir la inflamación subyacente y reducir el riesgo de recaída.",
-      E: "La intubación no es siempre necesaria en toda exacerbación severa; se reserva para los casos que no responden al tratamiento médico intensivo o que muestran signos de fatiga respiratoria inminente/insuficiencia respiratoria franca, evaluándose caso por caso según la evolución clínica.",
+      B: "En una crisis grave el corticoide debe ser sistémico y el broncodilatador, repetido.",
+      C: "Tiene más efectos adversos y no supera a los beta-agonistas.",
+      D: "La evidencia en asma es débil y no debe retrasar el tratamiento farmacológico.",
+      E: "El antibiótico no se da de rutina: la mayoría de las crisis son virales o alérgicas.",
     },
     pearls: [
       "Un tórax silente (ausencia de sibilancias audibles) en un paciente con exacerbación asmática severa NO es un signo tranquilizador; puede indicar obstrucción tan severa que no hay suficiente flujo de aire para generar sibilancias, siendo un signo de alarma de insuficiencia respiratoria inminente.",
+      "Meta de saturación: 93-95% en adultos. Si no responde en la primera hora, sulfato de magnesio 2 g IV en 20 minutos. Una PaCO2 normal en una crisis grave indica agotamiento.",
     ],
     referencias: [
-      { guia: "Global Strategy for Asthma Management and Prevention (GINA)", anio: 2026, organizacion: "GINA" },
+      {
+        guia: "Global Strategy for Asthma Management and Prevention (GINA)",
+        anio: 2026,
+        organizacion: "GINA",
+      },
     ],
   },
 ];

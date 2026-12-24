@@ -19,6 +19,10 @@ const MedIntBackupControls = (function () {
     const archivo = evento.target.files[0];
     if (!archivo) return;
 
+    if (!confirm("El progreso del archivo reemplazará al de este navegador. ¿Continuar?")) {
+      evento.target.value = "";
+      return;
+    }
     const lector = new FileReader();
     lector.onload = () => {
       const resultado = MedIntStorage.importBackup(lector.result);
