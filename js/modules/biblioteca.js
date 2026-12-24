@@ -230,9 +230,9 @@ const MedIntBiblioteca = (function () {
     {
       titulo: "Potasio en la cetoacidosis (consenso 2024)",
       filas: [
-        ["<3.5 mEq/L", "Reponer 10-20 mEq/h y retrasar la insulina"],
-        ["3.5-5.0 mEq/L", "Insulina y 10-20 mEq de potasio por litro de líquido"],
-        [">5.0 mEq/L", "Insulina sin potasio; medir cada 2 horas"],
+        ["<3.5 mEq/L", "Reponer a 10 mEq/h y retrasar la insulina"],
+        ["3.5-5.0 mEq/L", "Insulina y potasio en los líquidos, por lo común 20-30 mEq por litro; meta 4-5"],
+        [">5.0 mEq/L", "Insulina sin potasio; medir a las 2 horas y luego cada 4"],
       ],
     },
     {
@@ -387,10 +387,10 @@ const MedIntBiblioteca = (function () {
       titulo: "Hiperpotasemia con cambios en el ECG",
       pasos: [
         "Gluconato de calcio al 10%, 30 mL IV en 10 minutos; repetir si persisten los cambios",
-        "Insulina regular 10 UI IV con 25 g de glucosa, y vigilar la glucemia 6 horas",
-        "Salbutamol nebulizado 10-20 mg",
+        "Insulina regular 10 UI IV con 25 g de glucosa; si la glucemia previa es <126 mg/dL, seguir con glucosa al 10% a 50 mL/h por 5 horas. Vigilar la glucemia 6 horas",
+        "Salbutamol nebulizado 10-20 mg, junto con la insulina y nunca solo",
         "Bicarbonato solo si hay acidosis metabólica grave",
-        "Eliminar: diurético si orina, resina o quelante nuevo, y diálisis si no cede o hay anuria",
+        "Eliminar: diurético si orina, quelante nuevo (ciclosilicato de sodio y circonio o patirómero), y diálisis si no cede o hay anuria",
       ],
     },
   ];
@@ -424,6 +424,9 @@ const MedIntBiblioteca = (function () {
     ["Trauma", "ABCDE", "xABCDE: primero la hemorragia exanguinante", "ATLS 11, 2025", "URG-0006"],
     ["Hemorragia digestiva baja", "Colonoscopia en 24 horas", "Durante el ingreso, sin urgencia", "ACG 2023", "GASTRO-0012"],
     ["Cetoacidosis", "Potasio <3.3 mEq/L para retrasar la insulina", "<3.5 mEq/L", "Consenso ADA/EASD 2024", "ENDO-0003"],
+    ["SCA sin elevación del ST", "Coronariografía en 24 horas, clase I en alto riesgo", "Clase IIa: debe considerarse", "ESC 2023", "CARD-0002"],
+    ["Diálisis en UCI", "Continua como preferida si hay inestabilidad", "Continua o peritoneal aguda, e inicio diferido", "KDIGO 2026", "CRIT-0010"],
+    ["iSGLT2 antes de cirugía", "Suspender 3 días (ertugliflozina 4)", "Individualizar; la ficha de la FDA mantiene los 3-4 días", "ADA 2027", "ENDO-0018"],
     ["Migraña aguda", "Cambiar el AINE por un triptán", "Añadir el triptán al AINE", "ACP 2025", "NEURO-0007"],
     ["Colangitis biliar primaria", "Ácido obeticólico en segunda línea", "Retirado; elafibranor o seladelpar", "FDA 2025", "HEPATO-0010"],
     ["Esclerosis múltiple", "Cuatro localizaciones y diseminación en tiempo", "Cinco, con nervio óptico; el tiempo no siempre se exige", "McDonald 2024", "NEURO-0005"],

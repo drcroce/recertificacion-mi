@@ -67,7 +67,7 @@ const PREGUNTAS_CARDIOLOGIA = [
         guia: "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes",
         anio: 2025,
         organizacion: "ACC/AHA",
-        comentario: "Mismo umbral de 120 min desde el primer contacto médico y meta puerta-balón ≤90 min. Ambas convergen; cualquiera sustenta esta conducta.",
+        comentario: "Mismo umbral de 120 min y meta de 90 min o menos entre el primer contacto médico y el paso del dispositivo. Ambas convergen; cualquiera sustenta esta conducta.",
       },
     ],
   },
@@ -86,7 +86,7 @@ const PREGUNTAS_CARDIOLOGIA = [
       E: "No está indicada la coronariografía en pacientes diabéticos por riesgo de nefropatía por contraste",
     },
     respuestaCorrecta: "B",
-    explicacion: "Según la guía ESC 2023 de SCA, los pacientes con NSTE-ACS de alto riesgo (GRACE >140, cambios dinámicos del ST, o troponina elevada con curva característica) deben ser llevados a estrategia invasiva temprana, dentro de las 24 horas. La estrategia inmediata (menos de 2 horas) se reserva para pacientes de muy alto riesgo (inestabilidad hemodinámica, arritmias que amenazan la vida, angina refractaria, complicaciones mecánicas).",
+    explicacion: "Según la guía ESC 2023 de SCA, los pacientes con NSTE-ACS de alto riesgo (GRACE >140, cambios dinámicos del ST, o troponina elevada con curva característica) son candidatos a una estrategia invasiva temprana, dentro de las 24 horas. En 2020 era una recomendación de clase I; en 2023 pasó a IIa (debe considerarse). La estrategia inmediata (menos de 2 horas) se reserva para pacientes de muy alto riesgo (inestabilidad hemodinámica, arritmias que amenazan la vida, angina refractaria, complicaciones mecánicas).",
     justificacionDistractores: {
       A: "La estrategia inmediata (menos de 2 horas) se reserva para el subgrupo de muy alto riesgo, no para alto riesgo con GRACE 145 sin inestabilidad hemodinámica.",
       C: "Diferir la coronariografía más de 72 horas en un paciente de alto riesgo aumenta el riesgo de eventos isquémicos recurrentes; no es la conducta recomendada.",
@@ -96,6 +96,7 @@ const PREGUNTAS_CARDIOLOGIA = [
     pearls: [
       "El score GRACE es el más validado para estratificar riesgo y decidir el momento de la coronariografía en NSTE-ACS.",
       "Muy alto riesgo = invasiva inmediata (<2h); alto riesgo = invasiva temprana (<24h); riesgo intermedio = invasiva durante la hospitalización (<72h).",
+      "La coronariografía durante el ingreso sigue recomendada en el SCA sin elevación del ST de alto riesgo. Lo que bajó de grado en 2023 fue el plazo de 24 horas.",
     ],
     referencias: [
       {
@@ -220,6 +221,7 @@ const PREGUNTAS_CARDIOLOGIA = [
       "Los cuatro pilares de HFrEF (ARNI/IECA, betabloqueante, ARM, iSGLT2) reducen mortalidad y hospitalizaciones; el objetivo es iniciarlos todos tempranamente, no de forma escalonada lenta.",
       "La guía ESC 2026 elimina la categoría HFmrEF: ahora HFrEF se define como FEVI <50% con síntomas/signos de IC, y estos cuatro pilares (FMT) aplican a todo ese grupo, incluyendo a los pacientes antes clasificados como HFmrEF (FEVI 41-49%).",
       "Antes de pasar de un IECA a sacubitrilo/valsartán hay que dejar 36 horas sin IECA, por el riesgo de angioedema.",
+      "La ESC 2026 sube la digoxina o digitoxina a clase IIa en pacientes seleccionados que siguen sintomáticos con el tratamiento óptimo. No sustituye a ninguno de los cuatro pilares.",
     ],
     referencias: [
       {
@@ -262,6 +264,7 @@ const PREGUNTAS_CARDIOLOGIA = [
       "DELIVER (dapagliflozina) y EMPEROR-Preserved (empagliflozina) son los ensayos pivote que cambiaron el manejo de HFpEF: los iSGLT2 ahora son pilar en todo el espectro de fracción de eyección.",
       "La guía ESC 2026 asigna Clase I a los ARM en IC crónica independientemente de la FEVI: en HFpEF, la FMT queda conformada por iSGLT2 + ARM.",
       "Con potasio mayor de 5.0 mEq/L no se inicia un antagonista mineralocorticoide. El inhibidor de SGLT2 no eleva el potasio.",
+      "La ESC 2026 incluye por primera vez una recomendación para la terapia basada en GLP-1 en HFpEF.",
     ],
     referencias: [
       {
@@ -295,7 +298,7 @@ const PREGUNTAS_CARDIOLOGIA = [
     respuestaCorrecta: "B",
     explicacion: "Con una PA confirmada de 148/92 mmHg en dos visitas, la paciente cumple criterio de hipertensión (≥140/90 mmHg). La guía ESC 2024 de manejo de presión arterial elevada e hipertensión recomienda, para todo paciente con hipertensión ya confirmada, iniciar de manera conjunta e inmediata tanto las medidas de estilo de vida como la farmacoterapia (recomendación Clase I), independientemente de la edad o del riesgo cardiovascular global; ya no se plantea como norma un periodo de prueba solo con estilo de vida antes de fármaco en este escalón (esa secuencia de 3 meses de estilo de vida antes de decidir fármaco se reserva para las personas con 'PA elevada', 120-139/70-89 mmHg, con riesgo cardiovascular alto).",
     justificacionDistractores: {
-      A: "La triple terapia inmediata está reservada para hipertensión grado 2-3 o muy alto riesgo; es excesiva como primer paso en esta paciente.",
+      A: "En la mayoría se empieza con dos fármacos a dosis bajas. La triple combinación es el paso siguiente si no se alcanza la meta.",
       C: "Una presión de 148/92 mmHg confirmada ya cumple criterio diagnóstico de hipertensión y requiere intervención, incluso sin daño de órgano blanco documentado.",
       D: "Omitir las medidas de estilo de vida contradice el enfoque recomendado, que siempre las incluye como base del tratamiento junto con el fármaco, no en su lugar.",
       E: "La hipertensión secundaria se investiga ante hallazgos sugestivos (edad de inicio atípica, resistencia al tratamiento, hallazgos clínicos específicos), no de rutina en toda hipertensión sin esas características.",
@@ -507,14 +510,16 @@ const PREGUNTAS_CARDIOLOGIA = [
     },
     pearls: [
       "El gluconato de calcio IV actúa en minutos pero su efecto dura solo 30-60 minutos: siempre debe seguirse de medidas para bajar el potasio real (insulina-glucosa, salbutamol, diálisis).",
-      "Dosis de la UK Kidney Association: gluconato de calcio al 10%, 30 mL IV en 10 minutos. Se repite el ECG y, si siguen los cambios, se repite la dosis.",
+      "Gluconato de calcio al 10%, 30 mL IV en 10 minutos, o cloruro de calcio al 10%, 10 mL en 5 minutos. Repita el ECG y, si siguen los cambios, valore otra dosis.",
+      "Insulina rápida 10 unidades con 25 g de glucosa IV. Si la glucemia previa es menor de 126 mg/dL (7 mmol/L), siga con glucosa al 10% a 50 mL/h durante 5 horas. Controle la glucemia 6 horas.",
+      "Salbutamol nebulizado 10-20 mg, siempre junto con la insulina y no como único tratamiento. El bicarbonato IV de rutina no se aconseja.",
     ],
     referencias: [
       {
-        guia: "Clinical Practice Guidelines: Treatment of Acute Hyperkalaemia in Adults",
+        guia: "Clinical Practice Guideline: Management of Hyperkalaemia in Adults",
         organizacion: "UK Kidney Association",
-        anio: 2023,
-        comentario: "Gluconato de calcio al 10%, 30 mL IV en 10 minutos, repetible si persisten los cambios del ECG.",
+        anio: 2026,
+        comentario: "Actualización de julio de 2026. El calcio IV con cambios en el ECG pasó de recomendación (1C) a sugerencia (2C), por falta de ensayos.",
       },
     ],
   },
@@ -556,7 +561,7 @@ const PREGUNTAS_CARDIOLOGIA = [
         guia: "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease",
         anio: 2020,
         organizacion: "ACC/AHA",
-        comentario: "Coincide en indicar reemplazo valvular (quirúrgico o TAVI) en estenosis aórtica severa sintomática independientemente de la FEVI; usa una clasificación por etapas (A-D) similar en concepto a la que la ESC 2025 ahora también enfatiza. Convergen en la conducta de este caso.",
+        comentario: "Coincide en indicar reemplazo valvular (quirúrgico o TAVI) en estenosis aórtica severa sintomática independientemente de la FEVI. Convergen en la conducta de este caso.",
       },
     ],
   },
@@ -628,6 +633,7 @@ const PREGUNTAS_CARDIOLOGIA = [
       "TEP de alto riesgo = inestabilidad hemodinámica (shock o hipotensión sostenida) → trombólisis urgente si no hay contraindicación.",
       "En TEP normotenso, la disfunción del ventrículo derecho más biomarcadores positivos define riesgo intermedio-alto, que requiere monitorización estrecha por posible deterioro.",
       "La guía AHA/ACC 2026 abandona 'masiva/submasiva' y clasifica en categorías A a E: A subclínica, B sintomática de baja gravedad, C sintomática con gravedad elevada, D insuficiencia cardiopulmonar incipiente y E insuficiencia cardiopulmonar establecida. Este paciente corresponde a la E.",
+      "En la AHA/ACC 2026 las terapias avanzadas son razonables en la categoría E1 y pueden considerarse en D1-D2. La D incluye hipotensión transitoria y choque con presión normal.",
     ],
     referencias: [
       {

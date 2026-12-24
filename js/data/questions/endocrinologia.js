@@ -33,15 +33,16 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
       E: "Menor a 8.5% de forma universal para todos los adultos",
     },
     respuestaCorrecta: "B",
-    explicacion: "La meta general de HbA1c para la mayoría de los adultos no gestantes es menor a 7.0%, pero debe individualizarse: metas más estrictas (6.0-6.5%) pueden ser apropiadas en pacientes jóvenes con diabetes de corta duración sin comorbilidades significativas, y metas más laxas (7.5-8.5%) en pacientes de edad avanzada, con comorbilidades múltiples o alto riesgo de hipoglucemia.",
+    explicacion: "La meta general de HbA1c para la mayoría de los adultos no gestantes es menor a 7.0%, pero debe individualizarse: una meta menor de 6.5% puede ser apropiada en personas con buena salud y bajo riesgo con el tratamiento, y se acepta hasta 8% cuando la salud es compleja o la expectativa de vida es limitada.",
     justificacionDistractores: {
       A: "Una meta tan estricta (<6.0%) de forma universal aumenta significativamente el riesgo de hipoglucemia sin beneficio adicional claro para la mayoría de los pacientes.",
       C: "Una meta tan laxa (<9.0%) para todos los pacientes no refleja el enfoque individualizado y expone a mayor riesgo de complicaciones microvasculares en pacientes que podrían tolerar un control más estricto.",
       D: "La HbA1c sigue siendo el estándar para evaluar control glucémico a mediano plazo; no se reemplaza por la glucemia capilar aislada, aunque el monitoreo continuo de glucosa aporta información complementaria.",
-      E: "8.5% como meta universal es apropiado solo para el subgrupo de mayor fragilidad o expectativa de vida limitada, no para todos los adultos por igual.",
+      E: "La ADA no propone 8.5% como meta. En adultos mayores con salud compleja usa menos de 8.0%.",
     },
     pearls: [
       "La individualización de metas de HbA1c considera: duración de la diabetes, expectativa de vida, comorbilidades, riesgo de hipoglucemia y preferencias del paciente.",
+      "Adultos mayores, ADA 2027: sanos, menor de 7.0-7.5%; salud compleja, menor de 8.0%; salud muy deteriorada, no guiarse por la HbA1c y evitar hipoglucemia e hiperglucemia sintomática.",
     ],
     referencias: [
       {
@@ -109,7 +110,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
       E: "Un potasio de 3.2 mEq/L ya está por debajo del rango normal y, considerando que la insulina lo hará descender más, sí requiere reposición antes de iniciar el tratamiento con insulina.",
     },
     pearls: [
-      "Consenso ADA/EASD 2024 para CAD: potasio <3.5 mEq/L, reponer 10-20 mEq/h y no iniciar insulina; 3.5-5.0, añadir 10-20 mEq a cada litro de líquido; >5.0, no reponer y medir cada 2 horas.",
+      "Consenso ADA/EASD 2024 para CAD: con potasio <3.5 mEq/L, reponer a 10 mEq/h y no iniciar insulina hasta superar 3.5. Por debajo de 5.0, añadir potasio a los líquidos; a la mayoría le bastan 20-30 mEq por litro para mantenerlo entre 4 y 5. Medirlo a las 2 horas de iniciar la insulina y luego cada 4.",
       "El umbral de 3.3 mEq/L y el rango 3.3-5.3 son del consenso de 2009. El actual usa 3.5 y 5.0.",
       "El bicarbonato se reserva para pH menor de 7.0.",
     ],
@@ -152,6 +153,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     pearls: [
       "El EHH típicamente afecta a adultos mayores con diabetes tipo 2, con un déficit de volumen mayor que en la CAD (hasta 8-10 litros), y mayor mortalidad si no se trata oportunamente.",
       "Criterios del consenso 2024: glucosa ≥600 mg/dL, osmolalidad efectiva >300 mOsm/kg (o total >320), cetonas <3 mmol/L, pH ≥7.3 y bicarbonato ≥15 mEq/L.",
+      "Baje la osmolalidad de 3 a 8 mOsm/kg por hora, la glucosa no más de 90-120 mg/dL por hora y el sodio no más de 10 mEq/L en 24 horas. Sin cetonemia importante, la insulina va a 0.05 unidades/kg/h.",
     ],
     referencias: [
       {
@@ -186,6 +188,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "La 'regla de los 15': 15 gramos de carbohidratos, esperar 15 minutos, reevaluar; repetir si la glucemia sigue por debajo de 70 mg/dL.",
+      "Con sistemas automatizados de insulina suelen bastar 5-10 g. En hipoglucemia grave, si la persona no puede tragar, dé glucagón, de preferencia en presentación lista para usar.",
     ],
     referencias: [
       {
@@ -432,7 +435,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     ],
     referencias: [
       {
-        guia: "Pharmacological Management of Osteoporosis in Postmenopausal Women: An Endocrine Society Clinical Practice Guideline",
+        guia: "Pharmacological Management of Osteoporosis in Postmenopausal Women: An Endocrine Society Guideline Update",
         anio: 2020,
         organizacion: "Endocrine Society",
       },
@@ -633,7 +636,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     pearls: [
       "Se recomienda suspender los inhibidores de SGLT2 varios días antes de cirugías programadas y durante enfermedades agudas graves o períodos de ayuno prolongado, precisamente para reducir el riesgo de cetoacidosis euglucémica.",
       "En la cetoacidosis euglucémica la dextrosa se añade desde el inicio, junto con la insulina, porque la glucemia ya está por debajo de 250 mg/dL y la insulina debe mantenerse hasta que desaparezca la cetosis.",
-      "Antes de cirugía programada: suspender canagliflozina, dapagliflozina y empagliflozina al menos 3 días, y ertugliflozina 4 días.",
+      "Antes de cirugía programada, la ficha de la FDA aconseja suspender canagliflozina, dapagliflozina y empagliflozina al menos 3 días, y ertugliflozina 4. La ADA 2027 deja el plazo único y pide individualizarlo según el riesgo de cetoacidosis.",
     ],
     referencias: [
       {

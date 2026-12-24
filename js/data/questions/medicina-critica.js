@@ -22,10 +22,10 @@ const PREGUNTAS_MEDICINA_CRITICA = [
       E: "SDRA leve, ya que un PaO2/FiO2 de 140 no alcanza el umbral de moderado",
     },
     respuestaCorrecta: "B",
-    explicacion: "La definición de Berlín clasifica el SDRA por severidad según el índice PaO2/FiO2 con PEEP ≥5 cmH2O: leve (200-300), moderado (100-200), severo (<100). Un valor de 140 corresponde a SDRA moderado. El cuadro debe instaurarse dentro de la primera semana desde un evento clínico conocido o el empeoramiento de síntomas respiratorios, con infiltrados bilaterales no explicados completamente por insuficiencia cardiaca o sobrecarga de volumen.",
+    explicacion: "La definición de Berlín clasifica el SDRA por severidad según el índice PaO2/FiO2 con PEEP ≥5 cmH2O: leve (>200 a 300), moderado (>100 a 200), grave (≤100). Un valor de 140 corresponde a SDRA moderado. El cuadro debe instaurarse dentro de la primera semana desde un evento clínico conocido o el empeoramiento de síntomas respiratorios, con infiltrados bilaterales no explicados completamente por insuficiencia cardiaca o sobrecarga de volumen.",
     justificacionDistractores: {
       A: "Un PaO2/FiO2 de 140 corresponde a la categoría moderada (100-200), no leve (200-300); además, la definición de Berlín sí exige que el cuadro se instaure dentro de la primera semana del evento desencadenante, no en cualquier momento sin límite.",
-      C: "La categoría severa requiere PaO2/FiO2 <100; un valor de 140 no cumple ese umbral y corresponde a la categoría moderada.",
+      C: "La categoría grave requiere PaO2/FiO2 de 100 o menos; un valor de 140 corresponde a la moderada.",
       D: "La definición de Berlín eliminó el requisito de medir presión de enclavamiento pulmonar mediante catéter de arteria pulmonar; solo requiere que la insuficiencia respiratoria no se explique completamente por insuficiencia cardiaca o sobrecarga de volumen, evaluada clínicamente o por ecocardiografía si es necesario.",
       E: "Un PaO2/FiO2 de 140 está claramente dentro del rango de SDRA moderado (100-200), no del rango leve (200-300).",
     },
@@ -99,12 +99,19 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "Las benzodiacepinas son un factor de riesgo reconocido para desarrollar delirium en UCI, lo cual es contraintuitivo pero está bien establecido en la literatura de cuidados críticos.",
+      "Actualización de 2025: sugiere dexmedetomidina sobre propofol para sedar, movilización reforzada y melatonina. No pudo recomendar a favor ni en contra de los antipsicóticos para tratar el delirium.",
     ],
     referencias: [
       {
         guia: "Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU (PADIS)",
         anio: 2018,
         organizacion: "SCCM",
+      },
+      {
+        guia: "A Focused Update to the Clinical Practice Guidelines for the Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU",
+        organizacion: "SCCM",
+        anio: 2025,
+        comentario: "DOI 10.1097/CCM.0000000000006574",
       },
     ],
   },
@@ -191,15 +198,15 @@ const PREGUNTAS_MEDICINA_CRITICA = [
       E: "La posición prona no ha demostrado ningún beneficio en ningún subgrupo de pacientes con SDRA",
     },
     respuestaCorrecta: "A",
-    explicacion: "La posición prona mantenida durante al menos 12-16 horas al día tiene una recomendación fuerte en pacientes con SDRA moderado-grave (PaO2/FiO2 <150), respaldada por el ensayo PROSEVA y la guía conjunta ATS/ESICM/SCCM, que demostró una reducción significativa de la mortalidad en este subgrupo específico de mayor severidad, a diferencia de SDRA leve-moderado donde el beneficio es menos claro.",
+    explicacion: "La guía ESICM 2023 recomienda con fuerza la posición prona en el SDRA moderado-grave (PaO2/FiO2 menor de 150 con PEEP de 5 o más, tras optimizar el ventilador), en sesiones de 16 horas seguidas o más y poco después de la intubación. Se apoya en el ensayo PROSEVA, que mostró menor mortalidad. En casos más leves el beneficio no está demostrado.",
     justificacionDistractores: {
       B: "La ventilación oscilatoria de alta frecuencia tiene una recomendación fuerte EN CONTRA de su uso rutinario en SDRA moderado-severo, dado que estudios no mostraron beneficio e incluso sugirieron posible daño en algunos análisis.",
       C: "Aumentar el volumen corriente por encima de los límites de ventilación protectora (objetivo de 4-8 mL/kg) contradice directamente la estrategia de ventilación protectora que ha demostrado reducir la mortalidad en SDRA; no es la intervención recomendada.",
       D: "Suspender la sedación completamente sin ningún soporte ventilatorio adicional no es una estrategia segura; el paciente con SDRA severo requiere soporte ventilatorio continuo apropiado, no la suspensión abrupta de todo soporte.",
-      E: "La posición prona sí ha demostrado un beneficio de mortalidad claro y reproducible específicamente en el subgrupo de SDRA severo (PaO2/FiO2 <150), aunque el beneficio es menos claro en casos más leves.",
+      E: "PROSEVA mostró menor mortalidad con PaO2/FiO2 menor de 150.",
     },
     pearls: [
-      "El ensayo PROSEVA (2013) fue el estudio pivote que demostró el beneficio de mortalidad de la posición prona prolongada (≥16 horas) específicamente en SDRA severo, cambiando la práctica estándar en ese subgrupo.",
+      "El ensayo PROSEVA (2013) fue el estudio pivote que demostró el beneficio de mortalidad de la posición prona prolongada (≥16 horas) en pacientes con PaO2/FiO2 menor de 150.",
       "Mejorar la oxigenación no equivale a mejorar la supervivencia: el beneficio del prono en PROSEVA no dependió de cuánto subió la PaO2.",
     ],
     referencias: [
@@ -207,6 +214,12 @@ const PREGUNTAS_MEDICINA_CRITICA = [
         guia: "An Official American Thoracic Society/European Society of Intensive Care Medicine/Society of Critical Care Medicine Clinical Practice Guideline: Mechanical Ventilation in Adult Patients with Acute Respiratory Distress Syndrome",
         anio: 2017,
         organizacion: "ATS/ESICM/SCCM",
+      },
+      {
+        guia: "ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies",
+        organizacion: "ESICM",
+        anio: 2023,
+        comentario: "DOI 10.1007/s00134-023-07050-7",
       },
     ],
   },
@@ -260,16 +273,17 @@ const PREGUNTAS_MEDICINA_CRITICA = [
       E: "Solo debe iniciarse nutrición si el paciente puede alimentarse por vía oral de forma independiente",
     },
     respuestaCorrecta: "A",
-    explicacion: "La recomendación actual en el paciente crítico hemodinámicamente estable es iniciar nutrición enteral temprana (dentro de las primeras 24-48 horas de ingreso a UCI), preferida sobre la nutrición parenteral, siempre que el tracto gastrointestinal sea funcional y no existan contraindicaciones (como isquemia intestinal o inestabilidad hemodinámica significativa que requiera altas dosis de vasopresores), dado que se asocia a menor tasa de infecciones y mejores desenlaces comparado con diferir la nutrición o usar la vía parenteral de rutina.",
+    explicacion: "La recomendación actual en el paciente crítico hemodinámicamente estable es iniciar nutrición enteral temprana (dentro de las primeras 24-48 horas de ingreso a UCI), preferida sobre la nutrición parenteral, siempre que el tracto gastrointestinal sea funcional y no existan contraindicaciones (como isquemia intestinal o inestabilidad hemodinámica significativa que requiera altas dosis de vasopresores). La vía enteral se prefiere por ser fisiológica, más barata y evitar los catéteres. Con aportes calóricos iguales, la revisión de ASPEN 2022 no encontró diferencias clínicas entre las dos vías.",
     justificacionDistractores: {
       B: "Diferir la nutrición 7 días en todos los pacientes contradice la evidencia actual que respalda el inicio temprano (24-48 horas) en pacientes estables, asociado a mejores desenlaces que el retraso prolongado.",
-      C: "La nutrición enteral es preferida sobre la parenteral cuando el tracto gastrointestinal es funcional, debido a beneficios como mantener la integridad de la mucosa intestinal y menor riesgo de complicaciones infecciosas asociadas a catéteres; la parenteral se reserva para cuando la vía enteral no es posible o es insuficiente.",
-      D: "El momento de inicio de la nutrición sí influye en los desenlaces; el inicio temprano de nutrición enteral se ha asociado a menor tasa de infecciones y otros beneficios comparado con el retraso significativo.",
+      C: "Con el intestino funcionante se empieza por vía enteral. La parenteral se reserva para cuando no es posible o no alcanza, aunque con calorías iguales los desenlaces son parecidos (ASPEN 2022).",
+      D: "Retrasar la nutrición muchos días agrava el déficit calórico y proteico. Las guías piden empezar en las primeras 48 horas.",
       E: "La mayoría de los pacientes críticos con ventilación mecánica no pueden alimentarse por vía oral independiente; la nutrición enteral se administra típicamente mediante sonda (nasogástrica u orogástrica), no requiere alimentación oral independiente.",
     },
     pearls: [
-      "La nutrición enteral temprana no solo aporta soporte calórico-proteico, sino que ayuda a preservar la integridad de la barrera mucosa intestinal, lo cual se ha asociado a menor translocación bacteriana y menor riesgo de complicaciones infecciosas.",
+      "La nutrición enteral temprana no solo aporta soporte calórico-proteico, sino que ayuda a preservar la mucosa intestinal. Que eso se traduzca en menos infecciones o menor mortalidad frente a la vía parenteral no está demostrado.",
       "Empiece con pocas calorías y suba en 3 a 7 días. Con choque no controlado o vasopresor en ascenso, la nutrición enteral se difiere: NUTRIREA-2 mostró más isquemia intestinal.",
+      "ASPEN 2022 sugiere 12-25 kcal/kg al día en los primeros días. Sobrealimentar en la fase aguda no aporta beneficio.",
     ],
     referencias: [
       {
@@ -328,7 +342,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     opciones: {
       A: "Continua, porque retira líquido y solutos de forma más gradual",
       B: "Hemodiálisis intermitente convencional, porque depura más rápido",
-      C: "Diálisis peritoneal, porque no requiere anticoagulación",
+      C: "Hemoperfusión con polimixina, porque retira endotoxina",
       D: "Ultrafiltración aislada, porque evita cambios de osmolaridad",
       E: "Continua, porque reduce la mortalidad frente a la intermitente",
     },
@@ -336,19 +350,21 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     explicacion: "En pacientes con lesión renal aguda severa e inestabilidad hemodinámica significativa (como el uso de vasopresores a dosis moderadas-altas), la terapia de reemplazo renal continua es generalmente preferida sobre la hemodiálisis intermitente, ya que al remover líquidos y solutos de forma más gradual y continua (en lugar de en sesiones cortas e intensas), genera menos fluctuaciones hemodinámicas bruscas, siendo mejor tolerada en este contexto de inestabilidad.",
     justificacionDistractores: {
       B: "La rapidez es justo lo que se tolera mal con inestabilidad hemodinámica.",
-      C: "Es una alternativa donde no hay otra, pero la ultrafiltración es poco predecible en el paciente crítico.",
+      C: "No sustituye la función renal: no corrige potasio, acidosis ni volumen.",
       D: "Retira volumen, pero no corrige hiperpotasemia, acidosis ni uremia.",
       E: "La ventaja es hemodinámica. No se ha demostrado menor mortalidad.",
     },
     pearls: [
       "Aunque la terapia continua se prefiere en la inestabilidad hemodinámica, no ha demostrado consistentemente una diferencia en mortalidad comparada con la hemodiálisis intermitente en todos los estudios; la elección se basa principalmente en la tolerancia hemodinámica esperada y la disponibilidad local.",
-      "Empezar antes de tener una indicación clara no mejora la supervivencia (STARRT-AKI, AKIKI).",
+      "KDIGO 2026 recomienda diferir el inicio hasta que haya una indicación clara: empezar antes no mejora la supervivencia (STARRT-AKI, AKIKI).",
+      "Si no hay terapia continua, KDIGO 2026 acepta como primera opción la diálisis peritoneal aguda o la intermitente prolongada. Es un dato útil donde la continua no está disponible.",
     ],
     referencias: [
       {
-        guia: "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
-        anio: 2012,
+        guia: "KDIGO 2026 Clinical Practice Guideline for Acute Kidney Injury and Acute Kidney Disease",
         organizacion: "KDIGO",
+        anio: 2026,
+        comentario: "Sustituye a la guía de 2012. En inestabilidad hemodinámica sugiere terapia continua o diálisis peritoneal aguda sobre la hemodiálisis intermitente convencional.",
       },
     ],
   },
@@ -376,6 +392,8 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "La guía SCCM/ASHP 2024 recomienda NO usar profilaxis de rutina en pacientes con nutrición enteral y bajo riesgo, reflejando un enfoque más selectivo que evita el uso innecesario de supresión ácida (asociado a riesgos propios, como neumonía asociada a ventilador o infección por C. difficile).",
+      "La ventilación mecánica por sí sola no está demostrada como factor de riesgo. En este paciente la indicación la da la coagulopatía.",
+      "Use dosis bajas y suspenda la profilaxis cuando desaparezca el factor de riesgo, antes de salir de la UCI.",
     ],
     referencias: [
       {
@@ -513,7 +531,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "El lactato elevado en sepsis puede reflejar no solo hipoperfusión tisular, sino también otros mecanismos (como el aumento del metabolismo aeróbico mediado por catecolaminas), por lo que su interpretación debe integrarse con el resto del cuadro clínico, no usarse de forma aislada y mecánica.",
-      "El llenado capilar es una guía válida y gratuita: en ANDROMEDA-SHOCK, reanimar por llenado capilar (≤3 segundos) fue al menos tan bueno como hacerlo por lactato.",
+      "ANDROMEDA-SHOCK-2 (2025): la reanimación personalizada guiada por llenado capilar (meta ≤3 segundos) superó a la atención habitual, sobre todo por menos días de soporte vital. La mortalidad fue parecida.",
     ],
     referencias: [
       {
@@ -521,6 +539,12 @@ const PREGUNTAS_MEDICINA_CRITICA = [
         anio: 2026,
         organizacion: "SCCM/ESICM",
         comentario: "Sustituye a la versión de 2021.",
+      },
+      {
+        guia: "Personalized Hemodynamic Resuscitation Targeting Capillary Refill Time in Early Septic Shock (ANDROMEDA-SHOCK-2)",
+        organizacion: "JAMA",
+        anio: 2025,
+        comentario: "DOI 10.1001/jama.2025.20402",
       },
     ],
   },
@@ -539,15 +563,15 @@ const PREGUNTAS_MEDICINA_CRITICA = [
       E: "El riesgo de tromboembolismo venoso en el paciente crítico es igual al de la población ambulatoria general, sin justificar medidas de profilaxis adicionales",
     },
     respuestaCorrecta: "A",
-    explicacion: "Los pacientes críticos tienen un riesgo significativamente elevado de tromboembolismo venoso debido a la combinación de inmovilización prolongada, el estado protrombótico asociado a la enfermedad crítica (inflamación sistémica), y frecuentemente la presencia de catéteres venosos centrales. Por ello, se recomienda profilaxis farmacológica de rutina (de preferencia con heparina de bajo peso molecular; heparina no fraccionada si hay falla renal grave) en la mayoría de los pacientes sin contraindicación, complementada con profilaxis mecánica en casos donde la farmacológica esté contraindicada o como adyuvante.",
+    explicacion: "Los pacientes críticos tienen un riesgo significativamente elevado de tromboembolismo venoso debido a la combinación de inmovilización prolongada, el estado protrombótico asociado a la enfermedad crítica (inflamación sistémica), y frecuentemente la presencia de catéteres venosos centrales. Por ello, se recomienda profilaxis farmacológica de rutina (de preferencia con heparina de bajo peso molecular; heparina no fraccionada si hay falla renal grave) en la mayoría de los pacientes sin contraindicación, y se usa la mecánica cuando el riesgo de sangrado contraindica la farmacológica.",
     justificacionDistractores: {
       B: "La profilaxis de tromboembolismo venoso sí está claramente indicada en la mayoría de los pacientes críticos sin contraindicación, dado el riesgo elevado documentado en este contexto.",
-      C: "La profilaxis mecánica (compresión neumática intermitente) se usa principalmente cuando la profilaxis farmacológica está contraindicada (por ejemplo, sangrado activo) o como adyuvante, no como la única opción preferida excluyendo la farmacológica quien no tiene contraindicaciones.",
+      C: "La profilaxis mecánica se usa cuando el riesgo de sangrado contraindica la farmacológica. Sin esa contraindicación, se prefiere la farmacológica.",
       D: "La profilaxis se administra de forma preventiva, antes de que ocurra un evento trombótico, no como tratamiento después de que ya se desarrolló uno (en cuyo caso ya no sería 'profilaxis' sino tratamiento de un evento establecido).",
       E: "El paciente crítico tiene un riesgo significativamente mayor de tromboembolismo venoso comparado con la población ambulatoria general, precisamente por los factores de riesgo acumulados propios del estado crítico (inmovilización, inflamación, catéteres).",
     },
     pearls: [
-      "La combinación de profilaxis mecánica y farmacológica puede considerarse en pacientes de muy alto riesgo trombótico, aunque la evidencia de beneficio incremental de la combinación sobre la farmacológica sola en todos los subgrupos no es uniforme.",
+      "La guía ASH 2018 sugiere la profilaxis farmacológica sola antes que combinada con la mecánica, con certeza muy baja. También sugiere heparina de bajo peso molecular sobre la no fraccionada.",
     ],
     referencias: [
       {
@@ -582,7 +606,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "La presión de perfusión abdominal (presión arterial media menos presión intraabdominal) es un parámetro adicional útil para evaluar la perfusión de los órganos abdominales en el contexto de hipertensión intraabdominal.",
-      "Grados: I 12-15, II 16-20, III 21-25 y IV >25 mmHg. Presión de perfusión abdominal = PAM − presión intraabdominal; meta ≥60 mmHg.",
+      "Grados: I 12-15, II 16-20, III 21-25 y IV >25 mmHg. Presión de perfusión abdominal = PAM − presión intraabdominal. La meta de 60 mmHg viene de recomendaciones anteriores; en 2013 la WSACS no pudo recomendar usarla como guía.",
     ],
     referencias: [
       {

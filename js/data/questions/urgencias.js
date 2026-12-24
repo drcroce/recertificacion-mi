@@ -24,19 +24,26 @@ const PREGUNTAS_URGENCIAS = [
     explicacion: "La anafilaxia (afectación multisistémica: piel/mucosas + respiratorio + cardiovascular en este caso) requiere epinefrina intramuscular inmediata en la cara anterolateral del muslo como tratamiento de primera línea, sin retrasarla para administrar antihistamínicos o corticoides primero, ya que estos últimos no tratan la fase aguda potencialmente letal del broncoespasmo e hipotensión.",
     justificacionDistractores: {
       B: "Los antihistamínicos alivian síntomas cutáneos (prurito, urticaria) pero no revierten el broncoespasmo ni la hipotensión que ponen en riesgo la vida; no son el tratamiento principal ni suficiente en anafilaxia.",
-      C: "Los corticoides tienen un inicio de acción lento (horas) y se usan como tratamiento adyuvante para prevenir reacciones bifásicas, no como primera medida en la fase aguda potencialmente letal.",
+      C: "Tardan horas en actuar. Además, ni los corticoides ni los antihistamínicos son fiables para prevenir la reacción bifásica (parámetro AAAAI/ACAAI 2020).",
       D: "El salbutamol puede ayudar con el broncoespasmo asociado, pero no trata la hipotensión ni el angioedema; no reemplaza a la epinefrina como tratamiento de primera línea en anafilaxia con compromiso multisistémico.",
       E: "La anafilaxia con compromiso respiratorio y cardiovascular es una emergencia que requiere tratamiento inmediato; la observación sin tratamiento expone a riesgo de deterioro rápido y muerte.",
     },
     pearls: [
-      "La epinefrina es el único fármaco que ha demostrado reducir la mortalidad en anafilaxia; todo retraso en su administración se asocia a peores desenlaces, incluyendo reacciones bifásicas y muerte.",
+      "La epinefrina es el único tratamiento de primera línea. Los estudios que la apoyan son observacionales: retrasarla se asocia a más muertes y a reacciones bifásicas.",
       "Dosis: 0.01 mg/kg, máximo 0.5 mg (0.5 mL de la ampolla de 1 mg/mL). Se repite cada 5-15 minutos. Si el paciente toma betabloqueante y no responde, glucagón 1-5 mg IV.",
+      "Cerca de la mitad de las reacciones bifásicas aparece en las primeras 6-12 horas. Prolongue la observación si la reacción fue grave o necesitó más de una dosis de epinefrina.",
     ],
     referencias: [
       {
         guia: "World Allergy Organization Anaphylaxis Guidance",
         anio: 2020,
         organizacion: "WAO",
+      },
+      {
+        guia: "Anaphylaxis: a 2020 practice parameter update, systematic review, and GRADE analysis",
+        organizacion: "AAAAI/ACAAI",
+        anio: 2020,
+        comentario: "DOI 10.1016/j.jaci.2020.01.017",
       },
     ],
   },
@@ -117,22 +124,23 @@ const PREGUNTAS_URGENCIAS = [
     enunciado: "Paciente encontrado tras exposición prolongada a temperatura ambiental elevada presenta temperatura corporal de 41°C, alteración del estado mental, y piel caliente. ¿Cuál es el diagnóstico más probable, y cuál es la intervención más urgente e importante en su manejo?",
     opciones: {
       A: "Golpe de calor; enfriamiento inmediato, de preferencia por inmersión en agua fría",
-      B: "El enfriamiento no es una prioridad en el manejo inicial del golpe de calor, siendo más importante la administración de antipiréticos como el paracetamol",
-      C: "El golpe de calor no constituye una emergencia médica y puede manejarse de forma ambulatoria sin intervención urgente",
-      D: "Los antipiréticos convencionales (como el paracetamol) son altamente efectivos para reducir la temperatura corporal en el golpe de calor, siendo el pilar principal del tratamiento",
-      E: "La alteración del estado mental en este contexto no tiene ninguna relevancia diagnóstica ni pronóstica",
+      B: "Golpe de calor; paracetamol IV y paños tibios",
+      C: "Agotamiento por calor; hidratación oral y reposo a la sombra",
+      D: "Golpe de calor; dantroleno IV como primera medida",
+      E: "Meningitis; punción lumbar antes de iniciar el enfriamiento",
     },
     respuestaCorrecta: "A",
     explicacion: "El golpe de calor (temperatura corporal marcadamente elevada junto con disfunción del sistema nervioso central) es una emergencia médica potencialmente fatal. La intervención más urgente e importante es el enfriamiento activo rápido, mediante métodos como la inmersión en agua fría/helada (el método más efectivo cuando está disponible) o técnicas de enfriamiento evaporativo, ya que la velocidad con la que se reduce la temperatura corporal se correlaciona directamente con el pronóstico y la supervivencia del paciente.",
     justificacionDistractores: {
-      B: "El enfriamiento activo rápido es precisamente la prioridad terapéutica más urgente e importante en el golpe de calor, no una consideración secundaria; los antipiréticos no son el pilar del tratamiento en esta condición.",
-      C: "El golpe de calor con alteración del estado mental es una verdadera emergencia médica con riesgo significativo de daño orgánico multisistémico y muerte si no se trata urgentemente; requiere manejo hospitalario inmediato, no manejo ambulatorio.",
-      D: "Los antipiréticos convencionales como el paracetamol actúan sobre el centro termorregulador hipotalámico afectando la 'fiebre' mediada por pirógenos, pero son inefectivos en el golpe de calor, donde el mecanismo es una falla de la termorregulación por sobrecarga térmica externa/exertiva, no un proceso de fiebre mediado centralmente; el enfriamiento físico activo es la intervención efectiva.",
-      E: "La alteración del estado mental es precisamente uno de los criterios diagnósticos centrales que define al golpe de calor (diferenciándolo del agotamiento por calor, una condición menos grave) y tiene relevancia pronóstica significativa, indicando disfunción del sistema nervioso central por la hipertermia.",
+      B: "Los antipiréticos actúan sobre la fiebre mediada por el hipotálamo. Aquí falla la disipación del calor, y además pueden dañar el hígado.",
+      C: "En el agotamiento por calor no hay alteración del estado mental.",
+      D: "No ha demostrado beneficio en el golpe de calor y retrasa el enfriamiento.",
+      E: "La infección se investiga si el cuadro no se aclara, pero el enfriamiento no espera.",
     },
     pearls: [
-      "El objetivo del enfriamiento activo es reducir la temperatura corporal a aproximadamente 38-39°C lo más rápidamente posible (idealmente dentro de los primeros 30 minutos), ya que la duración de la hipertermia severa se correlaciona con el grado de daño orgánico.",
-      "Enfríe primero y traslade después. Suspenda el enfriamiento activo al llegar a 38.5-39 °C para no provocar hipotermia.",
+      "Baje la temperatura central a menos de 39 °C en los primeros 30 minutos. El daño depende de cuánto dura la hipertermia.",
+      "Enfríe primero y traslade después. Suspenda el enfriamiento activo alrededor de 38.5-39 °C para no provocar hipotermia.",
+      "La AHA 2025 pide enfriar al menos 0.15 °C por minuto, algo que se consigue mejor con inmersión en agua con hielo.",
     ],
     referencias: [
       {
@@ -236,13 +244,20 @@ const PREGUNTAS_URGENCIAS = [
     },
     pearls: [
       "El oxígeno suplementario a alta concentración (idealmente oxígeno al 100% mediante mascarilla no recirculante, o consideración de oxígeno hiperbárico en casos severos seleccionados) acelera significativamente la disociación del monóxido de carbono de la hemoglobina, siendo el pilar del tratamiento de esta intoxicación.",
-      "La vida media de la carboxihemoglobina baja de unas 5 horas con aire ambiente a cerca de 75 minutos con oxígeno al 100%. Valore cámara hiperbárica si hay pérdida de conciencia, isquemia, embarazo o niveles mayores de 25%.",
+      "La vida media de la carboxihemoglobina baja de unas 5 horas con aire ambiente a cerca de 75 minutos con oxígeno al 100%. La cámara hiperbárica es discutida: suele valorarse si hubo pérdida de conciencia, isquemia, embarazo o niveles mayores de 25%, pero los ensayos dan resultados contradictorios. No retrase el oxígeno al 100% por buscarla.",
     ],
     referencias: [
       {
-        guia: "Carbon Monoxide Poisoning: An Update",
-        anio: 2022,
-        organizacion: "American Academy of Clinical Toxicology",
+        guia: "A Critical Issue in the Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning",
+        organizacion: "ACEP",
+        anio: 2025,
+        comentario: "DOI 10.1016/j.annemergmed.2024.12.005",
+      },
+      {
+        guia: "S2k guideline diagnosis and treatment of carbon monoxide poisoning",
+        organizacion: "AWMF",
+        anio: 2021,
+        comentario: "DOI 10.3205/000300",
       },
     ],
   },
@@ -255,18 +270,18 @@ const PREGUNTAS_URGENCIAS = [
     enunciado: "Paciente en tratamiento con un inhibidor selectivo de la recaptación de serotonina, que recientemente inició un segundo fármaco serotoninérgico, presenta agitación, hipertermia, clonus (particularmente en miembros inferiores), hiperreflexia, y diaforesis. ¿Cuál es el diagnóstico más probable, y cuál es el pilar del manejo inicial?",
     opciones: {
       A: "Síndrome serotoninérgico; suspender los fármacos y dar benzodiacepinas y soporte",
-      B: "El síndrome serotoninérgico no tiene relación con la combinación de fármacos serotoninérgicos, siendo una coincidencia sin conexión causal",
-      C: "El clonus y la hiperreflexia no tienen ninguna relevancia diagnóstica en la evaluación de toxicidad por fármacos serotoninérgicos",
-      D: "El tratamiento de primera línea del síndrome serotoninérgico es aumentar la dosis del ISRS para 'estabilizar' los niveles de serotonina",
-      E: "La hipertermia en este contexto no tiene ninguna relación con el proceso fisiopatológico del síndrome serotoninérgico",
+      B: "Síndrome neuroléptico maligno; suspender el ISRS y dar bromocriptina",
+      C: "Toxicidad anticolinérgica; fisostigmina",
+      D: "Hipertermia maligna; dantroleno",
+      E: "Síndrome serotoninérgico; mantener el ISRS y dar propranolol",
     },
     respuestaCorrecta: "A",
     explicacion: "El cuadro de agitación, hipertermia, clonus (particularmente prominente en miembros inferiores), hiperreflexia, y diaforesis, en el contexto de la combinación reciente de múltiples agentes serotoninérgicos, es característico del síndrome serotoninérgico. El pilar del manejo inicial es la suspensión inmediata de todos los agentes serotoninérgicos implicados, junto con medidas de soporte general (control de la agitación con benzodiacepinas, manejo activo de la hipertermia), y en casos de severidad moderada a severa, puede considerarse la ciproheptadina, un antagonista serotoninérgico con evidencia de beneficio específico en esta condición.",
     justificacionDistractores: {
-      B: "La combinación de múltiples agentes serotoninérgicos (en este caso, la adición de un segundo fármaco serotoninérgico a un ISRS ya en uso) es precisamente el factor precipitante causal reconocido y bien establecido del síndrome serotoninérgico, no una coincidencia sin conexión.",
-      C: "El clonus y la hiperreflexia son hallazgos neuromusculares característicos y de alto valor diagnóstico en el síndrome serotoninérgico, siendo parte de los criterios diagnósticos utilizados para reconocer esta condición (como los criterios de Hunter).",
-      D: "Aumentar la dosis de un agente serotoninérgico durante un síndrome serotoninérgico activo empeoraría directamente el cuadro tóxico; la conducta correcta es precisamente lo opuesto, suspender los agentes serotoninérgicos implicados.",
-      E: "La hipertermia es un componente característico y clínicamente relevante del síndrome serotoninérgico, reflejando la hiperactividad neuromuscular y el estado hipermetabólico asociado a la toxicidad serotoninérgica excesiva; su presencia (particularmente si es marcada) también indica mayor severidad del cuadro.",
+      B: "Aparece con antipsicóticos, evoluciona en días y da rigidez en tubo de plomo, sin clonus.",
+      C: "Da piel seca y tono normal. Aquí hay diaforesis y clonus.",
+      D: "Se desencadena con anestésicos halogenados o succinilcolina.",
+      E: "Hay que suspender todos los serotoninérgicos. El propranolol puede causar hipotensión y ocultar la taquicardia que sirve para vigilar la evolución.",
     },
     pearls: [
       "El clonus (especialmente el clonus inducible o espontáneo) es uno de los hallazgos más específicos para diferenciar el síndrome serotoninérgico de otras condiciones con presentación similar, como el síndrome neuroléptico maligno, que característicamente NO se asocia a clonus prominente.",
@@ -308,9 +323,10 @@ const PREGUNTAS_URGENCIAS = [
     ],
     referencias: [
       {
-        guia: "Neuroleptic Malignant Syndrome: A Review",
-        anio: 2020,
+        guia: "Neuroleptic Malignant Syndrome",
         organizacion: "American Journal of Psychiatry",
+        anio: 2007,
+        comentario: "DOI 10.1176/ajp.2007.164.6.870",
       },
     ],
   },
@@ -346,6 +362,11 @@ const PREGUNTAS_URGENCIAS = [
         anio: 2024,
         organizacion: "ESC",
       },
+      {
+        guia: "2025 AHA/ACC/Multisociety Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults",
+        organizacion: "AHA/ACC",
+        anio: 2025,
+      },
     ],
   },
   {
@@ -373,6 +394,7 @@ const PREGUNTAS_URGENCIAS = [
     pearls: [
       "Los términos 'ahogamiento secundario', 'seco' o 'casi ahogamiento' están desaconsejados. Quien llega asintomático, con examen y saturación normales, y sigue así a las 4-8 horas, puede irse a casa.",
       "En el paro por ahogamiento la causa es la hipoxia: empiece por las ventilaciones de rescate.",
+      "Fuera del hospital, la WMS 2024 pide 6 horas de observación si los síntomas son leves y el estado mental es normal. Con ruidos pulmonares anormales, tos intensa, espuma, hipotensión o deterioro de conciencia, traslade.",
     ],
     referencias: [
       {
