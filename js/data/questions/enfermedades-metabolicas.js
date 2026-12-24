@@ -106,6 +106,7 @@ const PREGUNTAS_ENFERMEDADES_METABOLICAS = [
     pearls: [
       "La adiposidad visceral (reflejada por la circunferencia de cintura) tiene mayor relevancia metabólica que la adiposidad subcutánea periférica, lo que explica por qué se utiliza específicamente este parámetro (en lugar del IMC aislado) como uno de los criterios del síndrome metabólico.",
       "Cortes: triglicéridos ≥150 mg/dL, HDL <40 en hombres y <50 en mujeres, PA ≥130/85 y glucemia ≥100, o tratamiento para cualquiera de ellos. En América Latina se usa cintura ≥94 cm en hombres y ≥88-90 en mujeres, según la definición.",
+      "Sin confirmar en la fuente original: los cortes de cintura para América Latina. El consenso de 2009 permite usar cortes nacionales o regionales.",
     ],
     referencias: [
       {

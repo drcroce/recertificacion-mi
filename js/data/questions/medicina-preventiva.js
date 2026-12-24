@@ -106,6 +106,7 @@ const PREGUNTAS_MEDICINA_PREVENTIVA = [
     pearls: [
       "El cambio en las recomendaciones sobre aspirina en prevención primaria refleja una reevaluación del balance riesgo-beneficio basada en ensayos clínicos más recientes que mostraron un beneficio cardiovascular menor al esperado, junto con un riesgo de sangrado no despreciable.",
       "Si ya la toma en prevención primaria, la USPSTF sugiere valorar suspenderla cerca de los 75 años. En prevención secundaria se mantiene.",
+      "Sin confirmar en la fuente original: la edad de 75 años para suspender la aspirina. El resumen de la USPSTF no la menciona.",
     ],
     referencias: [
       {

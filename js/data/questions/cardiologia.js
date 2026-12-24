@@ -55,6 +55,7 @@ const PREGUNTAS_CARDIOLOGIA = [
       "120 minutos es el límite para elegir angioplastia en lugar de fibrinólisis. La meta es menor de 60 minutos en un centro con hemodinámica y menor de 90 si hay traslado.",
       "Si se elige fibrinólisis, el bolo debe ponerse en los 10 minutos siguientes al diagnóstico, y el paciente se traslada enseguida a un centro con angioplastia.",
       "En todo infarto inferior registre V3R-V4R antes de dar nitratos: si hay infarto de ventrículo derecho, pueden causar hipotensión grave.",
+      "Sin confirmar en la fuente original: las metas de 60 y 90 minutos y el bolo en 10 minutos. El límite de 120 minutos sí se comprobó en las recomendaciones ESC 2023.",
     ],
     referencias: [
       {

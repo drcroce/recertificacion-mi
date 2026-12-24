@@ -73,6 +73,7 @@ const PREGUNTAS_URGENCIAS = [
       "La duración de acción de la naloxona puede ser más corta que la de algunos opioides (especialmente los de acción prolongada), por lo que puede requerirse monitorización estrecha y dosis repetidas ante recurrencia de la depresión respiratoria.",
       "La meta es recuperar la ventilación (12 respiraciones por minuto o más), no despertar del todo al paciente. Ventile con bolsa y mascarilla mientras prepara la naloxona: 0.04-0.4 mg IV y aumentos según respuesta, o 4 mg intranasal.",
       "AHA 2025: si hay pulso y no respira bien, primero la vía aérea y la ventilación; la naloxona no debe retrasarlas. Tras la respuesta se observa al paciente hasta que el riesgo de recaída sea bajo, y se va de alta con naloxona y con instrucciones de uso.",
+      "Sin confirmar en la fuente original: la meta de 12 respiraciones por minuto. Una frecuencia de 12 o menos sí apoya el diagnóstico de intoxicación.",
     ],
     referencias: [
       {
@@ -223,6 +224,7 @@ const PREGUNTAS_URGENCIAS = [
       "Los signos que sugieren lesión por inhalación incluyen: quemaduras faciales, vibrisas nasales chamuscadas, esputo carbonáceo, ronquera, y antecedente de exposición en espacio cerrado — su presencia debe hacer considerar la intubación temprana antes de que el edema progresivo comprometa la vía aérea.",
       "ATLS 11 (2025) antepone la 'x' al ABCDE: si hay una hemorragia externa masiva, se controla antes que la vía aérea.",
       "Reanimación en adultos: 2 mL × kg × % de superficie quemada de Ringer lactato, la mitad en las primeras 8 horas, ajustada a una diuresis de 0.5 mL/kg/h. En incendios en espacios cerrados piense en monóxido de carbono y cianuro.",
+      "La American Burn Association recomienda partir de 2 mL/kg por cada 1% de superficie quemada y no de los 4 mL de Parkland, para evitar la sobrecarga de líquidos.",
     ],
     referencias: [
       {
@@ -230,6 +232,12 @@ const PREGUNTAS_URGENCIAS = [
         organizacion: "American College of Surgeons",
         anio: 2025,
         comentario: "Cambia ABCDE por xABCDE: primero se controla la hemorragia exanguinante.",
+      },
+      {
+        guia: "Resuscitation of Patients With Burns: Guidelines From the American Burn Association",
+        organizacion: "American Burn Association (Am Fam Physician)",
+        anio: 2025,
+        comentario: "Volumen inicial y ajuste por diuresis.",
       },
     ],
   },

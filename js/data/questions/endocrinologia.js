@@ -440,7 +440,7 @@ const PREGUNTAS_ENDOCRINOLOGIA = [
     },
     pearls: [
       "En pacientes de muy alto riesgo de fractura, iniciar con un agente osteoformador y luego secuenciar a un antirresortivo puede lograr mayor ganancia de densidad ósea que el orden inverso.",
-      "El romosozumab no se usa si hubo infarto o ictus en el último año. El denosumab no debe suspenderse sin pasar a un bifosfonato, por el riesgo de fracturas vertebrales múltiples.",
+      "El romosozumab no se inicia si hubo infarto o ictus en el último año (ficha de la FDA); en Europa está contraindicado con cualquier infarto o ictus previo. El denosumab no debe suspenderse sin pasar a un bifosfonato, por el riesgo de fracturas vertebrales múltiples.",
     ],
     referencias: [
       {

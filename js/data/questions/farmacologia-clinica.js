@@ -66,12 +66,20 @@ const PREGUNTAS_FARMACOLOGIA_CLINICA = [
     pearls: [
       "La warfarina es uno de los fármacos con mayor número de interacciones clínicamente relevantes documentadas; cualquier cambio en la medicación concomitante de un paciente anticoagulado con warfarina debe hacer considerar la necesidad de monitorización adicional del INR.",
       "Las interacciones más peligrosas son con trimetoprim-sulfametoxazol, metronidazol y fluconazol, que inhiben CYP2C9. La rifampicina y la carbamazepina hacen lo contrario: bajan el INR.",
+      "El efecto puede ser tardío: con amoxicilina se han descrito elevaciones desde los 7 días y hasta después de terminar el antibiótico. Siga controlando el INR.",
+      "Sin confirmar en la fuente original: el plazo de 3-5 días para el primer INR es práctica habitual, sin que se encontrara en una guía.",
     ],
     referencias: [
       {
         guia: "Pharmacology and Management of the Vitamin K Antagonists: American College of Chest Physicians Evidence-Based Clinical Practice Guidelines",
         anio: 2012,
         organizacion: "ACCP",
+      },
+      {
+        guia: "Warfarin and Antibiotics: Drug Interactions and Clinical Considerations",
+        organizacion: "Life (Basel)",
+        anio: 2023,
+        comentario: "DOI 10.3390/life13081661",
       },
     ],
   },

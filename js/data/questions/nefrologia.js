@@ -327,7 +327,7 @@ const PREGUNTAS_NEFROLOGIA = [
       E: "Nefritis lúpica; exige inmunosupresión inmediata",
     },
     respuestaCorrecta: "A",
-    explicacion: "El cuadro de síndrome nefrítico (edema, hipertensión, hematuria macroscópica) que aparece aproximadamente 1-3 semanas después de una infección estreptocócica (faringitis o, en otros casos, impétigo), junto con hipocomplementemia (C3 bajo), es característico de la glomerulonefritis postestreptocócica. En la mayoría de los casos, particularmente en niños, tiene un curso autolimitado con buen pronóstico, y el complemento C3 típicamente se normaliza en 6-8 semanas, lo cual es un dato útil para el seguimiento.",
+    explicacion: "El cuadro de síndrome nefrítico (edema, hipertensión, hematuria macroscópica) que aparece aproximadamente 1-3 semanas después de una infección estreptocócica (faringitis o, en otros casos, impétigo), junto con hipocomplementemia (C3 bajo), es característico de la glomerulonefritis postestreptocócica. En la mayoría de los casos, particularmente en niños, tiene un curso autolimitado con buen pronóstico, y el complemento C3 se normaliza en 6-8 semanas en cerca del 80% de los casos, lo cual es un dato útil para el seguimiento.",
     justificacionDistractores: {
       B: "La hematuria de la nefropatía por IgA aparece en los primeros días de la infección, y el complemento es normal.",
       C: "La mayoría se recupera, sobre todo los niños. En adultos el pronóstico es algo peor.",

@@ -197,9 +197,10 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     ],
     referencias: [
       {
-        guia: "Mixed Connective Tissue Disease: A Review",
-        anio: 2018,
-        organizacion: "Current Rheumatology Reports",
+        guia: "2019 Diagnostic criteria for mixed connective tissue disease (MCTD)",
+        organizacion: "Japan Research Committee, Mod Rheumatol",
+        anio: 2021,
+        comentario: "DOI 10.1080/14397595.2019.1709944. Sustituye a una cita que no se pudo localizar.",
       },
     ],
   },
@@ -332,12 +333,14 @@ const PREGUNTAS_ENFERMEDADES_AUTOINMUNES = [
     pearls: [
       "A diferencia de las vasculitis asociadas a ANCA que frecuentemente causan glomerulonefritis, la poliarteritis nodosa característicamente causa hipertensión por afectación de las arterias renales de mediano calibre (isquemia renal), con menor tendencia a la glomerulonefritis franca.",
       "Pida siempre HBsAg: la forma asociada a hepatitis B se trata con antiviral, corticoide corto y plasmaféresis. En jóvenes con ictus o livedo, descarte déficit de ADA2.",
+      "En la forma grave no asociada a hepatitis B, la guía ACR 2021 apoya empezar pronto con corticoide y ciclofosfamida.",
     ],
     referencias: [
       {
-        guia: "2022 American College of Rheumatology/European Alliance of Associations for Rheumatology Classification Criteria for Polyarteritis Nodosa",
-        anio: 2022,
-        organizacion: "ACR/EULAR",
+        guia: "2021 American College of Rheumatology/Vasculitis Foundation Guideline for the Management of Polyarteritis Nodosa",
+        organizacion: "ACR/Vasculitis Foundation",
+        anio: 2021,
+        comentario: "DOI 10.1002/acr.24633. Los criterios ACR/EULAR 2022 no incluyen la poliarteritis nodosa.",
       },
     ],
   },

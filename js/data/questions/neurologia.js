@@ -204,7 +204,7 @@ const PREGUNTAS_NEUROLOGIA = [
     explicacion: "Una crisis miasténica (debilidad que compromete la función respiratoria o la capacidad de proteger la vía aérea, frecuentemente precipitada por infecciones) requiere monitorización respiratoria estrecha con un umbral bajo para el ingreso a cuidados intensivos, dado el riesgo de insuficiencia respiratoria que puede progresar rápidamente. El tratamiento de rescate de elección es la plasmaféresis o la inmunoglobulina intravenosa, que actúan más rápidamente que los inmunosupresores de mantenimiento para revertir la crisis aguda.",
     justificacionDistractores: {
       B: "Aumenta las secreciones, no revierte la crisis y retrasa el soporte respiratorio.",
-      C: "Puede empeorar la debilidad en los primeros 5-10 días. Se inicia bajo cobertura de plasmaféresis o inmunoglobulina.",
+      C: "Puede empeorar la debilidad en las primeras semanas. Se inicia bajo cobertura de plasmaféresis o inmunoglobulina.",
       D: "La saturación cae tarde. La insuficiencia ventilatoria se detecta antes con la capacidad vital.",
       E: "Ambas clases pueden agravar la miastenia y se evitan si hay alternativa.",
     },

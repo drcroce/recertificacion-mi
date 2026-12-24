@@ -266,6 +266,12 @@ const PREGUNTAS_ONCOLOGIA = [
         anio: 2024,
         organizacion: "NCCN",
       },
+      {
+        guia: "Contemporary management of superior vena cava syndrome",
+        organizacion: "J Vasc Surg Venous Lymphat Disord",
+        anio: 2026,
+        comentario: "DOI 10.1016/j.jvsv.2026.102491",
+      },
     ],
   },
   {
@@ -325,6 +331,7 @@ const PREGUNTAS_ONCOLOGIA = [
     },
     pearls: [
       "La caracterización molecular del cáncer de mama (receptores hormonales y HER2) obtenida de la biopsia es fundamental para clasificar el subtipo tumoral y seleccionar el tratamiento sistémico apropiado, siendo tan importante como el diagnóstico histológico de malignidad en sí mismo.",
+      "Sin confirmar en la fuente original: la probabilidad de al menos 95% del BI-RADS 5.",
     ],
     referencias: [
       {

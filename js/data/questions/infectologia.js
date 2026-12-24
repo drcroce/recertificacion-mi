@@ -363,6 +363,7 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "La cobertura empírica contra SARM se reserva para celulitis purulenta (con absceso o drenaje purulento) o en presencia de factores de riesgo específicos; la celulitis no purulenta típica no requiere esa cobertura de rutina.",
+      "El ACP (2021) aconseja 5-6 días de antibiótico activo contra estreptococos si el paciente puede vigilarse en casa y tiene control cercano.",
     ],
     referencias: [
       {

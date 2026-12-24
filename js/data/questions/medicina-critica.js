@@ -323,6 +323,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     pearls: [
       "Combinar protocolos de despertar diario (interrupción de sedación) con pruebas de respiración espontánea diarias ('despertar y respirar') ha demostrado reducir tanto la duración de la ventilación mecánica como la mortalidad en varios estudios.",
       "Hágala con presión de soporte de 5-8 cmH2O durante 30 minutos a 2 horas. En pacientes de alto riesgo, pase a ventilación no invasiva o alto flujo justo después de extubar.",
+      "Sin confirmar en la fuente original: la guía ATS/CHEST recomienda la presión de soporte, pero los 5-8 cmH2O no se leyeron en ella. Un ensayo de 2019 (JAMA) usó 8 cmH2O durante 30 minutos.",
     ],
     referencias: [
       {
@@ -499,6 +500,7 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     pearls: [
       "Las contraindicaciones para intentar ventilación no invasiva incluyen: alteración marcada del estado de conciencia, incapacidad para proteger la vía aérea, inestabilidad hemodinámica significativa, vómitos incoercibles, y trauma o cirugía facial reciente que impida el sellado de la máscara.",
       "Oxígeno controlado con meta de 88-92%. Repita la gasometría en 1-2 horas: si el pH no mejora, prepare la intubación.",
+      "La acidosis (pH menor de 7.35 con PaCO2 alta) que persiste tras el tratamiento inicial es la indicación habitual de ventilación no invasiva (BTS/ICS).",
     ],
     referencias: [
       {

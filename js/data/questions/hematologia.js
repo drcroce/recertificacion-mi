@@ -183,6 +183,12 @@ const PREGUNTAS_HEMATOLOGIA = [
         anio: 2024,
         organizacion: "NCCN",
       },
+      {
+        guia: "Multiple myeloma: 2024 update on diagnosis, risk-stratification, and management",
+        organizacion: "American Journal of Hematology",
+        anio: 2024,
+        comentario: "DOI 10.1002/ajh.27422",
+      },
     ],
   },
   {
@@ -275,12 +281,19 @@ const PREGUNTAS_HEMATOLOGIA = [
     },
     pearls: [
       "La presencia de células de Reed-Sternberg (células grandes binucleadas, con apariencia característica en 'ojos de búho') en la biopsia es el hallazgo histopatológico distintivo que confirma el diagnóstico de linfoma de Hodgkin clásico.",
+      "La clasificación de Lugano ya no pide biopsia de médula ósea de rutina en el linfoma de Hodgkin.",
     ],
     referencias: [
       {
         guia: "NCCN Clinical Practice Guidelines in Oncology: Hodgkin Lymphoma",
         anio: 2024,
         organizacion: "NCCN",
+      },
+      {
+        guia: "Recommendations for initial evaluation, staging, and response assessment of Hodgkin and non-Hodgkin lymphoma: the Lugano classification",
+        organizacion: "J Clin Oncol",
+        anio: 2014,
+        comentario: "DOI 10.1200/JCO.2013.54.8800",
       },
     ],
   },

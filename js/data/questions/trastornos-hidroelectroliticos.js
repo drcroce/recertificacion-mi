@@ -38,6 +38,12 @@ const PREGUNTAS_TRASTORNOS_HIDROELECTROLITICOS = [
         anio: 2000,
         organizacion: "Archives of Internal Medicine",
       },
+      {
+        guia: "Potassium Disorders: Hypokalemia and Hyperkalemia",
+        organizacion: "Am Fam Physician",
+        anio: 2015,
+        comentario: "Déficit de 100 mEq por cada 0.3 mEq/L e indicaciones de la vía intravenosa.",
+      },
     ],
   },
   {
