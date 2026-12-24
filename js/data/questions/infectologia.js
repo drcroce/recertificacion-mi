@@ -67,6 +67,8 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "Las fluoroquinolonas se reservan como alternativa (no primera línea) para cistitis no complicada, dado su perfil de efectos adversos y la preocupación por resistencia bacteriana.",
+      "IDSA 2025 redefine los términos: no complicada es la infección limitada a la vejiga, también en hombres. Complicada es la que la sobrepasa: pielonefritis, fiebre, bacteriemia o asociada a catéter.",
+      "En la complicada que mejora bastan 5-7 días de fluoroquinolona o 7 de otro antibiótico, incluso con bacteriemia por gramnegativos. En el hombre febril con posible prostatitis, 10-14 días.",
     ],
     referencias: [
       {
@@ -74,6 +76,12 @@ const PREGUNTAS_INFECTOLOGIA = [
         organizacion: "IDSA/ESCMID",
         anio: 2011,
         comentario: "Clin Infect Dis; publicada en 2011.",
+      },
+      {
+        guia: "2025 Guideline on Management and Treatment of Complicated Urinary Tract Infections",
+        organizacion: "IDSA",
+        anio: 2025,
+        comentario: "Nueva clasificación. DOI 10.1093/cid/ciaf460",
       },
     ],
   },
@@ -102,6 +110,7 @@ const PREGUNTAS_INFECTOLOGIA = [
     pearls: [
       "Los dos criterios mayores de Duke son: hemocultivos positivos consistentes con endocarditis, y evidencia de afectación endocárdica (ecocardiográfica o nueva regurgitación valvular); dos criterios mayores ya establecen diagnóstico definitivo.",
       "En 2023 se publicó la actualización Duke-ISCVID de los criterios (reemplazando la versión modificada de 2000/ESC 2015), que amplió los microorganismos típicos reconocidos y flexibilizó ligeramente los requisitos de hemocultivos, aumentando la sensibilidad diagnóstica global.",
+      "Los criterios de 2023 ya no exigen punciones ni horarios separados para los hemocultivos, y suman la tomografía cardiaca, el PET/CT y la inspección quirúrgica como criterios mayores.",
     ],
     referencias: [
       {
@@ -168,7 +177,8 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "El principio rector en meningitis bacteriana es que ningún estudio diagnóstico debe retrasar el inicio del tratamiento antibiótico empírico; los hemocultivos se obtienen en paralelo, no como requisito previo.",
-      "La dexametasona (10 mg IV cada 6 horas) se da antes o junto con la primera dosis de antibiótico. En mayores de 50 años o inmunosuprimidos se añade ampicilina para cubrir Listeria.",
+      "La dexametasona (10 mg IV cada 6 horas) se da antes o junto con la primera dosis de antibiótico. Se añade ampicilina o amoxicilina para cubrir Listeria en embarazo, inmunosupresión o edad avanzada: la OMS pone el corte en 60 años, y la IDSA y la ESCMID en 50.",
+      "Si no hay contraindicación ni demora, la OMS 2025 prefiere hacer la punción antes del antibiótico. La tomografía previa se reserva para coma, focalidad, papiledema o crisis, y nunca retrasa el tratamiento.",
     ],
     referencias: [
       {
@@ -219,6 +229,12 @@ const PREGUNTAS_INFECTOLOGIA = [
         guia: "Guidelines for the Treatment of Latent Tuberculosis Infection: Recommendations from the National Tuberculosis Controllers Association and CDC",
         anio: 2020,
         organizacion: "CDC/NTCA",
+      },
+      {
+        guia: "Updates on the Treatment of Drug-Susceptible and Drug-Resistant Tuberculosis",
+        organizacion: "ATS/CDC/ERS/IDSA",
+        anio: 2025,
+        comentario: "Esquema de 4 meses para la tuberculosis activa. DOI 10.1164/rccm.202410-2096ST",
       },
     ],
   },
@@ -380,7 +396,8 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "Los signos de alarma del dengue (según la clasificación vigente de la OMS) incluyen: dolor abdominal intenso, vómitos persistentes, acumulación clínica de líquido, sangrado de mucosas, letargo o inquietud, hepatomegalia >2 cm, y aumento del hematocrito con caída rápida de plaquetas — su presencia obliga a hospitalización para observación estrecha.",
-      "Evite AINE, aspirina y metamizol; use paracetamol. La fase crítica coincide con la caída de la fiebre, entre los días 3 y 7: es cuando hay que vigilar más el hematocrito y la perfusión.",
+      "Evite AINE y aspirina; use paracetamol. La fase crítica coincide con la caída de la fiebre, entre los días 3 y 7: es cuando hay que vigilar más el hematocrito y la perfusión.",
+      "No dé corticoides ni plaquetas profilácticas de rutina: no evitan el sangrado grave y tienen riesgos.",
     ],
     referencias: [
       {
@@ -421,13 +438,14 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "Las pruebas rápidas de detección de antígeno son un complemento útil (especialmente donde no hay microscopía experta disponible de inmediato), pero no reemplazan completamente al frotis, que permite cuantificar la parasitemia y monitorizar la respuesta al tratamiento.",
-      "P. vivax y P. ovale necesitan primaquina o tafenoquina para eliminar hipnozoítos, previa determinación de G6PD. En Ecuador predomina P. vivax.",
+      "P. vivax y P. ovale necesitan primaquina para eliminar hipnozoítos, previa determinación de G6PD. En Sudamérica la OMS admite tafenoquina en dosis única si la actividad de G6PD es de 70% o más, el esquema es con cloroquina y no hay embarazo ni lactancia. En Ecuador predomina P. vivax.",
     ],
     referencias: [
       {
-        guia: "Guidelines for the Treatment of Malaria",
-        anio: 2023,
+        guia: "WHO guidelines for malaria, 13 August 2025",
         organizacion: "OMS",
+        anio: 2025,
+        comentario: "Edición vigente. Sustituye a las de 2023 y 2024.",
       },
     ],
   },
@@ -446,7 +464,7 @@ const PREGUNTAS_INFECTOLOGIA = [
       E: "El tratamiento debe ser idéntico al de la neumonía adquirida en la comunidad, sin considerar el contexto de ventilación mecánica ni la epidemiología local",
     },
     respuestaCorrecta: "A",
-    explicacion: "La guía IDSA/ATS 2016 recomienda que todo régimen empírico para neumonía asociada a ventilador cubra Staphylococcus aureus, Pseudomonas aeruginosa y otros bacilos gramnegativos. Dado que la unidad tiene una tasa de SARM mayor al 10-20% de los aislamientos de S. aureus, se recomienda incluir un agente activo contra SARM (vancomicina o linezolid) como parte del esquema empírico.",
+    explicacion: "La guía IDSA/ATS 2016 recomienda que todo régimen empírico para neumonía asociada a ventilador cubra Staphylococcus aureus, Pseudomonas aeruginosa y otros bacilos gramnegativos. Se añade cobertura de SARM (vancomicina o linezolid) cuando más del 10-20% de los S. aureus de la unidad son resistentes, como aquí, cuando esa tasa se desconoce o si hubo antibióticos IV en los 90 días previos.",
     justificacionDistractores: {
       B: "Los aminoglucósidos nunca deben usarse en monoterapia para neumonía, dado el mayor riesgo de mortalidad observado en estudios previos y su penetración pulmonar subóptima; se usan como adyuvantes en combinación, no como monoterapia.",
       C: "Con una tasa de SARM mayor al 10-20% en la unidad, la guía sí recomienda incluir cobertura empírica contra SARM; el umbral de resistencia local es precisamente el factor que determina esta decisión.",
@@ -455,6 +473,7 @@ const PREGUNTAS_INFECTOLOGIA = [
     },
     pearls: [
       "El uso del antibiograma específico de la unidad/hospital es clave para guiar la selección empírica de antibióticos en NAV, ya que los patrones de resistencia varían significativamente entre instituciones.",
+      "Duración habitual: 7 días. Desescale a las 48-72 horas según los cultivos. La guía de 2016 seguía vigente en octubre de 2026, con una actualización en preparación.",
     ],
     referencias: [
       {
@@ -528,12 +547,19 @@ const PREGUNTAS_INFECTOLOGIA = [
     pearls: [
       "La duración del tratamiento antibiótico en bacteriemia por S. aureus depende de si es 'no complicada' o 'complicada' (incluyendo endocarditis, foco metastásico, o persistencia de hemocultivos positivos), por lo que descartar endocarditis mediante ecocardiograma influye directamente en la duración recomendada del tratamiento.",
       "Además del ecocardiograma: hemocultivos de control cada 24-48 horas hasta que sean negativos, búsqueda de focos metastásicos e interconsulta con infectología, que se asocia a menor mortalidad.",
+      "Empiece con vancomicina o daptomicina. Si es sensible a meticilina, cambie a cefazolina o a una penicilina antiestafilocócica.",
     ],
     referencias: [
       {
         guia: "Clinical Practice Guidelines by the Infectious Diseases Society of America for the Treatment of Methicillin-Resistant Staphylococcus aureus Infections in Adults and Children",
         anio: 2011,
         organizacion: "IDSA",
+      },
+      {
+        guia: "Management of Staphylococcus aureus Bacteremia: A Review",
+        organizacion: "JAMA",
+        anio: 2025,
+        comentario: "DOI 10.1001/jama.2025.4288",
       },
     ],
   },
@@ -560,7 +586,7 @@ const PREGUNTAS_INFECTOLOGIA = [
       E: "La elección del antibiótico de profilaxis se basa en los patógenos más probables según el tipo específico de procedimiento, no en usar siempre el de mayor espectro disponible, lo cual sería una práctica de sobreuso innecesario.",
     },
     pearls: [
-      "Redosificar la profilaxis intraoperatoriamente está indicado si la cirugía se prolonga más de 1-2 vidas medias del antibiótico utilizado, o si hay pérdida sanguínea significativa, para mantener concentraciones tisulares adecuadas durante todo el procedimiento.",
+      "Redosificar la profilaxis intraoperatoriamente está indicado si la cirugía supera dos vidas medias del antibiótico (4 horas con cefazolina) o la pérdida de sangre pasa de 1500 mL, para mantener concentraciones tisulares adecuadas durante todo el procedimiento.",
     ],
     referencias: [
       {
@@ -622,9 +648,9 @@ const PREGUNTAS_INFECTOLOGIA = [
     explicacion: "La profilaxis contra Pneumocystis jirovecii está indicada en pacientes con VIH cuando el recuento de CD4 desciende por debajo de 200 células/µL (o menos del 14% del total de linfocitos), siendo trimetoprim-sulfametoxazol el fármaco de primera línea por su eficacia y también por ofrecer protección adicional contra toxoplasmosis. Este paciente, con CD4 de 150 células/µL, cumple el criterio para iniciar profilaxis.",
     justificacionDistractores: {
       B: "Esperar a que aparezcan síntomas respiratorios activos para iniciar profilaxis contradice el propósito preventivo de esta intervención; la profilaxis se inicia de forma proactiva según el umbral de CD4, antes de que ocurra la infección.",
-      C: "El umbral establecido para iniciar profilaxis contra Pneumocystis es un CD4 menor a 200 células/µL, no 50 células/µL (ese umbral más bajo corresponde a la profilaxis contra Mycobacterium avium complex en algunos esquemas, no a Pneumocystis).",
-      D: "La azitromicina (macrólido) es el fármaco de profilaxis para Mycobacterium avium complex, no para Pneumocystis jirovecii; el trimetoprim-sulfametoxazol es el fármaco de primera línea específico para esta última.",
-      E: "La profilaxis contra Pneumocystis puede suspenderse ('profilaxis secundaria discontinuada' o profilaxis primaria no iniciada/suspendida) cuando el paciente logra una respuesta inmunológica sostenida al tratamiento antirretroviral, con CD4 por encima del umbral de riesgo durante un período sostenido, según las guías vigentes.",
+      C: "El umbral es de 200 células/µL. El de 50 corresponde a Mycobacterium avium, y esa profilaxis ya no se da si se inicia de inmediato el tratamiento antirretroviral.",
+      D: "El fármaco de elección es trimetoprim-sulfametoxazol. La azitromicina se usa contra Mycobacterium avium, y solo si no hay tratamiento antirretroviral eficaz.",
+      E: "Se suspende con más de 200 CD4/µL durante 3 meses con tratamiento antirretroviral.",
     },
     pearls: [
       "El trimetoprim-sulfametoxazol usado para profilaxis de Pneumocystis también ofrece protección cruzada contra toxoplasmosis, por lo que suele preferirse sobre otras alternativas cuando no hay contraindicación (como alergia a sulfas).",
@@ -632,8 +658,9 @@ const PREGUNTAS_INFECTOLOGIA = [
     referencias: [
       {
         guia: "Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV",
-        anio: 2024,
-        organizacion: "DHHS/CDC/NIH/HIVMA",
+        organizacion: "NIH/CDC/HIVMA",
+        anio: 2026,
+        comentario: "Capítulo de Pneumocystis actualizado el 27 de mayo de 2026.",
       },
     ],
   },
@@ -699,9 +726,10 @@ const PREGUNTAS_INFECTOLOGIA = [
     ],
     referencias: [
       {
-        guia: "Herpes Zoster: Clinical Practice Guidelines",
+        guia: "Recommendations for the Management of Herpes Zoster",
+        organizacion: "Clin Infect Dis",
         anio: 2007,
-        organizacion: "IDSA",
+        comentario: "DOI 10.1086/510206",
       },
     ],
   },

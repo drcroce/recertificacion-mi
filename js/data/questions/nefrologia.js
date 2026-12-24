@@ -36,12 +36,14 @@ const PREGUNTAS_NEFROLOGIA = [
     },
     pearls: [
       "Regla práctica: AKI estadio 1 = creatinina x1.5-1.9 del basal, o incremento ≥0.3 mg/dL en 48h, o diuresis <0.5 mL/kg/h por 6-12h.",
+      "El borrador KDIGO 2026 mantiene los umbrales de creatinina y diuresis. Añade la cistatina C (1.5 veces el basal o más en 7 días) como criterio alternativo y un eje de biomarcadores. Mientras no se publique, el examen se responde con 2012.",
     ],
     referencias: [
       {
         guia: "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
-        anio: 2012,
         organizacion: "KDIGO",
+        anio: 2012,
+        comentario: "Versión vigente. El borrador de 2026 sobre lesión y enfermedad renal aguda seguía sin publicarse en diciembre de 2026.",
       },
     ],
   },
@@ -73,8 +75,9 @@ const PREGUNTAS_NEFROLOGIA = [
     referencias: [
       {
         guia: "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
-        anio: 2012,
         organizacion: "KDIGO",
+        anio: 2012,
+        comentario: "Versión vigente. El borrador de 2026 sobre lesión y enfermedad renal aguda seguía sin publicarse en diciembre de 2026.",
       },
     ],
   },
@@ -137,12 +140,25 @@ const PREGUNTAS_NEFROLOGIA = [
     pearls: [
       "El pilar actual de nefroprotección en ERC con albuminuria significativa incluye: IECA/ARB (no ambos), iSGLT2, y en diabetes con albuminuria persistente pese a lo anterior, considerar finerenona.",
       "Con diabetes tipo 2 y ERC, la semaglutida redujo la progresión renal y la mortalidad (ensayo FLOW). El tratamiento actual suma cuatro clases: IECA o ARA-II, inhibidor de SGLT2, finerenona y agonista de GLP-1.",
+      "CONFIDENCE (2025): empezar finerenona y empagliflozina a la vez redujo la albuminuria cerca de 30% más que cada una por separado, en diabetes tipo 2 con ERC.",
     ],
     referencias: [
       {
         guia: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
         anio: 2024,
         organizacion: "KDIGO",
+      },
+      {
+        guia: "Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes (FLOW)",
+        organizacion: "N Engl J Med",
+        anio: 2024,
+        comentario: "DOI 10.1056/NEJMoa2403347",
+      },
+      {
+        guia: "Finerenone with Empagliflozin in Chronic Kidney Disease and Type 2 Diabetes (CONFIDENCE)",
+        organizacion: "N Engl J Med",
+        anio: 2025,
+        comentario: "DOI 10.1056/NEJMoa2410659",
       },
     ],
   },
@@ -202,16 +218,16 @@ const PREGUNTAS_NEFROLOGIA = [
       E: "No hay evidencia de infección urinaria en el caso descrito (no se mencionan fiebre, piuria, ni datos de sepsis); los antibióticos empíricos no son el manejo principal de una litiasis no complicada.",
     },
     pearls: [
-      "Probabilidad de expulsión espontánea: cerca del 80% si mide menos de 5 mm y alrededor del 50% entre 5 y 10 mm.",
+      "Cuanto menor y más distal es el cálculo, más probable es que se expulse solo: la mayoría de los menores de 5 mm lo hace.",
       "La tamsulosina se reserva para cálculos ureterales distales de 5 a 10 mm.",
-      "Fiebre con obstrucción es una urgencia: antibiótico y derivación inmediata con catéter doble J o nefrostomía.",
+      "Fiebre con obstrucción es una urgencia: antibiótico y derivación inmediata con catéter doble J o nefrostomía. El cálculo se trata después, cuando la infección esté resuelta.",
     ],
     referencias: [
       {
         guia: "EAU Guidelines on Urolithiasis",
         organizacion: "European Association of Urology",
-        anio: 2025,
-        comentario: "Terapia expulsiva: beneficio en cálculos distales >5 mm.",
+        anio: 2026,
+        comentario: "AINE como primera opción analgésica. Alfabloqueante como opción en cálculos distales de 5 a 10 mm (uso fuera de ficha técnica).",
       },
     ],
   },
@@ -274,12 +290,25 @@ const PREGUNTAS_NEFROLOGIA = [
     pearls: [
       "En hiponatremia sintomática grave, se usan bolos de solución salina hipertónica al 3% para lograr un aumento inicial rápido pero acotado del sodio (por ejemplo, 4-6 mEq/L) suficiente para revertir síntomas agudos, sin exceder el límite de 24 horas.",
       "Pauta de la guía europea: bolo de 150 mL de salino al 3% en 20 minutos, repetible hasta subir 5 mEq/L. Si se corrige demasiado, se baja de nuevo con dextrosa al 5% y desmopresina.",
+      "El límite está en discusión. Un metaanálisis de 2025 asoció la corrección lenta con más mortalidad, pero con estudios observacionales. Un ensayo de 2026 no redujo muertes ni reingresos con una corrección dirigida. Las guías mantienen el límite, sobre todo con alcoholismo, desnutrición, hepatopatía o hipopotasemia.",
     ],
     referencias: [
       {
         guia: "Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia",
         anio: 2014,
         organizacion: "European Society of Endocrinology / ESICM / ERA-EDTA",
+      },
+      {
+        guia: "Correction Rates and Clinical Outcomes in Hospitalized Adults With Severe Hyponatremia: A Systematic Review and Meta-Analysis",
+        organizacion: "JAMA Intern Med",
+        anio: 2025,
+        comentario: "DOI 10.1001/jamainternmed.2024.5981",
+      },
+      {
+        guia: "A Randomized Trial of Targeted Hyponatremia Correction in Hospitalized Patients",
+        organizacion: "NEJM Evid",
+        anio: 2026,
+        comentario: "DOI 10.1056/EVIDoa2500086",
       },
     ],
   },
@@ -410,13 +439,19 @@ const PREGUNTAS_NEFROLOGIA = [
     pearls: [
       "El síndrome hepatorrenal refleja una disfunción circulatoria (vasodilatación esplácnica con vasoconstricción renal compensatoria) más que un daño estructural primario del riñón, lo que explica por qué puede ser reversible con el tratamiento vasoconstrictor apropiado o con el trasplante hepático.",
       "La terlipresina se evita si la saturación es menor de 90%, hay sobrecarga de volumen o falla hepática aguda sobre crónica grado 3, por riesgo de insuficiencia respiratoria. Midodrina con octreótida es la opción menos eficaz.",
-      "El consenso ADQI/ICA de 2024 ya no exige esperar 48 horas de expansión con albúmina: la respuesta se valora a las 24 horas y el volumen se ajusta al paciente.",
+      "Hay desacuerdo sobre la expansión previa. El consenso ADQI/ICA de 2024 valora la respuesta a las 24 horas. En un estudio posterior, cerca de un tercio de quienes no respondían a las 24 horas lo hizo a las 48, y varios expertos europeos siguen con 48 horas de albúmina.",
     ],
     referencias: [
       {
         guia: "AASLD Practice Guidance: Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome",
         anio: 2021,
         organizacion: "AASLD",
+      },
+      {
+        guia: "Acute kidney injury in patients with cirrhosis: ADQI and International Club of Ascites joint multidisciplinary consensus meeting",
+        organizacion: "J Hepatol",
+        anio: 2024,
+        comentario: "DOI 10.1016/j.jhep.2024.03.031",
       },
     ],
   },

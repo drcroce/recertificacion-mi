@@ -356,15 +356,15 @@ const PREGUNTAS_MEDICINA_CRITICA = [
     },
     pearls: [
       "Aunque la terapia continua se prefiere en la inestabilidad hemodinámica, no ha demostrado consistentemente una diferencia en mortalidad comparada con la hemodiálisis intermitente en todos los estudios; la elección se basa principalmente en la tolerancia hemodinámica esperada y la disponibilidad local.",
-      "KDIGO 2026 recomienda diferir el inicio hasta que haya una indicación clara: empezar antes no mejora la supervivencia (STARRT-AKI, AKIKI).",
-      "Si no hay terapia continua, KDIGO 2026 acepta como primera opción la diálisis peritoneal aguda o la intermitente prolongada. Es un dato útil donde la continua no está disponible.",
+      "Se difiere el inicio hasta que haya una indicación clara: empezar antes no mejora la supervivencia (STARRT-AKI, AKIKI). El borrador KDIGO 2026 lo recoge como recomendación.",
+      "El borrador KDIGO 2026 propone, con inestabilidad hemodinámica, terapia continua o diálisis peritoneal aguda antes que la hemodiálisis intermitente convencional, y acepta la intermitente prolongada. Es útil donde la continua no está disponible, pero todavía no es la guía definitiva.",
     ],
     referencias: [
       {
-        guia: "KDIGO 2026 Clinical Practice Guideline for Acute Kidney Injury and Acute Kidney Disease",
+        guia: "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
         organizacion: "KDIGO",
-        anio: 2026,
-        comentario: "Sustituye a la guía de 2012. En inestabilidad hemodinámica sugiere terapia continua o diálisis peritoneal aguda sobre la hemodiálisis intermitente convencional.",
+        anio: 2012,
+        comentario: "Sigue siendo la versión vigente. En marzo de 2026 salió a consulta el borrador que la sustituirá (lesión y enfermedad renal aguda), aún sin publicar en diciembre de 2026.",
       },
     ],
   },

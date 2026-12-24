@@ -99,13 +99,20 @@ const PREGUNTAS_FARMACOLOGIA_CLINICA = [
     },
     pearls: [
       "La farmacovigilancia post-comercialización (Fase IV) es esencial porque los ensayos clínicos previos a la aprobación, aunque rigurosos, tienen tamaños de muestra y duración limitados que pueden no detectar reacciones adversas raras o de aparición tardía.",
-      "En Ecuador se notifica al Centro Nacional de Farmacovigilancia de la ARCSA. Basta la sospecha: no hace falta demostrar la causalidad.",
+      "En Ecuador se notifica al Centro Nacional de Farmacovigilancia de la ARCSA, con la ficha amarilla o en línea (VigiFlow eForms). Se incluyen reacciones adversas, fallas terapéuticas y errores de medicación con daño. Basta la sospecha: no hace falta demostrar la causalidad.",
     ],
     referencias: [
       {
-        guia: "Guidelines for Good Pharmacovigilance Practices",
-        anio: 2004,
-        organizacion: "OMS",
+        guia: "Instructivo externo IE-B.5.1.4-EA-01, notificación de eventos adversos a medicamentos, versión 5.0",
+        organizacion: "ARCSA (Ecuador)",
+        anio: 2026,
+        comentario: "Vigente desde el 4 de septiembre de 2026.",
+      },
+      {
+        guia: "Adverse drug reactions: definitions, diagnosis, and management",
+        organizacion: "Lancet",
+        anio: 2000,
+        comentario: "DOI 10.1016/S0140-6736(00)02799-9",
       },
     ],
   },
@@ -133,12 +140,14 @@ const PREGUNTAS_FARMACOLOGIA_CLINICA = [
     },
     pearls: [
       "Las reacciones tipo A representan la gran mayoría (aproximadamente 80%) de todas las reacciones adversas a medicamentos, siendo generalmente manejables mediante ajuste de dosis, mientras que las reacciones tipo B, aunque menos frecuentes, suelen ser más graves y requerir suspensión completa del fármaco.",
+      "La clasificación completa va de la A a la F: A, dosis; B, idiosincrasia; C, dosis y tiempo; D, tardía; E, al suspender; F, falla del tratamiento.",
     ],
     referencias: [
       {
-        guia: "Guidelines for Good Pharmacovigilance Practices",
-        anio: 2004,
-        organizacion: "OMS",
+        guia: "Adverse drug reactions: definitions, diagnosis, and management",
+        organizacion: "Lancet",
+        anio: 2000,
+        comentario: "Edwards y Aronson. Origen de la clasificación A-F. DOI 10.1016/S0140-6736(00)02799-9",
       },
     ],
   },
@@ -200,7 +209,7 @@ const PREGUNTAS_FARMACOLOGIA_CLINICA = [
     },
     pearls: [
       "La FDA reemplazó el antiguo sistema de categorías de letras por la Regla de Etiquetado de Embarazo y Lactancia (PLLR), que proporciona información narrativa más detallada sobre los riesgos conocidos, en lugar de una clasificación simplificada que podía ser malinterpretada como una jerarquía absoluta de seguridad.",
-      "Evite siempre en el embarazo: IECA y ARA-II, valproato, isotretinoína, metotrexato, micofenolato y warfarina en el primer trimestre. Los AINE se evitan desde la semana 20.",
+      "Evite en el embarazo: IECA y ARA-II, valproato, isotretinoína, metotrexato y micofenolato. La warfarina se evita en el primer trimestre, salvo válvula mecánica con decisión individual. Los AINE se evitan desde la semana 20; la aspirina en dosis baja para prevenir preeclampsia sí se permite.",
     ],
     referencias: [
       {

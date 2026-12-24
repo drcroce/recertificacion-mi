@@ -60,7 +60,7 @@ Estados:
 | CRIT-0007 | Manejo de la vía aérea | Solo referencia | SCCM 2023 |
 | CRIT-0008 | Nutrición en el paciente crítico | Corregida | ESPEN 2023; ASPEN 2022 |
 | CRIT-0009 | Liberación de la ventilación mecánica | Solo referencia | ATS/CHEST 2017 |
-| CRIT-0010 | Terapia de reemplazo renal | Corregida | KDIGO 2026 |
+| CRIT-0010 | Terapia de reemplazo renal | Corregida | KDIGO 2012 |
 | CRIT-0011 | Profilaxis de úlceras de estrés | Corregida | SCCM/ASHP 2024 |
 | CRIT-0012 | Paro cardiorrespiratorio | Solo referencia | AHA 2025 |
 | CRIT-0013 | Insuficiencia respiratoria hipoxémica | Verificada: Alto flujo sobre oxígeno convencional (primera ronda) | SCCM/ESICM 2026 |
@@ -85,12 +85,12 @@ Estados:
 
 ## Puntos sin confirmar
 
-- Texto completo no accesible: ESC 2026 de insuficiencia cardiaca, SSC 2026, WMS 2024 (calor y ahogamiento) y KDIGO 2026. De la ESC se usaron resúmenes de prensa especializada y de la propia sociedad. De KDIGO, la presentación oficial de septiembre de 2026.
+- Texto completo no accesible: ESC 2026 de insuficiencia cardiaca, SSC 2026, WMS 2024 (calor y ahogamiento) y KDIGO 2026. De la ESC se usaron resúmenes de prensa especializada y de la propia sociedad. De KDIGO, la presentación oficial de septiembre de 2026, que resume un borrador.
 - Potasio en cetoacidosis: se usó el texto del consenso 2024 (10 mmol/h y 20-30 mmol por litro). Las cifras de su figura de tratamiento no se pudieron leer.
 - Observación de 4 a 8 horas tras ahogamiento (URG-0011): procede de la versión de 2016 de la WMS. No se pudo confirmar en la de 2024 para el servicio de urgencias.
 - Déficit de líquidos de 8 a 10 litros en el estado hiperosmolar (ENDO-0004).
 - Descargas y epinefrina en el paro por hipotermia (URG-0005).
 
-## Para la siguiente tanda
+## Corrección posterior
 
-Dos preguntas de nefrología citan todavía la guía KDIGO de 2012 sobre lesión renal aguda, sustituida en 2026.
+CRIT-0010 decía que la guía KDIGO 2026 de lesión renal aguda ya había sustituido a la de 2012. No es así: en diciembre de 2026 seguía siendo un borrador sometido a consulta pública. La pregunta vuelve a citar la de 2012 y presenta los cambios de 2026 como borrador.

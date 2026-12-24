@@ -65,6 +65,7 @@ const PREGUNTAS_TRASTORNOS_HIDROELECTROLITICOS = [
     pearls: [
       "La hipercalcemia asociada a malignidad es la causa más común de hipercalcemia severa en pacientes hospitalizados, y puede deberse a metástasis óseas líticas o a la secreción de péptido relacionado con la hormona paratiroidea (PTHrP) por el tumor.",
       "Con más de 14 mg/dL y síntomas, añada calcitonina 4 UI/kg cada 12 horas durante 48-72 horas: actúa en horas mientras empieza a hacer efecto el bifosfonato (2-4 días). La furosemida solo se usa si hay sobrecarga de volumen.",
+      "La Endocrine Society sugiere denosumab antes que el bifosfonato IV, con certeza muy baja. La calcitonina se limita a 48-72 horas porque pierde efecto. Si la causa es el calcitriol (linfomas), empiece con corticoides.",
     ],
     referencias: [
       {
@@ -167,7 +168,7 @@ const PREGUNTAS_TRASTORNOS_HIDROELECTROLITICOS = [
     },
     pearls: [
       "El signo de Trousseau (espasmo carpiano inducido al inflar un manguito de presión arterial por encima de la presión sistólica durante varios minutos) es otro hallazgo clásico de irritabilidad neuromuscular en la hipocalcemia, considerado más específico que el signo de Chvostek.",
-      "Gluconato de calcio al 10%, 10-20 mL en 10-20 minutos con monitor, y luego infusión. Corrija también el magnesio. La PTH baja (<15 pg/mL) en las primeras 24 horas tras la cirugía predice la hipocalcemia.",
+      "Gluconato de calcio al 10%, 10-20 mL en 10-20 minutos con monitor, y luego infusión. Corrija también el magnesio. Una PTH baja en las primeras 24 horas tras la cirugía orienta al riesgo de hipocalcemia. El corte varía según el laboratorio y la guía.",
     ],
     referencias: [
       {
@@ -206,9 +207,10 @@ const PREGUNTAS_TRASTORNOS_HIDROELECTROLITICOS = [
     ],
     referencias: [
       {
-        guia: "Diagnosis and Management of Central Diabetes Insipidus in Adults",
+        guia: "Diagnosis and management of central diabetes insipidus in adults",
+        organizacion: "Clinical Endocrinology",
         anio: 2019,
-        organizacion: "European Society of Endocrinology",
+        comentario: "Garrahy y colaboradores. DOI 10.1111/cen.13866",
       },
     ],
   },
